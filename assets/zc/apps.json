@@ -1,0 +1,149 @@
+{
+  "name": "zContainer（Jonny）",
+  "identifier": "com.jonnylabs.zcontainer.source",
+  "website": "https://github.com/Jonny-Zhou/zContainer",
+  "subtitle": "zContainer 自用构建源",
+  "description": "Jonny 的 zContainer 构建源。zContainer 是基于 LiveContainer 的容器应用，带桌面式主屏、文件夹、多任务窗口等功能。",
+  "tintColor": "#CE55A2",
+  "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
+  "headerURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/main/screenshots/header.png",
+  "apps": [
+    {
+      "beta": false,
+      "name": "zContainer（Jonny）",
+      "bundleIdentifier": "app.reiko.zcontainer",
+      "developerName": "Jonny",
+      "subtitle": "桌面式容器应用",
+      "version": "2.0.0.29",
+      "versionDate": "2026-12-19T16:47:10Z",
+      "versionDescription": "更新时间：2026-12-20 00:47\n更新：\n- ZCDroid 核心下载提速：多连接分段下载（4→32 连接爬坡、工作窃取分段），速度对齐盒子下载引擎\n- SideStore 汉化改为内置：设置→通用「SideStore 汉化」开关与词表更新，模块管理不再显示自有模块\n优化：\n- 日志统一收进 Documents/Logs：ZCDroid、StikJIT、汉化的日志都汇到这里，文件名不变\n- APK 运行时多任务悬浮栏显示该 APK 自己的图标，不再显示通用机器人图标\n- 快捷栏摇一摇关闭：摇一摇隐藏/唤回多任务快捷栏，设置→高级→多任务可开关\n修复：\n- 核心下载只有约 0.5MB/s：旧版所有分片共用一条连接且逐字节读取，现改为每连接独立会话、委托流式下载\n- 设置→App 的 ZC Droid 行改为打开标准应用详情页，不再重复打开 ZCDroid 设置\n- Android 应用详情页新增清除缓存：只清缓存目录，不动应用数据\n- 修复快速切换客体时偶发闪退（容器锁写入空值）\n- 修复 APK 详情页点「运行」后窗口留在后台：先关闭设置再打开，窗口直接到前台",
+      "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
+      "localizedDescription": "更新时间：2026-12-20 00:47\n更新：\n- ZCDroid 核心下载提速：多连接分段下载（4→32 连接爬坡、工作窃取分段），速度对齐盒子下载引擎\n- SideStore 汉化改为内置：设置→通用「SideStore 汉化」开关与词表更新，模块管理不再显示自有模块\n优化：\n- 日志统一收进 Documents/Logs：ZCDroid、StikJIT、汉化的日志都汇到这里，文件名不变\n- APK 运行时多任务悬浮栏显示该 APK 自己的图标，不再显示通用机器人图标\n- 快捷栏摇一摇关闭：摇一摇隐藏/唤回多任务快捷栏，设置→高级→多任务可开关\n修复：\n- 核心下载只有约 0.5MB/s：旧版所有分片共用一条连接且逐字节读取，现改为每连接独立会话、委托流式下载\n- 设置→App 的 ZC Droid 行改为打开标准应用详情页，不再重复打开 ZCDroid 设置\n- Android 应用详情页新增清除缓存：只清缓存目录，不动应用数据\n- 修复快速切换客体时偶发闪退（容器锁写入空值）\n- 修复 APK 详情页点「运行」后窗口留在后台：先关闭设置再打开，窗口直接到前台",
+      "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
+      "tintColor": "#CE55A2",
+      "category": "utilities",
+      "size": 13658240,
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/main/screenshots/1.png"
+      ],
+      "versions": [
+        {
+          "version": "2.0.0.29",
+          "date": "2026-12-19T16:47:10Z",
+          "localizedDescription": "更新时间：2026-12-20 00:47\n更新：\n- ZCDroid 核心下载提速：多连接分段下载（4→32 连接爬坡、工作窃取分段），速度对齐盒子下载引擎\n- SideStore 汉化改为内置：设置→通用「SideStore 汉化」开关与词表更新，模块管理不再显示自有模块\n优化：\n- 日志统一收进 Documents/Logs：ZCDroid、StikJIT、汉化的日志都汇到这里，文件名不变\n- APK 运行时多任务悬浮栏显示该 APK 自己的图标，不再显示通用机器人图标\n- 快捷栏摇一摇关闭：摇一摇隐藏/唤回多任务快捷栏，设置→高级→多任务可开关\n修复：\n- 核心下载只有约 0.5MB/s：旧版所有分片共用一条连接且逐字节读取，现改为每连接独立会话、委托流式下载\n- 设置→App 的 ZC Droid 行改为打开标准应用详情页，不再重复打开 ZCDroid 设置\n- Android 应用详情页新增清除缓存：只清缓存目录，不动应用数据\n- 修复快速切换客体时偶发闪退（容器锁写入空值）\n- 修复 APK 详情页点「运行」后窗口留在后台：先关闭设置再打开，窗口直接到前台",
+          "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
+          "size": 13658240,
+          "minOSVersion": "17.0",
+          "appPermissions": {
+            "entitlements": [
+              "com.apple.developer.healthkit",
+              "com.apple.developer.healthkit.access",
+              "com.apple.developer.healthkit.background-delivery",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "com.apple.security.application-groups",
+              "get-task-allow",
+              "keychain-access-groups"
+            ],
+            "privacy": {
+              "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+              "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+              "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+              "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+              "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+              "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+              "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+              "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+              "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+              "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
+              "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+              "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+              "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+              "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+              "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+              "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+              "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+              "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+              "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+              "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+              "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
+            }
+          }
+        }
+      ],
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.0.0.29",
+              "date": "2026-12-19T16:47:10Z",
+              "localizedDescription": "更新时间：2026-12-20 00:47\n更新：\n- ZCDroid 核心下载提速：多连接分段下载（4→32 连接爬坡、工作窃取分段），速度对齐盒子下载引擎\n- SideStore 汉化改为内置：设置→通用「SideStore 汉化」开关与词表更新，模块管理不再显示自有模块\n优化：\n- 日志统一收进 Documents/Logs：ZCDroid、StikJIT、汉化的日志都汇到这里，文件名不变\n- APK 运行时多任务悬浮栏显示该 APK 自己的图标，不再显示通用机器人图标\n- 快捷栏摇一摇关闭：摇一摇隐藏/唤回多任务快捷栏，设置→高级→多任务可开关\n修复：\n- 核心下载只有约 0.5MB/s：旧版所有分片共用一条连接且逐字节读取，现改为每连接独立会话、委托流式下载\n- 设置→App 的 ZC Droid 行改为打开标准应用详情页，不再重复打开 ZCDroid 设置\n- Android 应用详情页新增清除缓存：只清缓存目录，不动应用数据\n- 修复快速切换客体时偶发闪退（容器锁写入空值）\n- 修复 APK 详情页点「运行」后窗口留在后台：先关闭设置再打开，窗口直接到前台",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
+              "size": 13658240,
+              "minOSVersion": "17.0"
+            }
+          ]
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.access",
+          "com.apple.developer.healthkit.background-delivery",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+          "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+          "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+          "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+          "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+          "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+          "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+          "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+          "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+          "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+          "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+          "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+          "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+          "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+          "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+          "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+          "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+          "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+          "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+          "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
+        }
+      }
+    }
+  ],
+  "news": []
+}
