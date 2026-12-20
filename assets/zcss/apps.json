@@ -1,149 +1,149 @@
 {
- "name": "zContainer+SideStore（Jonny）",
- "identifier": "com.jonnylabs.zcontainer-ss.source",
- "website": "https://github.com/Jonny-Zhou/zContainer",
- "subtitle": "zContainer+SideStore 自用构建源",
- "description": "Jonny 的 zContainer+SideStore 二合一构建源。zContainer 是基于 LiveContainer 的容器应用，带桌面式主屏、文件夹、多任务窗口等功能，并内置 SideStore 负责签名与刷新。",
- "tintColor": "#CE55A2",
- "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
- "headerURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/main/screenshots/header.png",
- "apps": [
-  {
-   "beta": false,
-   "name": "zContainer+SideStore（Jonny）",
-   "bundleIdentifier": "app.reiko.zcontainer",
-   "developerName": "Jonny",
-   "subtitle": "内置 SideStore 的桌面式容器应用",
-   "version": "2.0.0.38",
-   "versionDate": "2026-12-20T01:20:29Z",
-   "versionDescription": "更新时间：2026-12-20 01:23\n更新：\n- 屏幕边缘返回：左右边缘滑动返回，覆盖桌面、设置与客体应用，设置→通用可开关\n- 全局下载引擎：核心、IPA、更新、词表等全部下载统一走一套引擎，点下即下、多连接边下边加速、断点续传、后台下载不断速\n- 安卓底部导航栏：APK 窗口底部加返回/主页/最近任务三键，ZCDroid 设置可开关；安卓边缘滑动返回移除\n优化：\n- ZCDroid 核心更新不再弹 Face ID：核心为内置客体，更新走原地换包\n- JIT 首次使用的 DDI 改走全局下载引擎预下载\n- 更新弹窗说明超过 6 行折叠显示，可展开滚动，安装按钮始终可见\n修复：\n- 切后台后下载变慢：下载任务交接系统后台会话继续全速下载\n- 设置→添加 App 先闪回桌面再出文件选择器：选择器直接在设置页上打开\n- 点设置等分层图标时图标下出现黑色方块：内缩图稿图标裁剪后遮罩",
-   "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-   "localizedDescription": "更新时间：2026-12-20 09:20\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复个别 APK 图标上下翻转（豌豆荚、欲火、Z·阅读），已装图标自动重新统一\n",
-   "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
-   "tintColor": "#CE55A2",
-   "category": "utilities",
-   "size": 29900032,
-   "screenshotURLs": [
-    "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/main/screenshots/1.png"
-   ],
-   "versions": [
+  "name": "zContainer+SideStore（Jonny）",
+  "identifier": "com.jonnylabs.zcontainer-ss.source",
+  "website": "https://github.com/Jonny-Zhou/zContainer",
+  "subtitle": "zContainer+SideStore 自用构建源",
+  "description": "Jonny 的 zContainer+SideStore 二合一构建源。zContainer 是基于 LiveContainer 的容器应用，带桌面式主屏、文件夹、多任务窗口等功能，并内置 SideStore 负责签名与刷新。",
+  "tintColor": "#CE55A2",
+  "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
+  "headerURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/main/screenshots/header.png",
+  "apps": [
     {
-     "version": "2.0.0.38",
-     "date": "2026-12-20T01:20:29Z",
-     "localizedDescription": "更新时间：2026-12-20 09:20\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复个别 APK 图标上下翻转（豌豆荚、欲火、Z·阅读），已装图标自动重新统一\n",
-     "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-     "size": 29900032,
-     "minOSVersion": "17.0",
-     "appPermissions": {
-      "entitlements": [
-       "com.apple.developer.healthkit",
-       "com.apple.developer.healthkit.access",
-       "com.apple.developer.healthkit.background-delivery",
-       "com.apple.developer.kernel.increased-memory-limit",
-       "com.apple.security.application-groups",
-       "get-task-allow",
-       "keychain-access-groups"
+      "beta": false,
+      "name": "zContainer+SideStore（Jonny）",
+      "bundleIdentifier": "app.reiko.zcontainer",
+      "developerName": "Jonny",
+      "subtitle": "内置 SideStore 的桌面式容器应用",
+      "version": "2.0.0.38",
+      "versionDate": "2026-12-20T01:20:29Z",
+      "versionDescription": "更新时间：2026-12-20 09:20\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
+      "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
+      "localizedDescription": "更新时间：2026-12-20 09:20\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
+      "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
+      "tintColor": "#CE55A2",
+      "category": "utilities",
+      "size": 29900032,
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/main/screenshots/1.png"
       ],
-      "privacy": {
-       "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
-       "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
-       "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
-       "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
-       "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
-       "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
-       "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
-       "NSCameraUsageDescription": "The guest app is requesting for this permission.",
-       "NSContactsUsageDescription": "The guest app is requesting for this permission.",
-       "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
-       "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
-       "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
-       "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
-       "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
-       "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
-       "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
-       "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
-       "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
-       "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
-       "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
-       "NSLocationUsageDescription": "The guest app is requesting for this permission.",
-       "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
-       "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
-       "NSMotionUsageDescription": "The guest app is requesting for this permission.",
-       "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
-       "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
-       "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
-       "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
-       "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
-       "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
-       "NSSiriUsageDescription": "The guest app is requesting for this permission.",
-       "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
-       "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
+      "versions": [
+        {
+          "version": "2.0.0.38",
+          "date": "2026-12-20T01:20:29Z",
+          "localizedDescription": "更新时间：2026-12-20 09:20\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
+          "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
+          "size": 29900032,
+          "minOSVersion": "17.0",
+          "appPermissions": {
+            "entitlements": [
+              "com.apple.developer.healthkit",
+              "com.apple.developer.healthkit.access",
+              "com.apple.developer.healthkit.background-delivery",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "com.apple.security.application-groups",
+              "get-task-allow",
+              "keychain-access-groups"
+            ],
+            "privacy": {
+              "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+              "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+              "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+              "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+              "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+              "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+              "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+              "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+              "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+              "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
+              "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+              "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+              "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+              "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+              "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+              "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+              "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+              "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+              "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+              "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+              "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
+            }
+          }
+        }
+      ],
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "2.0.0.38",
+              "date": "2026-12-20T01:20:29Z",
+              "localizedDescription": "更新时间：2026-12-20 09:20\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复个别 APK 图标上下翻转（豌豆荚、欲火、Z·阅读），已装图标自动重新统一\n",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
+              "size": 29900032,
+              "minOSVersion": "17.0"
+            }
+          ]
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.access",
+          "com.apple.developer.healthkit.background-delivery",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+          "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+          "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+          "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+          "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+          "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+          "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+          "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+          "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+          "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+          "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+          "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+          "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+          "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+          "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+          "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+          "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+          "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+          "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+          "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
+        }
       }
-     }
     }
-   ],
-   "releaseChannels": [
-    {
-     "track": "stable",
-     "releases": [
-      {
-       "version": "2.0.0.38",
-       "date": "2026-12-20T01:20:29Z",
-       "localizedDescription": "更新时间：2026-12-20 09:20\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复个别 APK 图标上下翻转（豌豆荚、欲火、Z·阅读），已装图标自动重新统一\n",
-       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-       "size": 29900032,
-       "minOSVersion": "17.0"
-      }
-     ]
-    }
-   ],
-   "appPermissions": {
-    "entitlements": [
-     "com.apple.developer.healthkit",
-     "com.apple.developer.healthkit.access",
-     "com.apple.developer.healthkit.background-delivery",
-     "com.apple.developer.kernel.increased-memory-limit",
-     "com.apple.security.application-groups",
-     "get-task-allow",
-     "keychain-access-groups"
-    ],
-    "privacy": {
-     "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
-     "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
-     "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
-     "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
-     "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
-     "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
-     "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
-     "NSCameraUsageDescription": "The guest app is requesting for this permission.",
-     "NSContactsUsageDescription": "The guest app is requesting for this permission.",
-     "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
-     "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
-     "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
-     "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
-     "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
-     "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
-     "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
-     "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
-     "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
-     "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
-     "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
-     "NSLocationUsageDescription": "The guest app is requesting for this permission.",
-     "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
-     "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
-     "NSMotionUsageDescription": "The guest app is requesting for this permission.",
-     "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
-     "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
-     "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
-     "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
-     "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
-     "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
-     "NSSiriUsageDescription": "The guest app is requesting for this permission.",
-     "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
-     "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
-    }
-   }
-  }
- ],
- "news": []
+  ],
+  "news": []
 }
