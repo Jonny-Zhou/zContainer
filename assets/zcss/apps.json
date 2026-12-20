@@ -16,9 +16,9 @@
       "subtitle": "内置 SideStore 的桌面式容器应用",
       "version": "2.0.0.38",
       "versionDate": "2026-12-20T01:20:29Z",
-      "versionDescription": "更新时间：2026-12-20 09:20\n文件大小：28.5 MB（较上版 -153 B）\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
+      "versionDescription": "更新版本：2.0.0.38\n更新时间：2026-12-20 09:20\n文件大小：28.5 MB（较上版 -153 B）\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-      "localizedDescription": "更新时间：2026-12-20 09:20\n文件大小：28.5 MB（较上版 -153 B）\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
+      "localizedDescription": "更新版本：2.0.0.38\n更新时间：2026-12-20 09:20\n文件大小：28.5 MB（较上版 -153 B）\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
@@ -30,7 +30,7 @@
         {
           "version": "2.0.0.38",
           "date": "2026-12-20T01:20:29Z",
-          "localizedDescription": "更新时间：2026-12-20 09:20\n文件大小：28.5 MB（较上版 -153 B）\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
+          "localizedDescription": "更新版本：2.0.0.38\n更新时间：2026-12-20 09:20\n文件大小：28.5 MB（较上版 -153 B）\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
           "size": 29900032,
           "minOSVersion": "17.0",
@@ -89,7 +89,7 @@
             {
               "version": "2.0.0.38",
               "date": "2026-12-20T01:20:29Z",
-              "localizedDescription": "更新时间：2026-12-20 09:20\n文件大小：28.5 MB（较上版 -153 B）\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
+              "localizedDescription": "更新版本：2.0.0.38\n更新时间：2026-12-20 09:20\n文件大小：28.5 MB（较上版 -153 B）\n优化：\n- 安卓三大金刚再小一点：导航栏 60 改 52，三个键图标等比缩小\n- 状态栏背衬略收，顶部安全区不变，标题仍避开灵动岛\n- 修复部分应用图标上下翻转，已装图标自动重新统一\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
               "size": 29900032,
               "minOSVersion": "17.0"
