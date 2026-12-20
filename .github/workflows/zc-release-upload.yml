@@ -6,7 +6,7 @@ on:
       staging_ref:
         description: Branch holding release assets under assets/
         required: true
-        default: zc-2007-assets
+        default: zc-2038-assets
 
 jobs:
   upload:
@@ -17,13 +17,33 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.staging_ref }}
-      - name: Upload release assets
+      - name: Upload release assets and notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           ls -la assets/zc assets/zcss
-          gh release upload zc-2.0.0.7 assets/zc/zContainer.ipa assets/zc/apps.json --clobber
-          gh release upload zc assets/zc/zContainer.ipa assets/zc/apps.json --clobber
-          gh release upload zc-ss-2.0.0.7 "assets/zcss/zContainer+SideStore.ipa" assets/zcss/apps.json --clobber
-          gh release upload zc-ss "assets/zcss/zContainer+SideStore.ipa" assets/zcss/apps.json --clobber
+          publish() {
+            tag="$1"; title="$2"; ipa="$3"; json="$4"
+            jq -r '.apps[0].versions[0].localizedDescription // .apps[0].localizedDescription // empty' "$json" > /tmp/notes.md
+            if ! head -c 20 /tmp/notes.md | grep -q "更新时间"; then
+              echo "::error::release notes missing or malformed in $json"
+              exit 1
+            fi
+            if grep -qE "欲火|一个木函" /tmp/notes.md; then
+              echo "::error::banned app name in release notes ($json)"
+              exit 1
+            fi
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release edit "$tag" --title "$title" --notes-file /tmp/notes.md
+            else
+              gh release create "$tag" --title "$title" --notes-file /tmp/notes.md
+            fi
+            gh release upload "$tag" "$ipa" "$json" --clobber
+          }
+          VERSION=$(jq -r '.apps[0].version' assets/zc/apps.json)
+          echo "version $VERSION"
+          publish "zc-$VERSION" "zContainer $VERSION" assets/zc/zContainer.ipa assets/zc/apps.json
+          publish "zc" "zContainer $VERSION" assets/zc/zContainer.ipa assets/zc/apps.json
+          publish "zc-ss-$VERSION" "zContainer+SideStore $VERSION" "assets/zcss/zContainer+SideStore.ipa" assets/zcss/apps.json
+          publish "zc-ss" "zContainer+SideStore $VERSION" "assets/zcss/zContainer+SideStore.ipa" assets/zcss/apps.json

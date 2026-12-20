@@ -23,6 +23,7 @@ jobs:
           body=$(python3 -c "import json;print(json.load(open('publish/apps.json'))['apps'][0]['versions'][0]['localizedDescription'])")
           ipa=$(ls publish/*.ipa)
           if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" --title "$title" --notes "$body"
             gh release upload "$tag" "$ipa" publish/apps.json --clobber
           else
             gh release create "$tag" "$ipa" publish/apps.json \
