@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.71",
-      "versionDate": "2026-12-21T11:48:43Z",
-      "versionDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 19:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
+      "version": "2.0.0.72",
+      "versionDate": "2026-12-21T14:39:00Z",
+      "versionDescription": "更新版本：2.0.0.72\n更新时间：2026-12-21 22:39\n文件大小：8.4 MB（较上版 -3.3 MB）\n\n这几天我们一起把 ZC 推到了 2.0.0.71：桌面卡死修了，小组件换上官方参数，Storage 套娃清了，字体和发热也收拾了。安卓兼容层试过、努力过，最终决定放下——源码已封存，ZC 回到它最擅长的事：一个干净、稳定、像真桌面一样的容器。\n\n这一版是清理与重启：源码全面体检，体积再瘦一圈。从心出发，轻装上阵。\n\n修复：\n- 界面字体在部分弹窗路径下仍可能闪退：应用前完整自检（派生矩阵），不可用自动回退系统字体，弹窗文本框改显式字体\n- 编辑状态下桌面不能滑动翻页：横滑翻页、按住拾取、拖到边缘翻页\n\n优化：\n- 默认壁纸转 HEIC，语言包只留英文与中文，删除无用代码与资源，安装包明显变小\n- 客体字体注入补图标字体排除名单，字号走系统缩放曲线\n- 文案：「自定」改「自定义」，「编辑壁纸」改「编辑墙纸」\n- 从 2.0.0.70 直升的用户，首启安卓清理照常执行",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-      "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 19:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
+      "localizedDescription": "更新版本：2.0.0.72\n更新时间：2026-12-21 22:39\n文件大小：8.4 MB（较上版 -3.3 MB）\n\n这几天我们一起把 ZC 推到了 2.0.0.71：桌面卡死修了，小组件换上官方参数，Storage 套娃清了，字体和发热也收拾了。安卓兼容层试过、努力过，最终决定放下——源码已封存，ZC 回到它最擅长的事：一个干净、稳定、像真桌面一样的容器。\n\n这一版是清理与重启：源码全面体检，体积再瘦一圈。从心出发，轻装上阵。\n\n修复：\n- 界面字体在部分弹窗路径下仍可能闪退：应用前完整自检（派生矩阵），不可用自动回退系统字体，弹窗文本框改显式字体\n- 编辑状态下桌面不能滑动翻页：横滑翻页、按住拾取、拖到边缘翻页\n\n优化：\n- 默认壁纸转 HEIC，语言包只留英文与中文，删除无用代码与资源，安装包明显变小\n- 客体字体注入补图标字体排除名单，字号走系统缩放曲线\n- 文案：「自定」改「自定义」，「编辑壁纸」改「编辑墙纸」\n- 从 2.0.0.70 直升的用户，首启安卓清理照常执行",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 11710457,
+      "size": 8365135,
       "versions": [
         {
-          "version": "2.0.0.71",
-          "date": "2026-12-21T11:48:43Z",
-          "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 19:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
+          "version": "2.0.0.72",
+          "date": "2026-12-21T14:39:00Z",
+          "localizedDescription": "更新版本：2.0.0.72\n更新时间：2026-12-21 22:39\n文件大小：8.4 MB（较上版 -3.3 MB）\n\n这几天我们一起把 ZC 推到了 2.0.0.71：桌面卡死修了，小组件换上官方参数，Storage 套娃清了，字体和发热也收拾了。安卓兼容层试过、努力过，最终决定放下——源码已封存，ZC 回到它最擅长的事：一个干净、稳定、像真桌面一样的容器。\n\n这一版是清理与重启：源码全面体检，体积再瘦一圈。从心出发，轻装上阵。\n\n修复：\n- 界面字体在部分弹窗路径下仍可能闪退：应用前完整自检（派生矩阵），不可用自动回退系统字体，弹窗文本框改显式字体\n- 编辑状态下桌面不能滑动翻页：横滑翻页、按住拾取、拖到边缘翻页\n\n优化：\n- 默认壁纸转 HEIC，语言包只留英文与中文，删除无用代码与资源，安装包明显变小\n- 客体字体注入补图标字体排除名单，字号走系统缩放曲线\n- 文案：「自定」改「自定义」，「编辑壁纸」改「编辑墙纸」\n- 从 2.0.0.70 直升的用户，首启安卓清理照常执行",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-          "size": 11710457,
+          "size": 8365135,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -81,17 +81,58 @@
       ],
       "releaseChannels": [
         {
-          "track": "stable",
-          "releases": [
-            {
-              "version": "2.0.0.71",
-              "date": "2026-12-21T11:48:43Z",
-              "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 19:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
-              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-              "size": 11710457,
-              "minOSVersion": "17.0"
+          "version": "2.0.0.72",
+          "date": "2026-12-21T14:39:00Z",
+          "localizedDescription": "更新版本：2.0.0.72\n更新时间：2026-12-21 22:39\n文件大小：8.4 MB（较上版 -3.3 MB）\n\n这几天我们一起把 ZC 推到了 2.0.0.71：桌面卡死修了，小组件换上官方参数，Storage 套娃清了，字体和发热也收拾了。安卓兼容层试过、努力过，最终决定放下——源码已封存，ZC 回到它最擅长的事：一个干净、稳定、像真桌面一样的容器。\n\n这一版是清理与重启：源码全面体检，体积再瘦一圈。从心出发，轻装上阵。\n\n修复：\n- 界面字体在部分弹窗路径下仍可能闪退：应用前完整自检（派生矩阵），不可用自动回退系统字体，弹窗文本框改显式字体\n- 编辑状态下桌面不能滑动翻页：横滑翻页、按住拾取、拖到边缘翻页\n\n优化：\n- 默认壁纸转 HEIC，语言包只留英文与中文，删除无用代码与资源，安装包明显变小\n- 客体字体注入补图标字体排除名单，字号走系统缩放曲线\n- 文案：「自定」改「自定义」，「编辑壁纸」改「编辑墙纸」\n- 从 2.0.0.70 直升的用户，首启安卓清理照常执行",
+          "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
+          "size": 8365135,
+          "minOSVersion": "17.0",
+          "appPermissions": {
+            "entitlements": [
+              "com.apple.developer.healthkit",
+              "com.apple.developer.healthkit.access",
+              "com.apple.developer.healthkit.background-delivery",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "com.apple.security.application-groups",
+              "get-task-allow",
+              "keychain-access-groups"
+            ],
+            "privacy": {
+              "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+              "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+              "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+              "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+              "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+              "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+              "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+              "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+              "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+              "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
+              "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+              "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+              "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+              "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+              "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+              "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+              "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+              "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+              "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+              "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+              "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
             }
-          ]
+          }
         }
       ],
       "appPermissions": {
