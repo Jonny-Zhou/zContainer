@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "内置 SideStore 的桌面式容器应用",
-      "version": "2.0.0.67",
-      "versionDate": "2026-12-21T08:21:00Z",
-      "versionDescription": "更新版本：2.0.0.67\n更新时间：2026-12-21 16:21\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 签名小组件看不到自签应用：宿主读 SideStore 签名数据库只认旧库名，现新旧两个库名都认，桌面小组件与 Widget 应用恢复显示自签应用与剩余天数；签名数据读取诊断日志补全\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
+      "version": "2.0.0.68",
+      "versionDate": "2026-12-21T08:34:48Z",
+      "versionDescription": "更新版本：2.0.0.68\n更新时间：2026-12-21 16:34\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
-      "localizedDescription": "更新版本：2.0.0.67\n更新时间：2026-12-21 16:21\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 签名小组件看不到自签应用：宿主读 SideStore 签名数据库只认旧库名，现新旧两个库名都认，桌面小组件与 Widget 应用恢复显示自签应用与剩余天数；签名数据读取诊断日志补全\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
+      "localizedDescription": "更新版本：2.0.0.68\n更新时间：2026-12-21 16:34\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 28167034,
+      "size": 28167046,
       "versions": [
         {
-          "version": "2.0.0.67",
-          "date": "2026-12-21T08:21:00Z",
-          "localizedDescription": "更新版本：2.0.0.67\n更新时间：2026-12-21 16:21\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 签名小组件看不到自签应用：宿主读 SideStore 签名数据库只认旧库名，现新旧两个库名都认，桌面小组件与 Widget 应用恢复显示自签应用与剩余天数；签名数据读取诊断日志补全\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
+          "version": "2.0.0.68",
+          "date": "2026-12-21T08:34:48Z",
+          "localizedDescription": "更新版本：2.0.0.68\n更新时间：2026-12-21 16:34\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
-          "size": 28167034,
+          "size": 28167046,
           "appPermissions": {
             "entitlements": [
               "com.apple.developer.healthkit",
@@ -402,53 +402,53 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.67",
-              "date": "2026-12-21T08:21:00Z",
-              "localizedDescription": "更新版本：2.0.0.67\n更新时间：2026-12-21 16:21\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 签名小组件看不到自签应用：宿主读 SideStore 签名数据库只认旧库名，现新旧两个库名都认，桌面小组件与 Widget 应用恢复显示自签应用与剩余天数；签名数据读取诊断日志补全\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
+              "version": "2.0.0.68",
+              "date": "2026-12-21T08:34:48Z",
+              "localizedDescription": "更新版本：2.0.0.68\n更新时间：2026-12-21 16:34\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
-              "size": 28167034
+              "size": 28167046
             },
             {
-              "version": "2.0.0.67",
-              "date": "2026-12-21T08:21:00Z",
-              "localizedDescription": "更新版本：2.0.0.67\n更新时间：2026-12-21 16:21\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 签名小组件看不到自签应用：宿主读 SideStore 签名数据库只认旧库名，现新旧两个库名都认，桌面小组件与 Widget 应用恢复显示自签应用与剩余天数；签名数据读取诊断日志补全\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
+              "version": "2.0.0.68",
+              "date": "2026-12-21T08:34:48Z",
+              "localizedDescription": "更新版本：2.0.0.68\n更新时间：2026-12-21 16:34\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
-              "size": 28167034
+              "size": 28167046
             },
             {
-              "version": "2.0.0.67",
-              "date": "2026-12-21T08:21:00Z",
-              "localizedDescription": "更新版本：2.0.0.67\n更新时间：2026-12-21 16:21\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 签名小组件看不到自签应用：宿主读 SideStore 签名数据库只认旧库名，现新旧两个库名都认，桌面小组件与 Widget 应用恢复显示自签应用与剩余天数；签名数据读取诊断日志补全\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
+              "version": "2.0.0.68",
+              "date": "2026-12-21T08:34:48Z",
+              "localizedDescription": "更新版本：2.0.0.68\n更新时间：2026-12-21 16:34\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
-              "size": 28167034
+              "size": 28167046
             },
             {
-              "version": "2.0.0.67",
-              "date": "2026-12-21T08:21:00Z",
-              "localizedDescription": "更新版本：2.0.0.67\n更新时间：2026-12-21 16:21\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 签名小组件看不到自签应用：宿主读 SideStore 签名数据库只认旧库名，现新旧两个库名都认，桌面小组件与 Widget 应用恢复显示自签应用与剩余天数；签名数据读取诊断日志补全\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
+              "version": "2.0.0.68",
+              "date": "2026-12-21T08:34:48Z",
+              "localizedDescription": "更新版本：2.0.0.68\n更新时间：2026-12-21 16:34\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
-              "size": 28167034
+              "size": 28167046
             },
             {
-              "version": "2.0.0.67",
-              "date": "2026-12-21T08:21:00Z",
-              "localizedDescription": "更新版本：2.0.0.67\n更新时间：2026-12-21 16:21\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 签名小组件看不到自签应用：宿主读 SideStore 签名数据库只认旧库名，现新旧两个库名都认，桌面小组件与 Widget 应用恢复显示自签应用与剩余天数；签名数据读取诊断日志补全\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
+              "version": "2.0.0.68",
+              "date": "2026-12-21T08:34:48Z",
+              "localizedDescription": "更新版本：2.0.0.68\n更新时间：2026-12-21 16:34\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
-              "size": 28167034
+              "size": 28167046
             },
             {
-              "version": "2.0.0.67",
-              "date": "2026-12-21T08:21:00Z",
-              "localizedDescription": "更新版本：2.0.0.67\n更新时间：2026-12-21 16:21\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 签名小组件看不到自签应用：宿主读 SideStore 签名数据库只认旧库名，现新旧两个库名都认，桌面小组件与 Widget 应用恢复显示自签应用与剩余天数；签名数据读取诊断日志补全\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
+              "version": "2.0.0.68",
+              "date": "2026-12-21T08:34:48Z",
+              "localizedDescription": "更新版本：2.0.0.68\n更新时间：2026-12-21 16:34\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
-              "size": 28167034
+              "size": 28167046
             },
             {
-              "version": "2.0.0.67",
-              "date": "2026-12-21T08:21:00Z",
-              "localizedDescription": "更新版本：2.0.0.67\n更新时间：2026-12-21 16:21\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 签名小组件看不到自签应用：宿主读 SideStore 签名数据库只认旧库名，现新旧两个库名都认，桌面小组件与 Widget 应用恢复显示自签应用与剩余天数；签名数据读取诊断日志补全\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
+              "version": "2.0.0.68",
+              "date": "2026-12-21T08:34:48Z",
+              "localizedDescription": "更新版本：2.0.0.68\n更新时间：2026-12-21 16:34\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓应用打开报「找不到 APK 文件」：打开前校验 base.apk staging 落盘（大小对不上自动重拷，仍失败中止打开并报错，不再让核心扑空）；核心停止后的数据回写不再删掉 staging 的 base.apk（与下次启动竞态的根源）；旧容器清理显式跳过核心容器",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
-              "size": 28167034
+              "size": 28167046
             }
           ]
         }
