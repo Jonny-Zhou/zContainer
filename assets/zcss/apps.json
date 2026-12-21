@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "内置 SideStore 的桌面式容器应用",
-      "version": "2.0.0.70",
-      "versionDate": "2026-12-21T11:10:08Z",
-      "versionDescription": "更新时间：2026-12-21 19:10\n\n修复：\n- 安卓内部存储 Storage 层层嵌套（Shared Storage 里套 Storage 再套 Storage）：同步前把嵌套的内部存储树上提合并回根目录，较新文件胜出，逐文件校验后删空壳，数据不丢；同步加自嵌套守卫，嵌套不再逐轮放大",
+      "version": "2.0.0.71",
+      "versionDate": "2026-12-21T11:48:43Z",
+      "versionDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 11:48\n文件大小：27.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-      "localizedDescription": "更新版本：2.0.0.70\n更新时间：2026-12-21 19:10\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓内部存储 Storage 层层嵌套（Shared Storage 里套 Storage 再套 Storage）：同步前把嵌套的内部存储树上提合并回根目录，较新文件胜出，逐文件校验后删空壳，数据不丢；同步加自嵌套守卫，嵌套不再逐轮放大",
+      "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 11:48\n文件大小：27.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 28179390,
+      "size": 27705419,
       "versions": [
         {
-          "version": "2.0.0.70",
-          "date": "2026-12-21T11:10:08Z",
-          "localizedDescription": "更新版本：2.0.0.70\n更新时间：2026-12-21 19:10\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓内部存储 Storage 层层嵌套（Shared Storage 里套 Storage 再套 Storage）：同步前把嵌套的内部存储树上提合并回根目录，较新文件胜出，逐文件校验后删空壳，数据不丢；同步加自嵌套守卫，嵌套不再逐轮放大",
+          "version": "2.0.0.71",
+          "date": "2026-12-21T11:48:43Z",
+          "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 11:48\n文件大小：27.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-          "size": 28179390,
+          "size": 27705419,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.70",
-              "date": "2026-12-21T11:10:08Z",
-              "localizedDescription": "更新版本：2.0.0.70\n更新时间：2026-12-21 19:10\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓内部存储 Storage 层层嵌套（Shared Storage 里套 Storage 再套 Storage）：同步前把嵌套的内部存储树上提合并回根目录，较新文件胜出，逐文件校验后删空壳，数据不丢；同步加自嵌套守卫，嵌套不再逐轮放大",
+              "version": "2.0.0.71",
+              "date": "2026-12-21T11:48:43Z",
+              "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 11:48\n文件大小：27.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-              "size": 28179390,
+              "size": 27705419,
               "minOSVersion": "17.0"
             }
           ]
