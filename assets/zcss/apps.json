@@ -14,16 +14,69 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "内置 SideStore 的桌面式容器应用",
-      "version": "2.0.0.65",
-      "versionDate": "2026-12-21T06:39:49Z",
-      "versionDescription": "更新版本：2.0.0.65\n更新时间：2026-12-21 14:39\n文件大小：28.2 MB（较上版 +0.1 MB）\n\n更新：\n- 启动时自动清理安卓应用旧数据文件夹：有数据的先迁到 Android/data 再删，新装安卓应用不再生成空数据文件夹；安卓应用设置页数据大小按实际数据计算\n- 冷启动桌面图标首帧直接显示，不再滑动一下才出现\n- 屏幕常亮应用列表里，安卓应用名称旁加安卓标\n\n优化：\n- 发热优化：桌面快照内容没变时不重复渲染，壁纸覆盖轮询降频，图标缓存分批淘汰，发热采样在温度正常时降频",
+      "version": "2.0.0.66",
+      "versionDate": "2026-12-21T07:12:44Z",
+      "versionDescription": "更新版本：2.0.0.66\n更新时间：2026-12-21 15:12\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- ZCDroid 核心检查一直失败：核心版本文件是扁平格式，宿主按旧格式解析必然失败；现两种格式都认，检查恢复正常\n- 核心检查失败时显示具体原因（网络/服务器/解析），日志同步记录，不再只报「检查失败」\n- 核心版本拉取自动重试，raw 拉不到时改走 GitHub API 备选\n- 核心建议更新 ZC 时明确提示「建议先更新 ZC」，不再误报检查失败",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
-      "localizedDescription": "更新版本：2.0.0.65\n更新时间：2026-12-21 14:39\n文件大小：28.2 MB（较上版 +0.1 MB）\n\n更新：\n- 启动时自动清理安卓应用旧数据文件夹：有数据的先迁到 Android/data 再删，新装安卓应用不再生成空数据文件夹；安卓应用设置页数据大小按实际数据计算\n- 冷启动桌面图标首帧直接显示，不再滑动一下才出现\n- 屏幕常亮应用列表里，安卓应用名称旁加安卓标\n\n优化：\n- 发热优化：桌面快照内容没变时不重复渲染，壁纸覆盖轮询降频，图标缓存分批淘汰，发热采样在温度正常时降频",
+      "localizedDescription": "更新版本：2.0.0.66\n更新时间：2026-12-21 15:12\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- ZCDroid 核心检查一直失败：核心版本文件是扁平格式，宿主按旧格式解析必然失败；现两种格式都认，检查恢复正常\n- 核心检查失败时显示具体原因（网络/服务器/解析），日志同步记录，不再只报「检查失败」\n- 核心版本拉取自动重试，raw 拉不到时改走 GitHub API 备选\n- 核心建议更新 ZC 时明确提示「建议先更新 ZC」，不再误报检查失败",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 28151775,
+      "size": 28163428,
       "versions": [
+        {
+          "version": "2.0.0.66",
+          "date": "2026-12-21T07:12:44Z",
+          "localizedDescription": "更新版本：2.0.0.66\n更新时间：2026-12-21 15:12\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- ZCDroid 核心检查一直失败：核心版本文件是扁平格式，宿主按旧格式解析必然失败；现两种格式都认，检查恢复正常\n- 核心检查失败时显示具体原因（网络/服务器/解析），日志同步记录，不再只报「检查失败」\n- 核心版本拉取自动重试，raw 拉不到时改走 GitHub API 备选\n- 核心建议更新 ZC 时明确提示「建议先更新 ZC」，不再误报检查失败",
+          "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
+          "size": 28163428,
+          "appPermissions": {
+            "entitlements": [
+              "com.apple.developer.healthkit",
+              "com.apple.developer.healthkit.access",
+              "com.apple.developer.healthkit.background-delivery",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "com.apple.security.application-groups",
+              "get-task-allow",
+              "keychain-access-groups"
+            ],
+            "privacy": {
+              "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+              "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+              "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+              "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+              "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+              "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+              "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+              "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+              "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+              "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
+              "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+              "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+              "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+              "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+              "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+              "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+              "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+              "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+              "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+              "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+              "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
+            }
+          }
+        },
         {
           "version": "2.0.0.65",
           "date": "2026-12-21T06:39:49Z",
@@ -349,40 +402,55 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.64",
-              "date": "2026-12-21T05:42:31Z",
-              "localizedDescription": "更新版本：2.0.0.64\n更新时间：2026-12-21 13:42\n文件大小：28.1 MB（较上版 +0.0 MB）\n\n修复：\n- 宿主字体再次闪退：符号化定位到宿主取字号处——系统返回的字体对象不是 UIFont，宿主对它取字号即崩。取字号改走字体描述符，不再对字体对象发消息；应用字体前先自检，自检不过不应用\n- 字体崩溃保护计数被应用动作清零：重新应用后又崩。计数改为跨重启累计，重新应用只给一次试运行机会，再崩立即停用\n- 手机发热：更新检查改为十分钟节流（此前每次回到桌面都全量下载检查），安卓导航栏在无安卓窗口时停掉刷新链，新增发热采样日志（帧率/温度状态/唤醒次数）\n\n优化：\n- 安卓内部存储路径写入启动配置（核心 1.0.41 起直接使用宿主布局）\n- 安卓数据回写改合并语义：只补新文件与较新文件，永不镜像删除，避免暂存不完整时误删数据"
+              "version": "2.0.0.66",
+              "date": "2026-12-21T07:12:44Z",
+              "localizedDescription": "更新版本：2.0.0.66\n更新时间：2026-12-21 15:12\n文件大小：28.2 MB（较上版 +0.0 MB）\n\n修复：\n- ZCDroid 核心检查一直失败：核心版本文件是扁平格式，宿主按旧格式解析必然失败；现两种格式都认，检查恢复正常\n- 核心检查失败时显示具体原因（网络/服务器/解析），日志同步记录，不再只报「检查失败」\n- 核心版本拉取自动重试，raw 拉不到时改走 GitHub API 备选\n- 核心建议更新 ZC 时明确提示「建议先更新 ZC」，不再误报检查失败",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
+              "size": 28163428
+            },
+            {
+              "version": "2.0.0.65",
+              "date": "2026-12-21T06:39:49Z",
+              "localizedDescription": "更新版本：2.0.0.65\n更新时间：2026-12-21 14:39\n文件大小：28.2 MB（较上版 +0.1 MB）\n\n更新：\n- 启动时自动清理安卓应用旧数据文件夹：有数据的先迁到 Android/data 再删，新装安卓应用不再生成空数据文件夹；安卓应用设置页数据大小按实际数据计算\n- 冷启动桌面图标首帧直接显示，不再滑动一下才出现\n- 屏幕常亮应用列表里，安卓应用名称旁加安卓标\n\n优化：\n- 发热优化：桌面快照内容没变时不重复渲染，壁纸覆盖轮询降频，图标缓存分批淘汰，发热采样在温度正常时降频",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
+              "size": 28151775
             },
             {
               "version": "2.0.0.63",
               "date": "2026-12-21T04:33:56Z",
-              "localizedDescription": "更新版本：2.0.0.63\n更新时间：2026-12-21 12:33\n文件大小：28.1 MB（较上版 +0.0 MB）\n\n修复：\n- 2.0.0.62 装完闪退：宿主字体在 2.0.0.62 撤掉了崩溃保护，文楷一开就进界面排版、启动即崩。恢复崩溃保护（连死两次自动停用字体、界面照常打开，重新应用字体再试），字体改纯名称创建，不再走带字重特征的描述符解析\n- 闪退时日志丢行：启动关键行与字体判定改为立即落盘，下次出问题日志能定位到崩溃前一步"
+              "localizedDescription": "更新版本：2.0.0.63\n更新时间：2026-12-21 12:33\n文件大小：28.1 MB（较上版 +0.0 MB）\n\n修复：\n- 2.0.0.62 装完闪退：宿主字体在 2.0.0.62 撤掉了崩溃保护，文楷一开就进界面排版、启动即崩。恢复崩溃保护（连死两次自动停用字体、界面照常打开，重新应用字体再试），字体改纯名称创建，不再走带字重特征的描述符解析\n- 闪退时日志丢行：启动关键行与字体判定改为立即落盘，下次出问题日志能定位到崩溃前一步",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
+              "size": 28148306
             },
             {
               "version": "2.0.0.62",
               "date": "2026-12-21T03:42:12Z",
-              "localizedDescription": "更新版本：2.0.0.62\n更新时间：2026-12-21 11:42\n文件大小：28.1 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓内部存储同步不到：核心内部存储里的 15 项全是空目录，同步只搬文件、在宿主侧建不出目录，Android/Shared Storage 一直是空的。现在目录与文件一起双向镜像，启动或关闭安卓应用后即可在文件 App 里看到内部存储内容\n- 界面字体应用后闪退：宿主字体不再走替换钩子。宿主只注册字体文件，界面文字直接用所选字体排版（按系统文本样式的字号与字重），排版拿到的全是系统生成的真字体，不再闪退；客体应用的字体替换保持不变\n- 屏幕常亮打开后没有应用列表：改为独立页面——通用里打开「屏幕常亮」开关即进入选择页面，在里面逐个应用开关；关就是关\n\n说明：本版未经真机测试（本地构建与检查通过）。安卓新布局请配合核心 1.0.40 使用。"
+              "localizedDescription": "更新版本：2.0.0.62\n更新时间：2026-12-21 11:42\n文件大小：28.1 MB（较上版 +0.0 MB）\n\n修复：\n- 安卓内部存储同步不到：核心内部存储里的 15 项全是空目录，同步只搬文件、在宿主侧建不出目录，Android/Shared Storage 一直是空的。现在目录与文件一起双向镜像，启动或关闭安卓应用后即可在文件 App 里看到内部存储内容\n- 界面字体应用后闪退：宿主字体不再走替换钩子。宿主只注册字体文件，界面文字直接用所选字体排版（按系统文本样式的字号与字重），排版拿到的全是系统生成的真字体，不再闪退；客体应用的字体替换保持不变\n- 屏幕常亮打开后没有应用列表：改为独立页面——通用里打开「屏幕常亮」开关即进入选择页面，在里面逐个应用开关；关就是关\n\n说明：本版未经真机测试（本地构建与检查通过）。安卓新布局请配合核心 1.0.40 使用。",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
+              "size": 28136103
             },
             {
               "version": "2.0.0.61",
               "date": "2026-12-21T02:51:59Z",
-              "localizedDescription": "更新版本：2.0.0.61\n更新时间：2026-12-21 10:51\n文件大小：28.1 MB（较上版 +0.0 MB）\n\n修复：\n- 界面字体应用后闪退：前两版修的是字体对象的生成方式，崩溃仍在，问题出在替换发生的层级。这一版换路线：字体替换只走系统字体工厂一条路，不再在更底层的文字引擎上做替换。界面排版拿到的每个字体都是系统工厂生成的真字体，坏字体最多不生效、自动回退系统字体，不再闪退\n- 安卓应用壳没有自动迁移：启动时一次性把 Applications 里残留的安卓应用壳全部迁移到 Android/Apps（复制校验后删除旧壳，失败保留原位置、下次启动重试），与数据迁移同批，不用逐个打开触发\n- 安卓内部存储看不见：安卓的内部存储（/sdcard）现在出现在根目录 Android/Shared Storage，可在文件 App 里查看和管理；与核心容器内的内部存储在启动和核心停止时双向同步（两边都改过时保留较新的一份，同步失败保留原样、下次重试）\n\n说明：本版未经真机测试（本地构建与检查通过）。安卓新布局请配合核心 1.0.40 使用。"
+              "localizedDescription": "更新版本：2.0.0.61\n更新时间：2026-12-21 10:51\n文件大小：28.1 MB（较上版 +0.0 MB）\n\n修复：\n- 界面字体应用后闪退：前两版修的是字体对象的生成方式，崩溃仍在，问题出在替换发生的层级。这一版换路线：字体替换只走系统字体工厂一条路，不再在更底层的文字引擎上做替换。界面排版拿到的每个字体都是系统工厂生成的真字体，坏字体最多不生效、自动回退系统字体，不再闪退\n- 安卓应用壳没有自动迁移：启动时一次性把 Applications 里残留的安卓应用壳全部迁移到 Android/Apps（复制校验后删除旧壳，失败保留原位置、下次启动重试），与数据迁移同批，不用逐个打开触发\n- 安卓内部存储看不见：安卓的内部存储（/sdcard）现在出现在根目录 Android/Shared Storage，可在文件 App 里查看和管理；与核心容器内的内部存储在启动和核心停止时双向同步（两边都改过时保留较新的一份，同步失败保留原样、下次重试）\n\n说明：本版未经真机测试（本地构建与检查通过）。安卓新布局请配合核心 1.0.40 使用。",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
+              "size": 28117059
             },
             {
               "version": "2.0.0.60",
               "date": "2026-12-21T02:03:38Z",
-              "localizedDescription": "更新版本：2.0.0.60\n更新时间：2026-12-21 10:03\n文件大小：26.8 MB（较上版 +0.0 MB）\n\n修复：\n- 界面字体应用后闪退：字体替换有一条路径返回了系统不认的字体对象，界面排版时直接崩溃。全面审计所有字体替换入口，统一改为系统字体工厂生成并逐个验证（类型、字号、家族），验证不过自动回退系统字体，坏字体不再让 zContainer 闪退\n- 安卓数据自动全量迁移：zContainer 启动时一次性把所有安卓应用数据批量迁移到根目录 Android/data（校验复制后清除核心容器里的旧副本，失败保留旧位置、下次启动重试），不用再逐个打开应用触发迁移\n\n说明：本版未经真机测试（本地构建与检查通过）。安卓新布局请配合核心 1.0.40 使用。"
+              "localizedDescription": "更新版本：2.0.0.60\n更新时间：2026-12-21 10:03\n文件大小：26.8 MB（较上版 +0.0 MB）\n\n修复：\n- 界面字体应用后闪退：字体替换有一条路径返回了系统不认的字体对象，界面排版时直接崩溃。全面审计所有字体替换入口，统一改为系统字体工厂生成并逐个验证（类型、字号、家族），验证不过自动回退系统字体，坏字体不再让 zContainer 闪退\n- 安卓数据自动全量迁移：zContainer 启动时一次性把所有安卓应用数据批量迁移到根目录 Android/data（校验复制后清除核心容器里的旧副本，失败保留旧位置、下次启动重试），不用再逐个打开应用触发迁移\n\n说明：本版未经真机测试（本地构建与检查通过）。安卓新布局请配合核心 1.0.40 使用。",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
+              "size": 28108919
             },
             {
               "version": "2.0.0.58",
               "date": "2026-12-21T00:47:18Z",
-              "localizedDescription": "更新版本：2.0.0.58\n更新时间：2026-12-21 08:47\n文件大小：26.8 MB（较上版 +0.0 MB）\n\n更新：\n- 客体打开/关闭动画全部移除：应用直接打开、窗口打开/最小化/关闭直来直去，不再有放大动画与启动盖；SideStore 启动与 zContainer 原生启动保留\n- 屏幕常亮：通用总开关 + 应用列表独立开关，宿主按前台应用生效、桌面默认关\n- 存储管理：已安装列表中安卓应用名称后加 Android 小徽标，与同名 iOS 应用区分\n\n修复：\n- 分享到容器内应用不识别：客体 URL scheme 路由补齐，宿主为每个客体 scheme 写路由记录，客体 scheme 链接直达对应客体；分享的纯文本带链接也能提取链接打开\n- 左滑返回真修复：设置与 SideStore 原生左滑逐级返回、最后一下回桌面\n- 安卓设置打不开：先关设置页再开核心客体，并等核心客体完全停稳再启动，设置页可直开\n- 字体崩溃修复：字体工厂真字体与字号验证、异常回退系统字体；字体应用后重启可正常拉起\n- zContainer 本体更新并入四样共享通知：词表、JIT 载荷、安卓核心与本体更新一条通知呈现\n\n说明：本版未经真机测试（本地构建与检查通过）。安卓新布局请配合核心 1.0.40 使用；核心未到 1.0.40 时安卓应用仍按旧路径打开。"
+              "localizedDescription": "更新版本：2.0.0.58\n更新时间：2026-12-21 08:47\n文件大小：26.8 MB（较上版 +0.0 MB）\n\n更新：\n- 客体打开/关闭动画全部移除：应用直接打开、窗口打开/最小化/关闭直来直去，不再有放大动画与启动盖；SideStore 启动与 zContainer 原生启动保留\n- 屏幕常亮：通用总开关 + 应用列表独立开关，宿主按前台应用生效、桌面默认关\n- 存储管理：已安装列表中安卓应用名称后加 Android 小徽标，与同名 iOS 应用区分\n\n修复：\n- 分享到容器内应用不识别：客体 URL scheme 路由补齐，宿主为每个客体 scheme 写路由记录，客体 scheme 链接直达对应客体；分享的纯文本带链接也能提取链接打开\n- 左滑返回真修复：设置与 SideStore 原生左滑逐级返回、最后一下回桌面\n- 安卓设置打不开：先关设置页再开核心客体，并等核心客体完全停稳再启动，设置页可直开\n- 字体崩溃修复：字体工厂真字体与字号验证、异常回退系统字体；字体应用后重启可正常拉起\n- zContainer 本体更新并入四样共享通知：词表、JIT 载荷、安卓核心与本体更新一条通知呈现\n\n说明：本版未经真机测试（本地构建与检查通过）。安卓新布局请配合核心 1.0.40 使用；核心未到 1.0.40 时安卓应用仍按旧路径打开。",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer+SideStore.ipa",
+              "size": 28099426
             }
-          ],
-          "version": "2.0.0.65",
-          "date": "2026-12-21T06:39:49Z",
-          "size": 28151775,
-          "localizedDescription": "更新版本：2.0.0.65\n更新时间：2026-12-21 14:39\n文件大小：28.2 MB（较上版 +0.1 MB）\n\n更新：\n- 启动时自动清理安卓应用旧数据文件夹：有数据的先迁到 Android/data 再删，新装安卓应用不再生成空数据文件夹；安卓应用设置页数据大小按实际数据计算\n- 冷启动桌面图标首帧直接显示，不再滑动一下才出现\n- 屏幕常亮应用列表里，安卓应用名称旁加安卓标\n\n优化：\n- 发热优化：桌面快照内容没变时不重复渲染，壁纸覆盖轮询降频，图标缓存分批淘汰，发热采样在温度正常时降频"
+          ]
         }
       ],
       "appPermissions": {
