@@ -819,7 +819,19 @@ class Checker:
             return
         need = inject_permissions.ipa_permissions(self.args.path)
         with open(source_path) as f:
-            declared = (json.load(f)['apps'][0].get('appPermissions') or {})
+            source = json.load(f)
+        declared = (source['apps'][0].get('appPermissions') or {})
+        # No placeholder screenshots (Jonny, 2026-12-21): the
+        # template's screenshots/1.png showed as an empty frame
+        # in the source intro. Real screenshots only.
+        shots = []
+        for app in source.get('apps', []):
+            shots += app.get('screenshotURLs') or []
+            for ver in app.get('versions') or []:
+                shots += ver.get('screenshotURLs') or []
+        placeholders = [s for s in shots if s.endswith('screenshots/1.png')]
+        self.expect(not placeholders, 'source has no placeholder screenshots',
+                    f'placeholder: {placeholders}')
         missing_ent = [e for e in need['entitlements'] if e not in declared.get('entitlements', [])]
         missing_priv = [k for k in need['privacy'] if k not in declared.get('privacy', {})]
         self.expect(not missing_ent, f'source declares all {len(need["entitlements"])} entitlements',

@@ -36,6 +36,14 @@ jobs:
               echo "::error::non-numeric size in $json"
               exit 1
             fi
+            # No placeholder screenshots (Jonny, 2026-12-21):
+            # the template's screenshots/1.png showed as an
+            # empty frame in the source intro. Real screenshots
+            # only; no screenshots means no screenshotURLs.
+            if jq -e '[.apps[] | (.screenshotURLs[]?, (.versions[]?.screenshotURLs[]?))] | any(test("screenshots/1\\.png$"))' "$json" >/dev/null; then
+              echo "::error::placeholder screenshot in $json"
+              exit 1
+            fi
             jq -r '.apps[0].versions[0].localizedDescription // .apps[0].localizedDescription // empty' "$json" > /tmp/notes.md
             # The first line names the version (Jonny,
             # 2026-12-21): 更新版本：X.Y.Z, then the time.
