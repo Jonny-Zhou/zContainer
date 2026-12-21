@@ -16,9 +16,9 @@
       "subtitle": "桌面式容器应用",
       "version": "2.0.0.71",
       "versionDate": "2026-12-21T11:48:43Z",
-      "versionDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 11:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
+      "versionDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 19:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-      "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 11:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
+      "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 19:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
@@ -27,7 +27,7 @@
         {
           "version": "2.0.0.71",
           "date": "2026-12-21T11:48:43Z",
-          "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 11:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
+          "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 19:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
           "size": 11710457,
           "minOSVersion": "17.0",
@@ -86,7 +86,7 @@
             {
               "version": "2.0.0.71",
               "date": "2026-12-21T11:48:43Z",
-              "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 11:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
+              "localizedDescription": "更新版本：2.0.0.71\n更新时间：2026-12-21 19:48\n文件大小：11.7 MB（较上版 -0.5 MB）\n\n更新：\n- 移除安卓应用支持：ZCDroid 核心、APK 安装、安卓设置与导航栏全部拆除，zContainer 回归纯 iOS 容器\n- 首次启动自动清理已安装的安卓应用、核心与数据，iOS 应用与签名数据不受影响（清理日志在 Documents/Logs/ZCSS.log，搜 android-cleanup）\n- StikJIT 保留：附着状态与重新附着改按最近一次 JIT 客体\n- 续签、SideStore 窗口模式与汉化不变",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
               "size": 11710457,
               "minOSVersion": "17.0"
