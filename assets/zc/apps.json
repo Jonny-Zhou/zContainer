@@ -14,16 +14,70 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.88",
-      "versionDate": "2026-12-22T14:33:59Z",
-      "versionDescription": "更新版本：2.0.0.88\n更新时间：2026-12-22 22:33\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 选视频壁纸转圈、退出重进又进保护模式：壁纸提交时先清转圈再上桌面，设置预览立即显示新壁纸；播放器改到桌面首帧呈现后、桌面可见时才安装，不再堵住启动遮罩和保护模式判定\n- 视频首帧兜底：首帧信号丢失时自动恢复，超时自动回海报并留日志，不再无限等待\n",
+      "version": "2.0.0.89",
+      "versionDate": "2026-12-22T15:12:59Z",
+      "versionDescription": "更新版本：2.0.0.89\n更新时间：2026-12-22 23:12\n文件大小：8.1 MB（较上版 +0.0 MB）\n\n修复：\n- 视频壁纸选了不动、退出重进被保护切回默认壁纸：对照早期正常版与 LC 原版，播放器恢复早期立即预滚（不再等桌面可见才装），视频文件改后台异步预载、不堵主线程，删掉首帧看门狗拆除\n- 启动保护改两连败才隔离视频、三连败才隔离海报，桌面一出现就记已呈现，手动杀应用不再误切默认壁纸",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-      "localizedDescription": "更新版本：2.0.0.88\n更新时间：2026-12-22 22:33\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 选视频壁纸转圈、退出重进又进保护模式：壁纸提交时先清转圈再上桌面，设置预览立即显示新壁纸；播放器改到桌面首帧呈现后、桌面可见时才安装，不再堵住启动遮罩和保护模式判定\n- 视频首帧兜底：首帧信号丢失时自动恢复，超时自动回海报并留日志，不再无限等待\n",
+      "localizedDescription": "更新版本：2.0.0.89\n更新时间：2026-12-22 23:12\n文件大小：8.1 MB（较上版 +0.0 MB）\n\n修复：\n- 视频壁纸选了不动、退出重进被保护切回默认壁纸：对照早期正常版与 LC 原版，播放器恢复早期立即预滚（不再等桌面可见才装），视频文件改后台异步预载、不堵主线程，删掉首帧看门狗拆除\n- 启动保护改两连败才隔离视频、三连败才隔离海报，桌面一出现就记已呈现，手动杀应用不再误切默认壁纸",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 8441070,
+      "size": 8441405,
       "versions": [
+        {
+          "version": "2.0.0.89",
+          "date": "2026-12-22T15:12:59Z",
+          "localizedDescription": "更新版本：2.0.0.89\n更新时间：2026-12-22 23:12\n文件大小：8.1 MB（较上版 +0.0 MB）\n\n修复：\n- 视频壁纸选了不动、退出重进被保护切回默认壁纸：对照早期正常版与 LC 原版，播放器恢复早期立即预滚（不再等桌面可见才装），视频文件改后台异步预载、不堵主线程，删掉首帧看门狗拆除\n- 启动保护改两连败才隔离视频、三连败才隔离海报，桌面一出现就记已呈现，手动杀应用不再误切默认壁纸",
+          "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
+          "size": 8441405,
+          "minOSVersion": "17.0",
+          "appPermissions": {
+            "entitlements": [
+              "com.apple.developer.healthkit",
+              "com.apple.developer.healthkit.access",
+              "com.apple.developer.healthkit.background-delivery",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "com.apple.security.application-groups",
+              "get-task-allow",
+              "keychain-access-groups"
+            ],
+            "privacy": {
+              "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+              "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+              "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+              "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+              "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+              "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+              "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+              "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+              "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+              "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+              "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
+              "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+              "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+              "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+              "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+              "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+              "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+              "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+              "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+              "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+              "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+              "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+              "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+              "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+              "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
+            }
+          }
+        },
         {
           "version": "2.0.0.88",
           "date": "2026-12-22T14:33:59Z",
@@ -81,12 +135,6 @@
       ],
       "releaseChannels": [
         {
-          "version": "2.0.0.88",
-          "date": "2026-12-22T14:33:59Z",
-          "localizedDescription": "更新版本：2.0.0.88\n更新时间：2026-12-22 22:33\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 选视频壁纸转圈、退出重进又进保护模式：壁纸提交时先清转圈再上桌面，设置预览立即显示新壁纸；播放器改到桌面首帧呈现后、桌面可见时才安装，不再堵住启动遮罩和保护模式判定\n- 视频首帧兜底：首帧信号丢失时自动恢复，超时自动回海报并留日志，不再无限等待\n",
-          "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-          "size": 8441070,
-          "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
               "com.apple.developer.healthkit",
@@ -132,7 +180,25 @@
               "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
               "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
             }
-          }
+          },
+          "releases": [
+            {
+              "version": "2.0.0.89",
+              "date": "2026-12-22T15:12:59Z",
+              "localizedDescription": "更新版本：2.0.0.89\n更新时间：2026-12-22 23:12\n文件大小：8.1 MB（较上版 +0.0 MB）\n\n修复：\n- 视频壁纸选了不动、退出重进被保护切回默认壁纸：对照早期正常版与 LC 原版，播放器恢复早期立即预滚（不再等桌面可见才装），视频文件改后台异步预载、不堵主线程，删掉首帧看门狗拆除\n- 启动保护改两连败才隔离视频、三连败才隔离海报，桌面一出现就记已呈现，手动杀应用不再误切默认壁纸",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
+              "size": 8441405,
+              "minOSVersion": "17.0"
+            },
+            {
+              "version": "2.0.0.88",
+              "date": "2026-12-22T14:33:59Z",
+              "localizedDescription": "更新版本：2.0.0.88\n更新时间：2026-12-22 22:33\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 选视频壁纸转圈、退出重进又进保护模式：壁纸提交时先清转圈再上桌面，设置预览立即显示新壁纸；播放器改到桌面首帧呈现后、桌面可见时才安装，不再堵住启动遮罩和保护模式判定\n- 视频首帧兜底：首帧信号丢失时自动恢复，超时自动回海报并留日志，不再无限等待\n",
+              "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
+              "size": 8441070,
+              "minOSVersion": "17.0"
+            }
+          ]
         }
       ],
       "appPermissions": {
