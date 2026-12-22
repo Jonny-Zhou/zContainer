@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.76",
-      "versionDate": "2026-12-22T10:11:09Z",
-      "versionDescription": "更新版本：2.0.0.76\n更新时间：2026-12-22 18:11\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面 Dock 里 Muse 图标深色恢复：每次启动重写深色图标，清图标缓存后也立即写回\n",
+      "version": "2.0.0.77",
+      "versionDate": "2026-12-22T10:47:02Z",
+      "versionDescription": "更新版本：2.0.0.77\n更新时间：2026-12-22 18:47\n文件大小：8.4 MB（较上版 -0.0 MB）\n\n更新：\n- 签名小组件 2×2 角标改回 SideStore 原版标记\n- SideStore 延迟卡片形状同应用卡片、胶囊字缩小，当前服务器速率按是否最优上色（绿最优、黄有更快的，只显示不切换）\n- SideStore 启动关闭动画改跟设置一样\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
       "localizedDescription": "更新版本：2.0.0.76\n更新时间：2026-12-22 18:11\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面 Dock 里 Muse 图标深色恢复：每次启动重写深色图标，清图标缓存后也立即写回\n",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 8411928,
+      "size": 8409199,
       "versions": [
         {
-          "version": "2.0.0.76",
-          "date": "2026-12-22T10:11:09Z",
-          "localizedDescription": "更新版本：2.0.0.76\n更新时间：2026-12-22 18:11\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面 Dock 里 Muse 图标深色恢复：每次启动重写深色图标，清图标缓存后也立即写回\n",
+          "version": "2.0.0.77",
+          "date": "2026-12-22T10:47:02Z",
+          "localizedDescription": "更新版本：2.0.0.77\n更新时间：2026-12-22 18:47\n文件大小：8.4 MB（较上版 -0.0 MB）\n\n更新：\n- 签名小组件 2×2 角标改回 SideStore 原版标记\n- SideStore 延迟卡片形状同应用卡片、胶囊字缩小，当前服务器速率按是否最优上色（绿最优、黄有更快的，只显示不切换）\n- SideStore 启动关闭动画改跟设置一样\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-          "size": 8411928,
+          "size": 8409199,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -81,11 +81,11 @@
       ],
       "releaseChannels": [
         {
-          "version": "2.0.0.76",
-          "date": "2026-12-22T10:11:09Z",
-          "localizedDescription": "更新版本：2.0.0.76\n更新时间：2026-12-22 18:11\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面 Dock 里 Muse 图标深色恢复：每次启动重写深色图标，清图标缓存后也立即写回\n",
+          "version": "2.0.0.77",
+          "date": "2026-12-22T10:47:02Z",
+          "localizedDescription": "更新版本：2.0.0.77\n更新时间：2026-12-22 18:47\n文件大小：8.4 MB（较上版 -0.0 MB）\n\n更新：\n- 签名小组件 2×2 角标改回 SideStore 原版标记\n- SideStore 延迟卡片形状同应用卡片、胶囊字缩小，当前服务器速率按是否最优上色（绿最优、黄有更快的，只显示不切换）\n- SideStore 启动关闭动画改跟设置一样\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-          "size": 8411928,
+          "size": 8409199,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
