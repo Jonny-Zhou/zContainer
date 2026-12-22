@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.79",
-      "versionDate": "2026-12-22T11:34:11Z",
-      "versionDescription": "更新版本：2.0.0.79\n更新时间：2026-12-22 19:34\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面卡住进不去：视频壁纸规格读取移出启动主线程，半成品视频不再堵死首帧\n- 启动恢复保护：上次启动没进桌面，下次自动隔离视频壁纸回海报图，桌面先恢复正常\n",
+      "version": "2.0.0.80",
+      "versionDate": "2026-12-22T11:59:30Z",
+      "versionDescription": "更新版本：2.0.0.80\n更新时间：2026-12-22 19:59\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- Data 数据文件夹恢复在文件 App 显示，自己管理客体数据\n- 包名以 .app 结尾的应用，数据文件夹不再被文件 App 显示成应用（已有文件夹自动改名，数据不动）\n- 选视频壁纸一直转圈：转码无进展自动取消并改用原视频，不再无限等待\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
       "localizedDescription": "更新版本：2.0.0.76\n更新时间：2026-12-22 18:11\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面 Dock 里 Muse 图标深色恢复：每次启动重写深色图标，清图标缓存后也立即写回\n",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 8418375,
+      "size": 8428766,
       "versions": [
         {
-          "version": "2.0.0.79",
-          "date": "2026-12-22T11:34:11Z",
-          "localizedDescription": "更新版本：2.0.0.79\n更新时间：2026-12-22 19:34\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面卡住进不去：视频壁纸规格读取移出启动主线程，半成品视频不再堵死首帧\n- 启动恢复保护：上次启动没进桌面，下次自动隔离视频壁纸回海报图，桌面先恢复正常\n",
+          "version": "2.0.0.80",
+          "date": "2026-12-22T11:59:30Z",
+          "localizedDescription": "更新版本：2.0.0.80\n更新时间：2026-12-22 19:59\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- Data 数据文件夹恢复在文件 App 显示，自己管理客体数据\n- 包名以 .app 结尾的应用，数据文件夹不再被文件 App 显示成应用（已有文件夹自动改名，数据不动）\n- 选视频壁纸一直转圈：转码无进展自动取消并改用原视频，不再无限等待\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-          "size": 8418375,
+          "size": 8428766,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -81,11 +81,11 @@
       ],
       "releaseChannels": [
         {
-          "version": "2.0.0.79",
-          "date": "2026-12-22T11:34:11Z",
-          "localizedDescription": "更新版本：2.0.0.79\n更新时间：2026-12-22 19:34\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面卡住进不去：视频壁纸规格读取移出启动主线程，半成品视频不再堵死首帧\n- 启动恢复保护：上次启动没进桌面，下次自动隔离视频壁纸回海报图，桌面先恢复正常\n",
+          "version": "2.0.0.80",
+          "date": "2026-12-22T11:59:30Z",
+          "localizedDescription": "更新版本：2.0.0.80\n更新时间：2026-12-22 19:59\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- Data 数据文件夹恢复在文件 App 显示，自己管理客体数据\n- 包名以 .app 结尾的应用，数据文件夹不再被文件 App 显示成应用（已有文件夹自动改名，数据不动）\n- 选视频壁纸一直转圈：转码无进展自动取消并改用原视频，不再无限等待\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-          "size": 8418375,
+          "size": 8428766,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
