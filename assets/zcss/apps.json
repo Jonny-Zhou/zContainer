@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "内置 SideStore 的桌面式容器应用",
-      "version": "2.0.0.87",
-      "versionDate": "2026-12-22T13:48:14Z",
-      "versionDescription": "更新版本：2.0.0.87\n更新时间：2026-12-22 21:48\n文件大小：24.4 MB（较上版 -0.0 MB）\n\n修复：\n- 选 4K 视频壁纸一直转圈：转码本身没问题，卡在播放前对新视频文件的同步探测，现恢复早期做法直接安装播放器，不再探测、不再转圈\n更新：\n- 客体关闭动画 B：客体窗口关闭、回桌面时缩回图标，与 SideStore、设置一致\n",
+      "version": "2.0.0.88",
+      "versionDate": "2026-12-22T14:26:21Z",
+      "versionDescription": "更新版本：2.0.0.88\n更新时间：2026-12-22 22:26\n文件大小：24.4 MB（较上版 +0.0 MB）\n\n修复：\n- 选视频壁纸转圈、退出重进又进保护模式：壁纸提交时先清转圈再上桌面，设置预览立即显示新壁纸；播放器改到桌面首帧呈现后、桌面可见时才安装，不再堵住启动遮罩和保护模式判定\n- 视频首帧兜底：首帧信号丢失时自动恢复，超时自动回海报并留日志，不再无限等待\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-      "localizedDescription": "更新版本：2.0.0.76\n更新时间：2026-12-22 18:04\n文件大小：24.4 MB（较上版 +0.0 MB）\n\n更新：\n- 桌面编辑菜单加「添加小组件」：App IDs 小组件 2×2 与 4×2，不装 Widget 应用也能加，图标用系统添加小组件样式\n- SideStore「我的应用」延迟条改 D 款横向小条：去掉「最低延迟 3 台」字样，面板形状同下方应用卡片，胶囊延迟在前分级色、当前台标「当前」（只显示，不切换，SideStore 颜色原样）\n\n修复：\n- 桌面 Dock 里 Muse 图标深色恢复：每次启动重写深色图标，清图标缓存后也立即写回\n",
+      "localizedDescription": "更新版本：2.0.0.88\n更新时间：2026-12-22 22:26\n文件大小：24.4 MB（较上版 +0.0 MB）\n\n修复：\n- 选视频壁纸转圈、退出重进又进保护模式：壁纸提交时先清转圈再上桌面，设置预览立即显示新壁纸；播放器改到桌面首帧呈现后、桌面可见时才安装，不再堵住启动遮罩和保护模式判定\n- 视频首帧兜底：首帧信号丢失时自动恢复，超时自动回海报并留日志，不再无限等待\n",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 24430318,
+      "size": 24436272,
       "versions": [
         {
-          "version": "2.0.0.87",
-          "date": "2026-12-22T13:48:14Z",
-          "localizedDescription": "更新版本：2.0.0.87\n更新时间：2026-12-22 21:48\n文件大小：24.4 MB（较上版 -0.0 MB）\n\n修复：\n- 选 4K 视频壁纸一直转圈：转码本身没问题，卡在播放前对新视频文件的同步探测，现恢复早期做法直接安装播放器，不再探测、不再转圈\n更新：\n- 客体关闭动画 B：客体窗口关闭、回桌面时缩回图标，与 SideStore、设置一致\n",
+          "version": "2.0.0.88",
+          "date": "2026-12-22T14:26:21Z",
+          "localizedDescription": "更新版本：2.0.0.88\n更新时间：2026-12-22 22:26\n文件大小：24.4 MB（较上版 +0.0 MB）\n\n修复：\n- 选视频壁纸转圈、退出重进又进保护模式：壁纸提交时先清转圈再上桌面，设置预览立即显示新壁纸；播放器改到桌面首帧呈现后、桌面可见时才安装，不再堵住启动遮罩和保护模式判定\n- 视频首帧兜底：首帧信号丢失时自动恢复，超时自动回海报并留日志，不再无限等待\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-          "size": 24430318,
+          "size": 24436272,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -81,11 +81,11 @@
       ],
       "releaseChannels": [
         {
-          "version": "2.0.0.87",
-          "date": "2026-12-22T13:48:14Z",
-          "localizedDescription": "更新版本：2.0.0.87\n更新时间：2026-12-22 21:48\n文件大小：24.4 MB（较上版 -0.0 MB）\n\n修复：\n- 选 4K 视频壁纸一直转圈：转码本身没问题，卡在播放前对新视频文件的同步探测，现恢复早期做法直接安装播放器，不再探测、不再转圈\n更新：\n- 客体关闭动画 B：客体窗口关闭、回桌面时缩回图标，与 SideStore、设置一致\n",
+          "version": "2.0.0.88",
+          "date": "2026-12-22T14:26:21Z",
+          "localizedDescription": "更新版本：2.0.0.88\n更新时间：2026-12-22 22:26\n文件大小：24.4 MB（较上版 +0.0 MB）\n\n修复：\n- 选视频壁纸转圈、退出重进又进保护模式：壁纸提交时先清转圈再上桌面，设置预览立即显示新壁纸；播放器改到桌面首帧呈现后、桌面可见时才安装，不再堵住启动遮罩和保护模式判定\n- 视频首帧兜底：首帧信号丢失时自动恢复，超时自动回海报并留日志，不再无限等待\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-          "size": 24430318,
+          "size": 24436272,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
