@@ -18,7 +18,7 @@
       "versionDate": "2026-12-22T16:29:19Z",
       "versionDescription": "更新版本：2.0.0.91\n更新时间：2026-12-23 00:29\n文件大小：22.6 MB（较上版 -1.8 MB）\n\n更新：\n- 视频壁纸默认帧率贴边原视频：不超过 45 帧默认 30 帧，46–80 帧默认 60 帧，大于 80 帧默认 120 帧；手动选过的保持不变\n- 客体签名换系统签名框架，包体积减小约 1.8 MB；内置续签不受影响\n- 还原桌面后图标按名称排序（Dock 固定顺序不变）\n修复：\n- 所有 app 关闭动画哪来回哪去：缩回打开它的那个图标，不再缩向右下角；最小化后重新打开也从图标展开\n- 打开内置商店不再显示它自己的启动画面\n- 双击主页键进多任务加 iOS 式入场动画：卡片缩放滑入\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-      "localizedDescription": "更新版本：2.0.0.91\n更新时间：2026-12-23 00:29\n文件大小：22.6 MB（较上版 -1.8 MB）\n\n更新：\n- 视频壁纸默认帧率贴边原视频：不超过 45 帧默认 30 帧，46–80 帧默认 60 帧，大于 80 帧默认 120 帧；手动选过的保持不变\n- 客体签名换系统签名框架，包体积减小约 1.8 MB；内置续签不受影响\n- 还原桌面后图标按名称排序（Dock 固定顺序不变）\n修复：\n- 所有 app 关闭动画哪来回哪去：缩回打开它的那个图标，不再缩向右下角；最小化后重新打开也从图标展开\n- 打开内置商店不再显示它自己的启动画面\n- 双击主页键进多任务加 iOS 式入场动画：卡片缩放滑入\n",
+      "localizedDescription": "zContainer+SideStore（Jonny 定制版）：内置 SideStore 的桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用并续签，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
