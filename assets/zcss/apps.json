@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "内置 SideStore 的桌面式容器应用",
-      "version": "2.0.0.85",
-      "versionDate": "2026-12-22T13:24:37Z",
-      "versionDescription": "更新版本：2.0.0.85\n更新时间：2026-12-22 21:24\n文件大小：24.4 MB（较上版 +0.0 MB）\n\n修复：\n- 设置打开时顶部抖动：设置内容不再纵向拉伸进展开的图标块，改顶部锚定随块展开\n- 启动动画统一 B 图标放大：客体应用也从图标展开打开，与 SideStore、设置一致\n- SideStore 启动动画还是原来的：窗口模式下启动缩放根本没跑，现与设置一样从图标展开，关闭动画保持不变\n- 选视频壁纸一直转圈：去掉选视频时的逐帧数帧探测（卡住无超时、还跑两遍），改读视频头信息；选视频每一步加超时与阶段日志，不再无限转圈\n- 冷启动偶尔先黑再出壁纸：启动遮罩图层几何每帧校正，桌面壁纸不再淡入\n- 冷启动偶尔闪上次壁纸：换壁纸后旧桌面快照立即作废，快照比当前壁纸旧时遮罩不再用它\n",
+      "version": "2.0.0.86",
+      "versionDate": "2026-12-22T13:39:31Z",
+      "versionDescription": "更新版本：2.0.0.86\n更新时间：2026-12-22 21:39\n文件大小：24.4 MB（较上版 -0.0 MB）\n\n修复：\n- 选 4K 视频壁纸一直转圈：转码本身没问题，卡在播放前对新视频文件的同步探测，现恢复早期做法直接安装播放器，不再探测、不再转圈\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
       "localizedDescription": "更新版本：2.0.0.76\n更新时间：2026-12-22 18:04\n文件大小：24.4 MB（较上版 +0.0 MB）\n\n更新：\n- 桌面编辑菜单加「添加小组件」：App IDs 小组件 2×2 与 4×2，不装 Widget 应用也能加，图标用系统添加小组件样式\n- SideStore「我的应用」延迟条改 D 款横向小条：去掉「最低延迟 3 台」字样，面板形状同下方应用卡片，胶囊延迟在前分级色、当前台标「当前」（只显示，不切换，SideStore 颜色原样）\n\n修复：\n- 桌面 Dock 里 Muse 图标深色恢复：每次启动重写深色图标，清图标缓存后也立即写回\n",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 24432820,
+      "size": 24430533,
       "versions": [
         {
-          "version": "2.0.0.85",
-          "date": "2026-12-22T13:24:37Z",
-          "localizedDescription": "更新版本：2.0.0.85\n更新时间：2026-12-22 21:24\n文件大小：24.4 MB（较上版 +0.0 MB）\n\n修复：\n- 设置打开时顶部抖动：设置内容不再纵向拉伸进展开的图标块，改顶部锚定随块展开\n- 启动动画统一 B 图标放大：客体应用也从图标展开打开，与 SideStore、设置一致\n- SideStore 启动动画还是原来的：窗口模式下启动缩放根本没跑，现与设置一样从图标展开，关闭动画保持不变\n- 选视频壁纸一直转圈：去掉选视频时的逐帧数帧探测（卡住无超时、还跑两遍），改读视频头信息；选视频每一步加超时与阶段日志，不再无限转圈\n- 冷启动偶尔先黑再出壁纸：启动遮罩图层几何每帧校正，桌面壁纸不再淡入\n- 冷启动偶尔闪上次壁纸：换壁纸后旧桌面快照立即作废，快照比当前壁纸旧时遮罩不再用它\n",
+          "version": "2.0.0.86",
+          "date": "2026-12-22T13:39:31Z",
+          "localizedDescription": "更新版本：2.0.0.86\n更新时间：2026-12-22 21:39\n文件大小：24.4 MB（较上版 -0.0 MB）\n\n修复：\n- 选 4K 视频壁纸一直转圈：转码本身没问题，卡在播放前对新视频文件的同步探测，现恢复早期做法直接安装播放器，不再探测、不再转圈\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-          "size": 24432820,
+          "size": 24430533,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -81,11 +81,11 @@
       ],
       "releaseChannels": [
         {
-          "version": "2.0.0.85",
-          "date": "2026-12-22T13:24:37Z",
-          "localizedDescription": "更新版本：2.0.0.85\n更新时间：2026-12-22 21:24\n文件大小：24.4 MB（较上版 +0.0 MB）\n\n修复：\n- 设置打开时顶部抖动：设置内容不再纵向拉伸进展开的图标块，改顶部锚定随块展开\n- 启动动画统一 B 图标放大：客体应用也从图标展开打开，与 SideStore、设置一致\n- SideStore 启动动画还是原来的：窗口模式下启动缩放根本没跑，现与设置一样从图标展开，关闭动画保持不变\n- 选视频壁纸一直转圈：去掉选视频时的逐帧数帧探测（卡住无超时、还跑两遍），改读视频头信息；选视频每一步加超时与阶段日志，不再无限转圈\n- 冷启动偶尔先黑再出壁纸：启动遮罩图层几何每帧校正，桌面壁纸不再淡入\n- 冷启动偶尔闪上次壁纸：换壁纸后旧桌面快照立即作废，快照比当前壁纸旧时遮罩不再用它\n",
+          "version": "2.0.0.86",
+          "date": "2026-12-22T13:39:31Z",
+          "localizedDescription": "更新版本：2.0.0.86\n更新时间：2026-12-22 21:39\n文件大小：24.4 MB（较上版 -0.0 MB）\n\n修复：\n- 选 4K 视频壁纸一直转圈：转码本身没问题，卡在播放前对新视频文件的同步探测，现恢复早期做法直接安装播放器，不再探测、不再转圈\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc-ss/zContainer%2BSideStore.ipa",
-          "size": 24432820,
+          "size": 24430533,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
