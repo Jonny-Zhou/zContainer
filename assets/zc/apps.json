@@ -16,7 +16,7 @@
       "subtitle": "桌面式容器应用",
       "version": "2.0.0.99",
       "versionDate": "2026-12-23T21:17:07Z",
-      "versionDescription": "更新版本：2.0.0.98\n更新时间：2026-12-24 03:33\n文件大小：8.6 MB（较上版 +0.0 MB）\n\n修复：\n- 盒子打开隐藏应用：严格隐藏开着时不再直接提示无法打开，已解锁直接打开，未解锁先验证人脸，验证通过打开、取消不打开并给出提示\n- 快捷栏 + 号添加应用：空白处点 5 下显现隐藏应用前，严格隐藏开着时先验证人脸；再点 5 下隐藏不需要验证\n- 搜索界面点快捷栏主页键：先关搜索回桌面，不再停在搜索界面\n- 隐藏应用自动上锁：离开搜索、切到后台、锁屏后自动重新上锁，下次显示重新验证；正在前台运行的隐藏应用不受影响\n\n优化：\n- 关闭动画时长统一为 0.16 秒，与打开 0.18 秒的规格对齐\n",
+      "versionDescription": "更新版本：2.0.0.99\n更新时间：2026-12-24 05:17\n文件大小：8.6 MB（较上版 -0.0 MB）\n\n修复：\n- 盒子打开隐藏应用：盒子只带应用标识发打开请求时也能找到隐藏应用，未解锁先验证人脸，验证通过打开\n- 内置软件源地址更新为最新固定地址",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
