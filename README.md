@@ -12,7 +12,6 @@
 Crowdin 翻译项目：[![Crowdin](https://badges.crowdin.net/livecontainer/localized.svg)](https://crowdin.com/project/livecontainer) &nbsp;| &nbsp; 文档：[livecontainer.github.io](https://livecontainer.github.io/docs/intro)
 
 > **Jonny 维护说明**：本仓为 [Jonny-Zhou](https://github.com/Jonny-Zhou) 维护的 zContainer fork。中文说明由 Jonny-Zhou 整理翻译；项目原作者与上游归属见文末 Credits，许可证文件与版权声明保持原样。`main` 分支为 LiveContainer 上游线，zContainer 项目主线在 `zcontainer` 分支。
-> - 合并源（Jonny's Apps）：`https://raw.githubusercontent.com/Jonny-Zhou/Source/release/apps.json`
 
 # LiveContainer
 
@@ -47,21 +46,6 @@ Crowdin 翻译项目：[![Crowdin](https://badges.crowdin.net/livecontainer/loca
 <td>
 <a href="https://github.com/Jonny-Zhou/Archive/releases/download/archive-lc-3.8.15.33/LiveContainer.ipa" target="_blank">
    <img src="https://raw.githubusercontent.com/StikStore/altdirect/refs/heads/main/assets/png/Download_Blue.png" alt="下载 .ipa" width="200"/>
-</a>
-</td>
-</tr>
-<tr>
-<td>
-Jonny's Apps 合并源
-</td>
-<td>
-<a href="https://stikstore.app/altdirect/?url=https://raw.githubusercontent.com/Jonny-Zhou/Source/release/apps.json&exclude=livecontainer" target="_blank">
-   <img src="https://raw.githubusercontent.com/StikStore/altdirect/refs/heads/main/assets/png/AltSource_Blue.png" alt="添加软件源" width="200"/>
-</a>
-</td>
-<td>
-<a href="https://github.com/Jonny-Zhou/Source" target="_blank">
-   <img src="https://raw.githubusercontent.com/StikStore/altdirect/refs/heads/main/assets/png/Download_Blue.png" alt="软件源仓库" width="200"/>
 </a>
 </td>
 </tr>
