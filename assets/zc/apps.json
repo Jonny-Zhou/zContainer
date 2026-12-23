@@ -143,7 +143,53 @@
               "localizedDescription": "更新版本：2.0.0.94\n更新时间：2026-12-23 13:59\n文件大小：8.5 MB（较上版 +0.0 MB）\n\n更新：\n- 桌面粒子动画换回之前的八种效果（流星雨、阳光射线、极光、樱花、雪花、星光、余烬、萤火虫）\n- 设置「动画」入口补上流星图标；预览改成跟壁纸页一样的竖版手机框，当前壁纸打底实时播放；效果选项改一行两列\n优化：\n- 所有客体打开、关闭、最小化动画加速并改线性，不拖延打开时间，页面更快显示\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
               "size": 8481734,
-              "minOSVersion": "17.0"
+              "minOSVersion": "17.0",
+              "appPermissions": {
+                "entitlements": [
+                  "com.apple.developer.healthkit",
+                  "com.apple.developer.healthkit.access",
+                  "com.apple.developer.healthkit.background-delivery",
+                  "com.apple.developer.kernel.increased-memory-limit",
+                  "com.apple.security.application-groups",
+                  "get-task-allow",
+                  "keychain-access-groups"
+                ],
+                "privacy": {
+                  "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+                  "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
+                  "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+                  "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+                  "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+                  "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+                  "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+                  "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+                  "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+                  "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+                  "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+                  "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+                  "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+                  "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+                  "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+                  "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+                  "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+                  "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
+                  "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+                  "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+                  "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+                  "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+                  "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+                  "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+                  "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+                  "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+                  "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+                  "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+                  "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+                  "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+                  "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+                  "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+                  "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
+                }
+              }
             },
             {
               "version": "2.0.0.88",
@@ -151,7 +197,53 @@
               "localizedDescription": "更新版本：2.0.0.88\n更新时间：2026-12-22 22:33\n文件大小：8.4 MB（较上版 +0.0 MB）\n\n修复：\n- 选视频壁纸转圈、退出重进又进保护模式：壁纸提交时先清转圈再上桌面，设置预览立即显示新壁纸；播放器改到桌面首帧呈现后、桌面可见时才安装，不再堵住启动遮罩和保护模式判定\n- 视频首帧兜底：首帧信号丢失时自动恢复，超时自动回海报并留日志，不再无限等待\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
               "size": 8441070,
-              "minOSVersion": "17.0"
+              "minOSVersion": "17.0",
+              "appPermissions": {
+                "entitlements": [
+                  "com.apple.developer.healthkit",
+                  "com.apple.developer.healthkit.access",
+                  "com.apple.developer.healthkit.background-delivery",
+                  "com.apple.developer.kernel.increased-memory-limit",
+                  "com.apple.security.application-groups",
+                  "get-task-allow",
+                  "keychain-access-groups"
+                ],
+                "privacy": {
+                  "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+                  "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
+                  "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+                  "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+                  "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+                  "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+                  "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+                  "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+                  "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+                  "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+                  "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+                  "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+                  "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+                  "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+                  "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+                  "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+                  "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+                  "NSLocalNetworkUsageDescription": "客体应用正在请求本地网络权限，用于发现配对与设备服务。",
+                  "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+                  "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+                  "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+                  "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+                  "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+                  "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+                  "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+                  "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+                  "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+                  "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+                  "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+                  "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+                  "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+                  "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+                  "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
+                }
+              }
             }
           ]
         }
