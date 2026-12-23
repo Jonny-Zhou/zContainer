@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.94",
-      "versionDate": "2026-12-23T05:59:28Z",
-      "versionDescription": "更新版本：2.0.0.94\n更新时间：2026-12-23 13:59\n文件大小：8.5 MB（较上版 +0.0 MB）\n\n更新：\n- 桌面粒子动画换回之前的八种效果（流星雨、阳光射线、极光、樱花、雪花、星光、余烬、萤火虫）\n- 设置「动画」入口补上流星图标；预览改成跟壁纸页一样的竖版手机框，当前壁纸打底实时播放；效果选项改一行两列\n优化：\n- 所有客体打开、关闭、最小化动画加速并改线性，不拖延打开时间，页面更快显示\n",
+      "version": "2.0.0.95",
+      "versionDate": "2026-12-23T14:00:52Z",
+      "versionDescription": "更新版本：2.0.0.95\n更新时间：2026-12-23 22:00\n文件大小：8.5 MB（较上版 +0.0 MB）\n\n更新：\n- 分享链接安装：从 GitHub 等应用把 .ipa 链接分享到 zContainer，分享面板直接显示安装入口；无扩展名链接自动识别\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 8481734,
+      "size": 8489765,
       "versions": [
         {
-          "version": "2.0.0.94",
-          "date": "2026-12-23T05:59:28Z",
-          "localizedDescription": "更新版本：2.0.0.94\n更新时间：2026-12-23 13:59\n文件大小：8.5 MB（较上版 +0.0 MB）\n\n更新：\n- 桌面粒子动画换回之前的八种效果（流星雨、阳光射线、极光、樱花、雪花、星光、余烬、萤火虫）\n- 设置「动画」入口补上流星图标；预览改成跟壁纸页一样的竖版手机框，当前壁纸打底实时播放；效果选项改一行两列\n优化：\n- 所有客体打开、关闭、最小化动画加速并改线性，不拖延打开时间，页面更快显示\n",
+          "version": "2.0.0.95",
+          "date": "2026-12-23T14:00:52Z",
+          "localizedDescription": "更新版本：2.0.0.95\n更新时间：2026-12-23 22:00\n文件大小：8.5 MB（较上版 +0.0 MB）\n\n更新：\n- 分享链接安装：从 GitHub 等应用把 .ipa 链接分享到 zContainer，分享面板直接显示安装入口；无扩展名链接自动识别\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-          "size": 8481734,
+          "size": 8489765,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.94",
-              "date": "2026-12-23T05:59:28Z",
-              "localizedDescription": "更新版本：2.0.0.94\n更新时间：2026-12-23 13:59\n文件大小：8.5 MB（较上版 +0.0 MB）\n\n更新：\n- 桌面粒子动画换回之前的八种效果（流星雨、阳光射线、极光、樱花、雪花、星光、余烬、萤火虫）\n- 设置「动画」入口补上流星图标；预览改成跟壁纸页一样的竖版手机框，当前壁纸打底实时播放；效果选项改一行两列\n优化：\n- 所有客体打开、关闭、最小化动画加速并改线性，不拖延打开时间，页面更快显示\n",
+              "version": "2.0.0.95",
+              "date": "2026-12-23T14:00:52Z",
+              "localizedDescription": "更新版本：2.0.0.95\n更新时间：2026-12-23 22:00\n文件大小：8.5 MB（较上版 +0.0 MB）\n\n更新：\n- 分享链接安装：从 GitHub 等应用把 .ipa 链接分享到 zContainer，分享面板直接显示安装入口；无扩展名链接自动识别\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/zc/zContainer.ipa",
-              "size": 8481734,
+              "size": 8489765,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
