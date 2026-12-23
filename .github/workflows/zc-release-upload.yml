@@ -6,7 +6,7 @@ on:
       staging_ref:
         description: Branch holding release assets under assets/
         required: true
-        default: zc-2038-assets
+        default: zc-2064-assets
 
 jobs:
   upload:
@@ -23,27 +23,70 @@ jobs:
         run: |
           set -euo pipefail
           ls -la assets/zc assets/zcss
-          publish() {
-            tag="$1"; title="$2"; ipa="$3"; json="$4"
-            jq -r '.apps[0].versions[0].localizedDescription // .apps[0].localizedDescription // empty' "$json" > /tmp/notes.md
-            if ! head -c 20 /tmp/notes.md | grep -q "更新时间"; then
-              echo "::error::release notes missing or malformed in $json"
-              exit 1
-            fi
-            if grep -qE "欲火|一个木函" /tmp/notes.md; then
-              echo "::error::banned app name in release notes ($json)"
-              exit 1
-            fi
-            if gh release view "$tag" >/dev/null 2>&1; then
-              gh release edit "$tag" --title "$title" --notes-file /tmp/notes.md
-            else
-              gh release create "$tag" --title "$title" --notes-file /tmp/notes.md
-            fi
-            gh release upload "$tag" "$ipa" "$json" --clobber
-          }
           VERSION=$(jq -r '.apps[0].version' assets/zc/apps.json)
+          SS_VERSION=$(jq -r '.apps[0].version' assets/zcss/apps.json)
+          if [ "$VERSION" != "$SS_VERSION" ]; then
+            echo "::error::variant versions differ: $VERSION vs $SS_VERSION"
+            exit 1
+          fi
           echo "version $VERSION"
-          publish "zc-$VERSION" "zContainer $VERSION" assets/zc/zContainer.ipa assets/zc/apps.json
-          publish "zc" "zContainer $VERSION" assets/zc/zContainer.ipa assets/zc/apps.json
-          publish "zc-ss-$VERSION" "zContainer+SideStore $VERSION" "assets/zcss/zContainer+SideStore.ipa" assets/zcss/apps.json
-          publish "zc-ss" "zContainer+SideStore $VERSION" "assets/zcss/zContainer+SideStore.ipa" assets/zcss/apps.json
+          # One fixed release (Jonny, 2026-12-24): tag
+          # "latest" holds zc.json + zc-ss.json + both
+          # IPAs; each version replaces all four assets
+          # and the title version. Only the latest stays.
+          check_json() {
+            json="$1"
+            # Top-level versionDescription must mirror versions[0]
+            # What's New; staging generation once left it a version
+            # behind (.98 notes on the .99 source, 2026-12-24).
+            jq '.apps |= map(if .versions[0].localizedDescription then .versionDescription = .versions[0].localizedDescription else . end)' "$json" > "$json.tmp" && mv "$json.tmp" "$json"
+            if jq -e '[.apps[] | select(.versions[0].localizedDescription and .versionDescription != .versions[0].localizedDescription)] | length > 0' "$json" >/dev/null; then
+              echo "::error::versionDescription out of sync in $json"; exit 1
+            fi
+            if jq -e '[.apps[] | (.size, (.versions[]?.size))] | any(type != "number")' "$json" >/dev/null; then
+              echo "::error::non-numeric size in $json"; exit 1
+            fi
+            if jq -e '[.apps[] | (.screenshotURLs[]?, (.versions[]?.screenshotURLs[]?))] | any(test("screenshots/1\\.png$"))' "$json" >/dev/null; then
+              echo "::error::placeholder screenshot in $json"; exit 1
+            fi
+            jq -r '.apps[0].versions[0].localizedDescription // .apps[0].localizedDescription // empty' "$json" > /tmp/notes-one.md
+            if ! head -c 24 /tmp/notes-one.md | grep -q "更新版本："; then
+              echo "::error::release notes missing or malformed in $json"; exit 1
+            fi
+            if ! sed -n '2p' /tmp/notes-one.md | grep -q "^更新时间："; then
+              echo "::error::release notes second line is not the update-time line in $json"; exit 1
+            fi
+            if ! sed -n '3p' /tmp/notes-one.md | grep -qE '^文件大小：[0-9]+\.[0-9] MB'; then
+              echo "::error::release notes third line is not the file-size line in $json"; exit 1
+            fi
+            if grep -qE "欲火|一个木函" /tmp/notes-one.md; then
+              echo "::error::banned app name in release notes ($json)"; exit 1
+            fi
+          }
+          check_json assets/zc/apps.json
+          cp /tmp/notes-one.md /tmp/notes-zc.md
+          check_json assets/zcss/apps.json
+          { echo "## zContainer 独立版"; echo; cat /tmp/notes-zc.md; echo; echo "## zContainer+SideStore 二合一"; echo; cat /tmp/notes-one.md; } > /tmp/notes.md
+          cp assets/zc/apps.json /tmp/zc.json
+          cp assets/zcss/apps.json "/tmp/zc-ss.json"
+          title="zContainer / zContainer+SideStore $VERSION"
+          if gh release view latest >/dev/null 2>&1; then
+            gh release edit latest --title "$title" --notes-file /tmp/notes.md
+          else
+            gh release create latest --title "$title" --notes-file /tmp/notes.md
+          fi
+          gh release upload latest /tmp/zc.json "/tmp/zc-ss.json" assets/zc/zContainer.ipa "assets/zcss/zContainer+SideStore.ipa" --clobber
+          gh release delete-asset latest 'zc+ss.json' --yes || true
+          # Pointer releases (Jonny, 2026-12-24): zc / zc-ss
+          # each hold only apps.json, downloadURL pointing at
+          # the latest IPAs; old source addresses keep working.
+          gh release edit zc --title "zContainer" --notes-file /tmp/notes-zc.md
+          gh release upload zc assets/zc/apps.json --clobber
+          gh release edit zc-ss --title "zContainer+SideStore" --notes-file /tmp/notes-one.md
+          gh release upload zc-ss assets/zcss/apps.json --clobber
+          # Source-branch copies (Jonny, 2026-12-24): Source release
+          # zc.json / zc-ss.json mirror these two assets. This
+          # workflow's token cannot write another repo, so the
+          # 30-minute merge sync (merge_sources.py sync_zc_sources)
+          # propagates each publish there; do not delete those files
+          # in only-latest cleanups.
