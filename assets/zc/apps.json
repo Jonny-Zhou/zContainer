@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.108",
-      "versionDate": "2026-12-24T09:39:02Z",
-      "versionDescription": "更新版本：2.0.0.108\n更新时间：2026-12-24 17:39\n文件大小：9.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置快捷栏图标显示设置自己的图标，不再一直转圈\n- 桌面编辑拖动恢复：去掉拖动翻页和速度门，自由摆放与文件夹保持不变，移动图标更顺手\n",
+      "version": "2.0.0.109",
+      "versionDate": "2026-12-24T10:21:32Z",
+      "versionDescription": "更新版本：2.0.0.109\n更新时间：2026-12-24 18:21\n文件大小：9.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 恢复原版边缘拖动翻页：编辑模式拖图标到屏幕左/右边缘停留，自动翻到相邻页\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 9745864,
+      "size": 9748458,
       "versions": [
         {
-          "version": "2.0.0.108",
-          "date": "2026-12-24T09:39:02Z",
-          "localizedDescription": "更新版本：2.0.0.108\n更新时间：2026-12-24 17:39\n文件大小：9.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置快捷栏图标显示设置自己的图标，不再一直转圈\n- 桌面编辑拖动恢复：去掉拖动翻页和速度门，自由摆放与文件夹保持不变，移动图标更顺手\n",
+          "version": "2.0.0.109",
+          "date": "2026-12-24T10:21:32Z",
+          "localizedDescription": "更新版本：2.0.0.109\n更新时间：2026-12-24 18:21\n文件大小：9.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 恢复原版边缘拖动翻页：编辑模式拖图标到屏幕左/右边缘停留，自动翻到相邻页\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 9745864,
+          "size": 9748458,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.108",
-              "date": "2026-12-24T09:39:02Z",
-              "localizedDescription": "更新版本：2.0.0.108\n更新时间：2026-12-24 17:39\n文件大小：9.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置快捷栏图标显示设置自己的图标，不再一直转圈\n- 桌面编辑拖动恢复：去掉拖动翻页和速度门，自由摆放与文件夹保持不变，移动图标更顺手\n",
+              "version": "2.0.0.109",
+              "date": "2026-12-24T10:21:32Z",
+              "localizedDescription": "更新版本：2.0.0.109\n更新时间：2026-12-24 18:21\n文件大小：9.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 恢复原版边缘拖动翻页：编辑模式拖图标到屏幕左/右边缘停留，自动翻到相邻页\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 9745864,
+              "size": 9748458,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
