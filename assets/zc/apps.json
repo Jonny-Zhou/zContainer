@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.99",
-      "versionDate": "2026-12-23T21:17:07Z",
-      "versionDescription": "更新版本：2.0.0.99\n更新时间：2026-12-24 05:17\n文件大小：8.6 MB（较上版 -0.0 MB）\n\n修复：\n- 盒子打开隐藏应用：盒子只带应用标识发打开请求时也能找到隐藏应用，未解锁先验证人脸，验证通过打开\n- 内置软件源地址更新为最新固定地址",
+      "version": "2.0.0.100",
+      "versionDate": "2026-12-24T02:35:36Z",
+      "versionDescription": "更新版本：2.0.0.100\n更新时间：2026-12-24 10:35\n文件大小：9.8 MB（较上版 +1.2 MB）\n\n更新：\n- 盒子（SourceBox）内置桌面：首次打开自动迁移自装盒子的源列表和设置，迁移成功后卸载自装盒子；迁移失败不卸载、不丢数据。GitHub Token 需在内置盒子里重填\n- 初装/重置桌面布局：独立版 Dock 为设置、盒子；二合一 Dock 为 SideStore、设置、盒子；其他应用按名称排序，不再添加 AltStore、Muse、微信快捷方式（已有桌面不强制改）\n- 独立版移除签名小组件（无 SideStore 时无数据），二合一保留\n\n修复：\n- 低系统（iOS 17.5 等）启动闪退：iOS 18 框架改弱链接，加载失败打日志不崩溃\n\n优化：\n- 桌面拖动建文件夹加速度门：快速拖过图标不触发合并判定，慢下来稳停图标中心才开始悬停判定\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 8573639,
+      "size": 9815651,
       "versions": [
         {
-          "version": "2.0.0.99",
-          "date": "2026-12-23T21:17:07Z",
-          "localizedDescription": "更新版本：2.0.0.99\n更新时间：2026-12-24 05:17\n文件大小：8.6 MB（较上版 -0.0 MB）\n\n修复：\n- 盒子打开隐藏应用：盒子只带应用标识发打开请求时也能找到隐藏应用，未解锁先验证人脸，验证通过打开\n- 内置软件源地址更新为最新固定地址",
+          "version": "2.0.0.100",
+          "date": "2026-12-24T02:35:36Z",
+          "localizedDescription": "更新版本：2.0.0.100\n更新时间：2026-12-24 10:35\n文件大小：9.8 MB（较上版 +1.2 MB）\n\n更新：\n- 盒子（SourceBox）内置桌面：首次打开自动迁移自装盒子的源列表和设置，迁移成功后卸载自装盒子；迁移失败不卸载、不丢数据。GitHub Token 需在内置盒子里重填\n- 初装/重置桌面布局：独立版 Dock 为设置、盒子；二合一 Dock 为 SideStore、设置、盒子；其他应用按名称排序，不再添加 AltStore、Muse、微信快捷方式（已有桌面不强制改）\n- 独立版移除签名小组件（无 SideStore 时无数据），二合一保留\n\n修复：\n- 低系统（iOS 17.5 等）启动闪退：iOS 18 框架改弱链接，加载失败打日志不崩溃\n\n优化：\n- 桌面拖动建文件夹加速度门：快速拖过图标不触发合并判定，慢下来稳停图标中心才开始悬停判定\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 8573639,
+          "size": 9815651,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.99",
-              "date": "2026-12-23T21:17:07Z",
-              "localizedDescription": "更新版本：2.0.0.99\n更新时间：2026-12-24 05:17\n文件大小：8.6 MB（较上版 -0.0 MB）\n\n修复：\n- 盒子打开隐藏应用：盒子只带应用标识发打开请求时也能找到隐藏应用，未解锁先验证人脸，验证通过打开\n- 内置软件源地址更新为最新固定地址",
+              "version": "2.0.0.100",
+              "date": "2026-12-24T02:35:36Z",
+              "localizedDescription": "更新版本：2.0.0.100\n更新时间：2026-12-24 10:35\n文件大小：9.8 MB（较上版 +1.2 MB）\n\n更新：\n- 盒子（SourceBox）内置桌面：首次打开自动迁移自装盒子的源列表和设置，迁移成功后卸载自装盒子；迁移失败不卸载、不丢数据。GitHub Token 需在内置盒子里重填\n- 初装/重置桌面布局：独立版 Dock 为设置、盒子；二合一 Dock 为 SideStore、设置、盒子；其他应用按名称排序，不再添加 AltStore、Muse、微信快捷方式（已有桌面不强制改）\n- 独立版移除签名小组件（无 SideStore 时无数据），二合一保留\n\n修复：\n- 低系统（iOS 17.5 等）启动闪退：iOS 18 框架改弱链接，加载失败打日志不崩溃\n\n优化：\n- 桌面拖动建文件夹加速度门：快速拖过图标不触发合并判定，慢下来稳停图标中心才开始悬停判定\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 8573639,
+              "size": 9815651,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
