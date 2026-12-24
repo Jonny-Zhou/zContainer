@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.100",
-      "versionDate": "2026-12-24T02:35:36Z",
-      "versionDescription": "更新版本：2.0.0.100\n更新时间：2026-12-24 10:35\n文件大小：9.8 MB（较上版 +1.2 MB）\n\n更新：\n- 盒子（SourceBox）内置桌面：首次打开自动迁移自装盒子的源列表和设置，迁移成功后卸载自装盒子；迁移失败不卸载、不丢数据。GitHub Token 需在内置盒子里重填\n- 初装/重置桌面布局：独立版 Dock 为设置、盒子；二合一 Dock 为 SideStore、设置、盒子；其他应用按名称排序，不再添加 AltStore、Muse、微信快捷方式（已有桌面不强制改）\n- 独立版移除签名小组件（无 SideStore 时无数据），二合一保留\n\n修复：\n- 低系统（iOS 17.5 等）启动闪退：iOS 18 框架改弱链接，加载失败打日志不崩溃\n\n优化：\n- 桌面拖动建文件夹加速度门：快速拖过图标不触发合并判定，慢下来稳停图标中心才开始悬停判定\n",
+      "version": "2.0.0.101",
+      "versionDate": "2026-12-24T03:04:11Z",
+      "versionDescription": "更新版本：2.0.0.101\n更新时间：2026-12-24 11:04\n文件大小：9.8 MB（较上版 +0.0 MB）\n\n更新：\n- 桌面自由摆放：图标可放在任意空位，空位保留不自动补齐；拖到空位落空位，拖到图标边缘让位，拖到图标中心建文件夹不变。初装/重置仍按名称排序、Dock 不变，现有桌面顺序原样保留\n\n修复：\n- 内置 SourceBox 名称显示：桌面图标及相关提示由「盒子」改为 SourceBox\n- 内置 SourceBox 打开隐藏应用只进快捷栏、界面不显示：打开前先收起 SourceBox，客体窗口置前显示，人脸验证与自动上锁不变\n- 内置 SourceBox 误拦 zcontainer:// 内部链接并弹粘贴提示：内部打开/安装链接直通宿主处理，手动粘贴的非 http 链接提示保留\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 9815651,
+      "size": 9838148,
       "versions": [
         {
-          "version": "2.0.0.100",
-          "date": "2026-12-24T02:35:36Z",
-          "localizedDescription": "更新版本：2.0.0.100\n更新时间：2026-12-24 10:35\n文件大小：9.8 MB（较上版 +1.2 MB）\n\n更新：\n- 盒子（SourceBox）内置桌面：首次打开自动迁移自装盒子的源列表和设置，迁移成功后卸载自装盒子；迁移失败不卸载、不丢数据。GitHub Token 需在内置盒子里重填\n- 初装/重置桌面布局：独立版 Dock 为设置、盒子；二合一 Dock 为 SideStore、设置、盒子；其他应用按名称排序，不再添加 AltStore、Muse、微信快捷方式（已有桌面不强制改）\n- 独立版移除签名小组件（无 SideStore 时无数据），二合一保留\n\n修复：\n- 低系统（iOS 17.5 等）启动闪退：iOS 18 框架改弱链接，加载失败打日志不崩溃\n\n优化：\n- 桌面拖动建文件夹加速度门：快速拖过图标不触发合并判定，慢下来稳停图标中心才开始悬停判定\n",
+          "version": "2.0.0.101",
+          "date": "2026-12-24T03:04:11Z",
+          "localizedDescription": "更新版本：2.0.0.101\n更新时间：2026-12-24 11:04\n文件大小：9.8 MB（较上版 +0.0 MB）\n\n更新：\n- 桌面自由摆放：图标可放在任意空位，空位保留不自动补齐；拖到空位落空位，拖到图标边缘让位，拖到图标中心建文件夹不变。初装/重置仍按名称排序、Dock 不变，现有桌面顺序原样保留\n\n修复：\n- 内置 SourceBox 名称显示：桌面图标及相关提示由「盒子」改为 SourceBox\n- 内置 SourceBox 打开隐藏应用只进快捷栏、界面不显示：打开前先收起 SourceBox，客体窗口置前显示，人脸验证与自动上锁不变\n- 内置 SourceBox 误拦 zcontainer:// 内部链接并弹粘贴提示：内部打开/安装链接直通宿主处理，手动粘贴的非 http 链接提示保留\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 9815651,
+          "size": 9838148,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.100",
-              "date": "2026-12-24T02:35:36Z",
-              "localizedDescription": "更新版本：2.0.0.100\n更新时间：2026-12-24 10:35\n文件大小：9.8 MB（较上版 +1.2 MB）\n\n更新：\n- 盒子（SourceBox）内置桌面：首次打开自动迁移自装盒子的源列表和设置，迁移成功后卸载自装盒子；迁移失败不卸载、不丢数据。GitHub Token 需在内置盒子里重填\n- 初装/重置桌面布局：独立版 Dock 为设置、盒子；二合一 Dock 为 SideStore、设置、盒子；其他应用按名称排序，不再添加 AltStore、Muse、微信快捷方式（已有桌面不强制改）\n- 独立版移除签名小组件（无 SideStore 时无数据），二合一保留\n\n修复：\n- 低系统（iOS 17.5 等）启动闪退：iOS 18 框架改弱链接，加载失败打日志不崩溃\n\n优化：\n- 桌面拖动建文件夹加速度门：快速拖过图标不触发合并判定，慢下来稳停图标中心才开始悬停判定\n",
+              "version": "2.0.0.101",
+              "date": "2026-12-24T03:04:11Z",
+              "localizedDescription": "更新版本：2.0.0.101\n更新时间：2026-12-24 11:04\n文件大小：9.8 MB（较上版 +0.0 MB）\n\n更新：\n- 桌面自由摆放：图标可放在任意空位，空位保留不自动补齐；拖到空位落空位，拖到图标边缘让位，拖到图标中心建文件夹不变。初装/重置仍按名称排序、Dock 不变，现有桌面顺序原样保留\n\n修复：\n- 内置 SourceBox 名称显示：桌面图标及相关提示由「盒子」改为 SourceBox\n- 内置 SourceBox 打开隐藏应用只进快捷栏、界面不显示：打开前先收起 SourceBox，客体窗口置前显示，人脸验证与自动上锁不变\n- 内置 SourceBox 误拦 zcontainer:// 内部链接并弹粘贴提示：内部打开/安装链接直通宿主处理，手动粘贴的非 http 链接提示保留\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 9815651,
+              "size": 9838148,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
