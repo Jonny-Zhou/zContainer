@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.102",
-      "versionDate": "2026-12-24T03:47:00Z",
-      "versionDescription": "更新版本：2.0.0.102\n更新时间：2026-12-24 11:47\n文件大小：9.8 MB（较上版 -0.1 MB）\n\n更新：\n- 设置与内置 SourceBox 改多任务窗口运行：进快捷栏，可切换、可最小化、可关闭，不再全屏覆盖客体；主页键最小化全部窗口，设置内返回手势改为最小化窗口\n- 内置 SourceBox 打开客体改与桌面图标相同的缩放动画，SourceBox 窗口同时最小化进快捷栏，不再从底部滑入\n- 悬浮按钮：多任务窗口在台上时隐藏，全屏单任务时显示\n\n优化：\n- 内置 SourceBox 懒加载：未打开不启动盒子后台刷新与检查；窗口最小化后暂停自动刷新与视频壁纸，下载不中断，减少发烫卡顿\n- 内置 SourceBox 下载改走 zContainer 全局下载核心，队列、断点续传、后台下载与安装派发不变\n",
+      "version": "2.0.0.103",
+      "versionDate": "2026-12-24T04:18:08Z",
+      "versionDescription": "更新版本：2.0.0.103\n更新时间：2026-12-24 12:18\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 打开设置/SourceBox 多任务窗口闪退\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 9771110,
+      "size": 9769079,
       "versions": [
         {
-          "version": "2.0.0.102",
-          "date": "2026-12-24T03:47:00Z",
-          "localizedDescription": "更新版本：2.0.0.102\n更新时间：2026-12-24 11:47\n文件大小：9.8 MB（较上版 -0.1 MB）\n\n更新：\n- 设置与内置 SourceBox 改多任务窗口运行：进快捷栏，可切换、可最小化、可关闭，不再全屏覆盖客体；主页键最小化全部窗口，设置内返回手势改为最小化窗口\n- 内置 SourceBox 打开客体改与桌面图标相同的缩放动画，SourceBox 窗口同时最小化进快捷栏，不再从底部滑入\n- 悬浮按钮：多任务窗口在台上时隐藏，全屏单任务时显示\n\n优化：\n- 内置 SourceBox 懒加载：未打开不启动盒子后台刷新与检查；窗口最小化后暂停自动刷新与视频壁纸，下载不中断，减少发烫卡顿\n- 内置 SourceBox 下载改走 zContainer 全局下载核心，队列、断点续传、后台下载与安装派发不变\n",
+          "version": "2.0.0.103",
+          "date": "2026-12-24T04:18:08Z",
+          "localizedDescription": "更新版本：2.0.0.103\n更新时间：2026-12-24 12:18\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 打开设置/SourceBox 多任务窗口闪退\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 9771110,
+          "size": 9769079,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.102",
-              "date": "2026-12-24T03:47:00Z",
-              "localizedDescription": "更新版本：2.0.0.102\n更新时间：2026-12-24 11:47\n文件大小：9.8 MB（较上版 -0.1 MB）\n\n更新：\n- 设置与内置 SourceBox 改多任务窗口运行：进快捷栏，可切换、可最小化、可关闭，不再全屏覆盖客体；主页键最小化全部窗口，设置内返回手势改为最小化窗口\n- 内置 SourceBox 打开客体改与桌面图标相同的缩放动画，SourceBox 窗口同时最小化进快捷栏，不再从底部滑入\n- 悬浮按钮：多任务窗口在台上时隐藏，全屏单任务时显示\n\n优化：\n- 内置 SourceBox 懒加载：未打开不启动盒子后台刷新与检查；窗口最小化后暂停自动刷新与视频壁纸，下载不中断，减少发烫卡顿\n- 内置 SourceBox 下载改走 zContainer 全局下载核心，队列、断点续传、后台下载与安装派发不变\n",
+              "version": "2.0.0.103",
+              "date": "2026-12-24T04:18:08Z",
+              "localizedDescription": "更新版本：2.0.0.103\n更新时间：2026-12-24 12:18\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 打开设置/SourceBox 多任务窗口闪退\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 9771110,
+              "size": 9769079,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
