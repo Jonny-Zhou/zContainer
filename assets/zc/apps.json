@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.111",
-      "versionDate": "2026-12-24T12:22:47Z",
-      "versionDescription": "更新版本：2.0.0.111\n更新时间：2026-12-24 20:22\n文件大小：9.7 MB（较上版 ±0.0 MB）\n\n更新：\n- 所有应用打开关闭统一 Material 容器变形动画：打开 300ms、关闭 250ms，从入口图标变形到全屏\n- 内置应用预加载也完整播放动画\n",
+      "version": "2.0.0.112",
+      "versionDate": "2026-12-24T13:40:09Z",
+      "versionDescription": "更新版本：2.0.0.112\n更新时间：2026-12-24 21:40\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n更新：\n- 所有应用打开关闭改为 iOS 原生质感动画：弹簧打开、缩回原图标，内容中段交叉淡入，桌面轻微视差\n- 内置应用预加载也完整播放动画\n- 后台卡片按 iOS 原生：从右侧滑入叠放、点空白整体向左滑出回桌面、背景模糊同步恢复\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 9749044,
+      "size": 9750203,
       "versions": [
         {
-          "version": "2.0.0.111",
-          "date": "2026-12-24T12:22:47Z",
-          "localizedDescription": "更新版本：2.0.0.111\n更新时间：2026-12-24 20:22\n文件大小：9.7 MB（较上版 ±0.0 MB）\n\n更新：\n- 所有应用打开关闭统一 Material 容器变形动画：打开 300ms、关闭 250ms，从入口图标变形到全屏\n- 内置应用预加载也完整播放动画\n",
+          "version": "2.0.0.112",
+          "date": "2026-12-24T13:40:09Z",
+          "localizedDescription": "更新版本：2.0.0.112\n更新时间：2026-12-24 21:40\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n更新：\n- 所有应用打开关闭改为 iOS 原生质感动画：弹簧打开、缩回原图标，内容中段交叉淡入，桌面轻微视差\n- 内置应用预加载也完整播放动画\n- 后台卡片按 iOS 原生：从右侧滑入叠放、点空白整体向左滑出回桌面、背景模糊同步恢复\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 9749044,
+          "size": 9750203,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.111",
-              "date": "2026-12-24T12:22:47Z",
-              "localizedDescription": "更新版本：2.0.0.111\n更新时间：2026-12-24 20:22\n文件大小：9.7 MB（较上版 ±0.0 MB）\n\n更新：\n- 所有应用打开关闭统一 Material 容器变形动画：打开 300ms、关闭 250ms，从入口图标变形到全屏\n- 内置应用预加载也完整播放动画\n",
+              "version": "2.0.0.112",
+              "date": "2026-12-24T13:40:09Z",
+              "localizedDescription": "更新版本：2.0.0.112\n更新时间：2026-12-24 21:40\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n更新：\n- 所有应用打开关闭改为 iOS 原生质感动画：弹簧打开、缩回原图标，内容中段交叉淡入，桌面轻微视差\n- 内置应用预加载也完整播放动画\n- 后台卡片按 iOS 原生：从右侧滑入叠放、点空白整体向左滑出回桌面、背景模糊同步恢复\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 9749044,
+              "size": 9750203,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
