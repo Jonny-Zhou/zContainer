@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "内置 SideStore 的桌面式容器应用",
-      "version": "2.0.0.105",
-      "versionDate": "2026-12-24T05:53:17Z",
-      "versionDescription": "更新版本：2.0.0.105\n更新时间：2026-12-24 13:53\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置/SourceBox 多任务窗口：快捷栏切换、最小化、关闭，打开失败回退全屏\n- 打开/关闭/最小化/恢复动画全删：客体、设置、SourceBox、SideStore 直接显示关闭\n- 客体打开黑屏久等：窗口底色改系统背景，不再黑帧等待\n",
+      "version": "2.0.0.106",
+      "versionDate": "2026-12-24T07:27:54Z",
+      "versionDescription": "更新版本：2.0.0.106\n更新时间：2026-12-24 15:27\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置多任务快捷栏图标补上，长按主页键关闭全部含设置/SourceBox\n- 悬浮按钮：设置/SideStore/SourceBox 单窗口恒显、多任务恒隐，其余跟开关，双击进后台卡片\n- 设置/SourceBox Dock 高度修正，快捷栏 + 面板补三内置\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
       "localizedDescription": "zContainer+SideStore（Jonny 定制版）：内置 SideStore 的桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用并续签，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 25734478,
+      "size": 25742050,
       "versions": [
         {
-          "version": "2.0.0.105",
-          "date": "2026-12-24T05:53:17Z",
-          "localizedDescription": "更新版本：2.0.0.105\n更新时间：2026-12-24 13:53\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置/SourceBox 多任务窗口：快捷栏切换、最小化、关闭，打开失败回退全屏\n- 打开/关闭/最小化/恢复动画全删：客体、设置、SourceBox、SideStore 直接显示关闭\n- 客体打开黑屏久等：窗口底色改系统背景，不再黑帧等待\n",
+          "version": "2.0.0.106",
+          "date": "2026-12-24T07:27:54Z",
+          "localizedDescription": "更新版本：2.0.0.106\n更新时间：2026-12-24 15:27\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置多任务快捷栏图标补上，长按主页键关闭全部含设置/SourceBox\n- 悬浮按钮：设置/SideStore/SourceBox 单窗口恒显、多任务恒隐，其余跟开关，双击进后台卡片\n- 设置/SourceBox Dock 高度修正，快捷栏 + 面板补三内置\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-          "size": 25734478,
+          "size": 25742050,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.105",
-              "date": "2026-12-24T05:53:17Z",
-              "localizedDescription": "更新版本：2.0.0.105\n更新时间：2026-12-24 13:53\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置/SourceBox 多任务窗口：快捷栏切换、最小化、关闭，打开失败回退全屏\n- 打开/关闭/最小化/恢复动画全删：客体、设置、SourceBox、SideStore 直接显示关闭\n- 客体打开黑屏久等：窗口底色改系统背景，不再黑帧等待\n",
+              "version": "2.0.0.106",
+              "date": "2026-12-24T07:27:54Z",
+              "localizedDescription": "更新版本：2.0.0.106\n更新时间：2026-12-24 15:27\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置多任务快捷栏图标补上，长按主页键关闭全部含设置/SourceBox\n- 悬浮按钮：设置/SideStore/SourceBox 单窗口恒显、多任务恒隐，其余跟开关，双击进后台卡片\n- 设置/SourceBox Dock 高度修正，快捷栏 + 面板补三内置\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-              "size": 25734478,
+              "size": 25742050,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
