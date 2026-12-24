@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "内置 SideStore 的桌面式容器应用",
-      "version": "2.0.0.109",
-      "versionDate": "2026-12-24T10:14:08Z",
-      "versionDescription": "更新版本：2.0.0.109\n更新时间：2026-12-24 18:14\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 恢复原版边缘拖动翻页：编辑模式拖图标到屏幕左/右边缘停留，自动翻到相邻页\n",
+      "version": "2.0.0.110",
+      "versionDate": "2026-12-24T11:37:47Z",
+      "versionDescription": "更新版本：2.0.0.110\n更新时间：2026-12-24 19:37\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n更新：\n- 桌面跨页拖动：到新页面 1 秒内松手自动排到该页最后一个图标后面，拖着停留超过 1 秒自由摆放\n- 卸载或移走图标不补位，留空参考 iOS\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
       "localizedDescription": "zContainer+SideStore（Jonny 定制版）：内置 SideStore 的桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用并续签，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 25745098,
+      "size": 25739187,
       "versions": [
         {
-          "version": "2.0.0.109",
-          "date": "2026-12-24T10:14:08Z",
-          "localizedDescription": "更新版本：2.0.0.109\n更新时间：2026-12-24 18:14\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 恢复原版边缘拖动翻页：编辑模式拖图标到屏幕左/右边缘停留，自动翻到相邻页\n",
+          "version": "2.0.0.110",
+          "date": "2026-12-24T11:37:47Z",
+          "localizedDescription": "更新版本：2.0.0.110\n更新时间：2026-12-24 19:37\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n更新：\n- 桌面跨页拖动：到新页面 1 秒内松手自动排到该页最后一个图标后面，拖着停留超过 1 秒自由摆放\n- 卸载或移走图标不补位，留空参考 iOS\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-          "size": 25745098,
+          "size": 25739187,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.109",
-              "date": "2026-12-24T10:14:08Z",
-              "localizedDescription": "更新版本：2.0.0.109\n更新时间：2026-12-24 18:14\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n修复：\n- 恢复原版边缘拖动翻页：编辑模式拖图标到屏幕左/右边缘停留，自动翻到相邻页\n",
+              "version": "2.0.0.110",
+              "date": "2026-12-24T11:37:47Z",
+              "localizedDescription": "更新版本：2.0.0.110\n更新时间：2026-12-24 19:37\n文件大小：25.7 MB（较上版 ±0.0 MB）\n\n更新：\n- 桌面跨页拖动：到新页面 1 秒内松手自动排到该页最后一个图标后面，拖着停留超过 1 秒自由摆放\n- 卸载或移走图标不补位，留空参考 iOS\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-              "size": 25745098,
+              "size": 25739187,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
