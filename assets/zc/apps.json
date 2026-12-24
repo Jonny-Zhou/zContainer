@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.103",
-      "versionDate": "2026-12-24T04:18:08Z",
-      "versionDescription": "更新版本：2.0.0.103\n更新时间：2026-12-24 12:18\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 打开设置/SourceBox 多任务窗口闪退\n",
+      "version": "2.0.0.104",
+      "versionDate": "2026-12-24T05:10:36Z",
+      "versionDescription": "更新版本：2.0.0.104\n更新时间：2026-12-24 13:10\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 打开设置/SourceBox 闪退：回退多任务窗口，恢复全屏打开\n- 保留懒加载防发烫、下载走全局核心、SourceBox 打开客体缩放动画\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 9769079,
+      "size": 9762220,
       "versions": [
         {
-          "version": "2.0.0.103",
-          "date": "2026-12-24T04:18:08Z",
-          "localizedDescription": "更新版本：2.0.0.103\n更新时间：2026-12-24 12:18\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 打开设置/SourceBox 多任务窗口闪退\n",
+          "version": "2.0.0.104",
+          "date": "2026-12-24T05:10:36Z",
+          "localizedDescription": "更新版本：2.0.0.104\n更新时间：2026-12-24 13:10\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 打开设置/SourceBox 闪退：回退多任务窗口，恢复全屏打开\n- 保留懒加载防发烫、下载走全局核心、SourceBox 打开客体缩放动画\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 9769079,
+          "size": 9762220,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.103",
-              "date": "2026-12-24T04:18:08Z",
-              "localizedDescription": "更新版本：2.0.0.103\n更新时间：2026-12-24 12:18\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 打开设置/SourceBox 多任务窗口闪退\n",
+              "version": "2.0.0.104",
+              "date": "2026-12-24T05:10:36Z",
+              "localizedDescription": "更新版本：2.0.0.104\n更新时间：2026-12-24 13:10\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 打开设置/SourceBox 闪退：回退多任务窗口，恢复全屏打开\n- 保留懒加载防发烫、下载走全局核心、SourceBox 打开客体缩放动画\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 9769079,
+              "size": 9762220,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
