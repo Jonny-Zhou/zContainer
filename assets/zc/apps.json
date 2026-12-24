@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.113",
-      "versionDate": "2026-12-24T14:14:44Z",
-      "versionDescription": "更新版本：2.0.0.113\n更新时间：2026-12-24 22:14\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置与 SourceBox 进入后台卡片，与其他应用一致\n- 打开关闭动画收快、桌面缩放减弱，消除残影双层\n- 后台卡片模式隐藏右侧快捷栏，卡片标题不再截断重叠\n- 多任务点主页回桌面整体左滑，不再缩回快捷栏黑闪\n- SourceBox 下载进度即时显示，取消后更新页不再卡死\n- 添加 App 全部按名称排序，内置不再单独置顶\n",
+      "version": "2.0.0.114",
+      "versionDate": "2026-12-24T15:59:34Z",
+      "versionDescription": "更新版本：2.0.0.114\n更新时间：2026-12-24 23:59\n文件大小：10.2 MB（较上版 +0.5 MB）\n\n修复：\n- 安装三条路恢复：分享链接、粘贴链接、本地 IPA 文件\n- SourceBox 改为独立应用模式，首次自动安装，数据迁移保留\n- 下载提速与后台续传，取消不再卡死\n- 设置与 SourceBox 打开不再缩放桌面、不截底，动画减卡顿\n- 后台卡片图标名称与遮挡修复，快捷栏图标跟随深浅色\n新增：\n- 设置-通用新增屏幕锁定，可按应用单独锁定竖屏\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 9766537,
+      "size": 10232376,
       "versions": [
         {
-          "version": "2.0.0.113",
-          "date": "2026-12-24T14:14:44Z",
-          "localizedDescription": "更新版本：2.0.0.113\n更新时间：2026-12-24 22:14\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置与 SourceBox 进入后台卡片，与其他应用一致\n- 打开关闭动画收快、桌面缩放减弱，消除残影双层\n- 后台卡片模式隐藏右侧快捷栏，卡片标题不再截断重叠\n- 多任务点主页回桌面整体左滑，不再缩回快捷栏黑闪\n- SourceBox 下载进度即时显示，取消后更新页不再卡死\n- 添加 App 全部按名称排序，内置不再单独置顶\n",
+          "version": "2.0.0.114",
+          "date": "2026-12-24T15:59:34Z",
+          "localizedDescription": "更新版本：2.0.0.114\n更新时间：2026-12-24 23:59\n文件大小：10.2 MB（较上版 +0.5 MB）\n\n修复：\n- 安装三条路恢复：分享链接、粘贴链接、本地 IPA 文件\n- SourceBox 改为独立应用模式，首次自动安装，数据迁移保留\n- 下载提速与后台续传，取消不再卡死\n- 设置与 SourceBox 打开不再缩放桌面、不截底，动画减卡顿\n- 后台卡片图标名称与遮挡修复，快捷栏图标跟随深浅色\n新增：\n- 设置-通用新增屏幕锁定，可按应用单独锁定竖屏\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 9766537,
+          "size": 10232376,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.113",
-              "date": "2026-12-24T14:14:44Z",
-              "localizedDescription": "更新版本：2.0.0.113\n更新时间：2026-12-24 22:14\n文件大小：9.8 MB（较上版 ±0.0 MB）\n\n修复：\n- 设置与 SourceBox 进入后台卡片，与其他应用一致\n- 打开关闭动画收快、桌面缩放减弱，消除残影双层\n- 后台卡片模式隐藏右侧快捷栏，卡片标题不再截断重叠\n- 多任务点主页回桌面整体左滑，不再缩回快捷栏黑闪\n- SourceBox 下载进度即时显示，取消后更新页不再卡死\n- 添加 App 全部按名称排序，内置不再单独置顶\n",
+              "version": "2.0.0.114",
+              "date": "2026-12-24T15:59:34Z",
+              "localizedDescription": "更新版本：2.0.0.114\n更新时间：2026-12-24 23:59\n文件大小：10.2 MB（较上版 +0.5 MB）\n\n修复：\n- 安装三条路恢复：分享链接、粘贴链接、本地 IPA 文件\n- SourceBox 改为独立应用模式，首次自动安装，数据迁移保留\n- 下载提速与后台续传，取消不再卡死\n- 设置与 SourceBox 打开不再缩放桌面、不截底，动画减卡顿\n- 后台卡片图标名称与遮挡修复，快捷栏图标跟随深浅色\n新增：\n- 设置-通用新增屏幕锁定，可按应用单独锁定竖屏\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 9766537,
+              "size": 10232376,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
