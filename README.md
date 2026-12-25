@@ -26,8 +26,8 @@ zContainer（简称 ZC）由 [Jonny](https://github.com/Jonny-Zhou) 维护。它
 
 把对应源添加到 AltStore Classic 或 SideStore，即可收到 ZC 更新：
 
-- 独立版源：`https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zc.json`
-- 二合一源：`https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zc-ss.json`
+- 独立版源：`https://raw.githubusercontent.com/Jonny-Zhou/zContainer/release/zc.json`
+- 二合一源：`https://raw.githubusercontent.com/Jonny-Zhou/zContainer/release/zc-ss.json`
 
 ## 功能
 

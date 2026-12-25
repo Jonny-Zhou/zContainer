@@ -90,3 +90,27 @@ jobs:
           # 30-minute merge sync (merge_sources.py sync_zc_sources)
           # propagates each publish there; do not delete those files
           # in only-latest cleanups.
+          # Raw source channel (Jonny, 2026-12-26): 本仓 = this
+          # repo, not Source. The orphan `release` branch holds
+          # only zc.json / zc-ss.json, served as
+          # raw.githubusercontent.com/Jonny-Zhou/zContainer/release/*.json
+          # (the in-app update panel and README point there).
+          # Every publish rewrites both files here; downloadURL
+          # keeps pointing at the latest release IPAs.
+          git fetch origin release
+          rm -rf /tmp/zc-release-branch
+          git worktree add --detach /tmp/zc-release-branch origin/release
+          cp /tmp/zc.json /tmp/zc-release-branch/zc.json
+          cp "/tmp/zc-ss.json" "/tmp/zc-release-branch/zc-ss.json"
+          (
+            cd /tmp/zc-release-branch
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add zc.json zc-ss.json
+            if git diff --cached --quiet; then
+              echo "release branch already at $VERSION"
+            else
+              git commit -m "ZC 源 raw 渠道：zc.json / zc-ss.json（$VERSION）"
+              git push origin HEAD:release
+            fi
+          )
