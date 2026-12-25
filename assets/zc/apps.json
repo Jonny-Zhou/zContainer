@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.120",
-      "versionDate": "2026-12-25T07:26:53Z",
-      "versionDescription": "更新版本：2.0.0.120\n更新时间：2026-12-25 15:26\n文件大小：10.3 MB（较上版 -0.0 MB）\n\n修复：\n- 桌面缩放四周同步，退出落点对准桌面图标\n- 退出所有应用不再闪黑\n- 冷启动不再残留设置界面\n",
+      "version": "2.0.0.121",
+      "versionDate": "2026-12-25T09:11:09Z",
+      "versionDescription": "更新版本：2.0.0.121\n更新时间：2026-12-25 17:11\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n修复：退出应用落点对准桌面图标；横屏视频应用窗口同步屏幕，不再移位、拉伸、透桌面；退出时桌面整层四周缩放。",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 10254926,
+      "size": 10260133,
       "versions": [
         {
-          "version": "2.0.0.120",
-          "date": "2026-12-25T07:26:53Z",
-          "localizedDescription": "更新版本：2.0.0.120\n更新时间：2026-12-25 15:26\n文件大小：10.3 MB（较上版 -0.0 MB）\n\n修复：\n- 桌面缩放四周同步，退出落点对准桌面图标\n- 退出所有应用不再闪黑\n- 冷启动不再残留设置界面\n",
+          "version": "2.0.0.121",
+          "date": "2026-12-25T09:11:09Z",
+          "localizedDescription": "更新版本：2.0.0.121\n更新时间：2026-12-25 17:11\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n修复：退出应用落点对准桌面图标；横屏视频应用窗口同步屏幕，不再移位、拉伸、透桌面；退出时桌面整层四周缩放。",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 10254926,
+          "size": 10260133,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.120",
-              "date": "2026-12-25T07:26:53Z",
-              "localizedDescription": "更新版本：2.0.0.120\n更新时间：2026-12-25 15:26\n文件大小：10.3 MB（较上版 -0.0 MB）\n\n修复：\n- 桌面缩放四周同步，退出落点对准桌面图标\n- 退出所有应用不再闪黑\n- 冷启动不再残留设置界面\n",
+              "version": "2.0.0.121",
+              "date": "2026-12-25T09:11:09Z",
+              "localizedDescription": "更新版本：2.0.0.121\n更新时间：2026-12-25 17:11\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n修复：退出应用落点对准桌面图标；横屏视频应用窗口同步屏幕，不再移位、拉伸、透桌面；退出时桌面整层四周缩放。",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 10254926,
+              "size": 10260133,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
