@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "内置 SideStore 的桌面式容器应用",
-      "version": "2.0.0.118",
-      "versionDate": "2026-12-25T05:15:50Z",
-      "versionDescription": "更新版本：2.0.0.118\n更新时间：2026-12-25 13:48\n文件大小：26.2 MB（较上版 -0.0 MB）\n\n修复：\n- 桌面动画开启后正常显示，效果菜单背景框上下留白\n- 桌面 Dock 恢复浮动圆角原样\n- 设置打开时桌面不再缩放\n- 应用进快捷栏缩成圆形图标\n- 退出落点对准图标，桌面四周缩放\n- 添加 App 五击显示隐藏应用按顺位排后，已运行应用不在选择面板显示\n- 内置源与更新检查换新地址\n",
+      "version": "2.0.0.119",
+      "versionDate": "2026-12-25T06:22:01Z",
+      "versionDescription": "更新版本：2.0.0.119\n更新时间：2026-12-25 14:22\n文件大小：26.3 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面 Dock 恢复浮动圆角原样，返回桌面不再抖动\n- 退出落点对准桌面图标\n- 设置关闭时桌面缩放沉降\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
       "localizedDescription": "zContainer+SideStore（Jonny 定制版）：内置 SideStore 的桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用并续签，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 26245657,
+      "size": 26253083,
       "versions": [
         {
-          "version": "2.0.0.118",
-          "date": "2026-12-25T05:48:35Z",
-          "localizedDescription": "更新版本：2.0.0.118\n更新时间：2026-12-25 13:48\n文件大小：26.2 MB（较上版 -0.0 MB）\n\n修复：\n- 桌面动画开启后正常显示，效果菜单背景框上下留白\n- 桌面 Dock 恢复浮动圆角原样\n- 设置打开时桌面不再缩放\n- 应用进快捷栏缩成圆形图标\n- 退出落点对准图标，桌面四周缩放\n- 添加 App 五击显示隐藏应用按顺位排后，已运行应用不在选择面板显示\n- 内置源与更新检查换新地址\n",
+          "version": "2.0.0.119",
+          "date": "2026-12-25T06:22:01Z",
+          "localizedDescription": "更新版本：2.0.0.119\n更新时间：2026-12-25 14:22\n文件大小：26.3 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面 Dock 恢复浮动圆角原样，返回桌面不再抖动\n- 退出落点对准桌面图标\n- 设置关闭时桌面缩放沉降\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-          "size": 26245657,
+          "size": 26253083,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.118",
-              "date": "2026-12-25T05:31:36Z",
-              "localizedDescription": "更新版本：2.0.0.118\n更新时间：2026-12-25 13:31\n文件大小：26.2 MB（较上版 -0.0 MB）\n\n修复：\n- 桌面动画开启后正常显示，效果菜单背景框上下留白\n- 桌面 Dock 恢复浮动圆角原样\n- 设置打开时桌面不再缩放\n- 应用进快捷栏缩成圆形图标\n- 退出落点对准图标，桌面四周缩放\n- 添加 App 五击显示隐藏应用按顺位排后，已运行应用不在选择面板显示\n",
+              "version": "2.0.0.119",
+              "date": "2026-12-25T06:22:01Z",
+              "localizedDescription": "更新版本：2.0.0.119\n更新时间：2026-12-25 14:22\n文件大小：26.3 MB（较上版 +0.0 MB）\n\n修复：\n- 桌面 Dock 恢复浮动圆角原样，返回桌面不再抖动\n- 退出落点对准桌面图标\n- 设置关闭时桌面缩放沉降\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-              "size": 26245657,
+              "size": 26253083,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
