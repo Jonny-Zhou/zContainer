@@ -764,9 +764,61 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
     [self updateOriginalFrame];
 }
 
+/// Rotation (2.0.0.121): a maximized
+/// window takes the new size with the
+/// transition itself, so the guest scene
+/// re-frames in step instead of sitting
+/// portrait-sized in a landscape screen.
+- (void)viewWillTransitionToSize:(CGSize)size
+       withTransitionCoordinator:(id<UIViewControllerTransitionCoordinator>)coordinator {
+    [super viewWillTransitionToSize:size withTransitionCoordinator:coordinator];
+    if (!self.isMaximized || self.switcherBorrowed) return;
+    __weak typeof(self) weakSelf = self;
+    [coordinator animateAlongsideTransition:
+        ^(id<UIViewControllerTransitionCoordinatorContext> context) {
+        if (!weakSelf.view.superview) return;
+        weakSelf.view.frame = weakSelf.view.superview.bounds;
+        [weakSelf.view layoutIfNeeded];
+    } completion:
+        ^(id<UIViewControllerTransitionCoordinatorContext> context) {
+        if (!weakSelf.view.superview) return;
+        weakSelf.view.frame = weakSelf.view.superview.bounds;
+        weakSelf.appSceneVC.view.clipsToBounds = YES;
+        [weakSelf.appSceneVC updateFrameWithSettingsBlock:
+            ^(UIMutableApplicationSceneSettings *settings) {
+            [weakSelf updateMaximizedSafeAreaWithSettings:settings];
+        }];
+        [weakSelf.view layoutIfNeeded];
+    }];
+}
+
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     [self placeWindowControls];
+    // Landscape sync (2.0.0.121, Jonny: 横屏
+    // 移位/拉伸/透桌面): this window's frame
+    // is set by hand, so when the host scene
+    // turns, nothing re-framed it — a
+    // portrait 393x852 window sat in a
+    // landscape 852x393 screen, offset,
+    // stretched by the guest's own rotation
+    // and showing the desktop around it.
+    // A maximized window follows its
+    // superview's bounds exactly, and the
+    // guest scene settings follow at once.
+    UIView *host = self.view.superview;
+    if (host && self.isMaximized && !self.switcherBorrowed &&
+        !self.zcIOSZoomAnimator &&
+        !CGRectEqualToRect(self.view.frame, host.bounds)) {
+        self.view.frame = host.bounds;
+        self.appSceneVC.view.clipsToBounds = YES;
+        __weak typeof(self) weakSelf = self;
+        [self.appSceneVC updateFrameWithSettingsBlock:
+            ^(UIMutableApplicationSceneSettings *settings) {
+            [weakSelf updateMaximizedSafeAreaWithSettings:settings];
+        }];
+        [self.view layoutIfNeeded];
+    }
     // The guest activating can re-frame the
     // window mid-morph (2.0.0.116): the mask's
     // resting shape follows the new bounds, so
@@ -1230,10 +1282,30 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
 /// the opening window (.112's 0.94 on 0.7/0.88 was
 /// plainly visible and lingered).
 - (void)zcPostDesktopParallax:(BOOL)active {
+    // The desktop scales about this window's
+    // anchor icon (2.0.0.121): scaling about
+    // the screen center pushed the target
+    // icon away from its resting place while
+    // the morph landed on the resting place,
+    // so every close read as landing offset
+    // from the icon. Anchor point in window
+    // coordinates; the desktop turns it into
+    // its scale anchor.
+    NSMutableDictionary *info = [@{@"active": @(active)} mutableCopy];
+    if (self.view.superview && self.view.window) {
+        CGRect anchor = [self zcIconFrame];
+        if (!CGRectIsEmpty(anchor)) {
+            CGPoint center = CGPointMake(CGRectGetMidX(anchor),
+                                         CGRectGetMidY(anchor));
+            center = [self.view.superview convertPoint:center toView:nil];
+            info[@"anchorX"] = @(center.x);
+            info[@"anchorY"] = @(center.y);
+        }
+    }
     [NSNotificationCenter.defaultCenter
         postNotificationName:@"ZCDesktopParallax"
                       object:nil
-                    userInfo:@{@"active": @(active)}];
+                    userInfo:info];
 }
 
 /// Opens/restores with the iOS zoom morph — the
@@ -1292,8 +1364,15 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
     } else if (cold) {
         // No snapshot: the icon expands instead
         // of a black screen (2.0.0.116).
-        CGFloat iconStart = fromScale > 0.01
-            ? MIN(5.0, MAX(1.0, 0.60 / fromScale)) : 1.0;
+        // Exact icon proportion (2.0.0.121):
+        // 96pt placeholder x counter-scale x
+        // window scale must equal the anchor
+        // icon's expanded size, i.e.
+        // counter-scale = windowWidth / 96.
+        // The old 0.60/fromScale rendered the
+        // icon ~4% small of the landing square.
+        CGFloat iconStart = MIN(5.0, MAX(1.0,
+            self.view.bounds.size.width / 96.0));
         overlay = [self zcIconPlaceholderOverlayIconFromScale:iconStart
                                                       toScale:1.0
                                                      response:0.42
@@ -1452,8 +1531,8 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
     // reverse: it starts at resting size and
     // grows relative to the window, ending at
     // icon proportion in the landing square.
-    CGFloat iconEnd = toScale > 0.01
-        ? MIN(5.0, MAX(1.0, 0.60 / toScale)) : 1.0;
+    CGFloat iconEnd = MIN(5.0, MAX(1.0,
+        self.view.bounds.size.width / 96.0));
     UIView *overlay = [self zcIconPlaceholderOverlayIconFromScale:1.0
                                                           toScale:iconEnd
                                                          response:0.48

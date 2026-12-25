@@ -43,6 +43,26 @@ struct HomeScreenView: View {
     /// itself is never seen — only the settle
     /// as the screen shrinks away.
     @State private var settingsCloseParallax = false
+    /// Desktop scale anchor (2.0.0.121, Jonny:
+    /// 退出落点偏右下、桌面缩放还是左右):
+    /// the desktop used to scale about the
+    /// screen center, so the target icon was
+    /// pushed away from center by the scale
+    /// while the morph landed on its resting
+    /// place — right/below-center icons read
+    /// as landing right-and-down of the icon,
+    /// and only the side strips showed the
+    /// scale. Scaling about the anchor icon's
+    /// own center keeps that icon exactly in
+    /// place through the whole morph and
+    /// spreads the rest of the desktop —
+    /// wallpaper, icons, dock — out from it
+    /// in all four directions.
+    @State private var parallaxAnchor: UnitPoint = .center
+    /// This container's frame in window
+    /// coordinates, to turn an anchor icon's
+    /// window point into the scale anchor.
+    @State private var desktopFrame: CGRect = .zero
 
     private var desktopParallax: Bool {
         guestParallax || settingsCloseParallax
@@ -126,6 +146,15 @@ struct HomeScreenView: View {
           }
           .frame(maxWidth: .infinity, maxHeight: .infinity)
           .background {
+            GeometryReader { geo in
+                Color.clear
+                    .onAppear { desktopFrame = geo.frame(in: .global) }
+                    .onChange(of: geo.frame(in: .global)) { _, frame in
+                        desktopFrame = frame
+                    }
+            }
+          }
+          .background {
             HomeWallpaperImage(playsVideo: model.presentedScreen == nil
                 && !model.hasFrontHostScreen
                 && !model.isCoveredByScreen
@@ -158,7 +187,7 @@ struct HomeScreenView: View {
           // the window covered top/bottom. 1.04
           // halves the landing offset and still
           // moves all four edges.
-          .scaleEffect(desktopParallax ? 1.04 : 1)
+          .scaleEffect(desktopParallax ? 1.07 : 1, anchor: parallaxAnchor)
           .overlay {
             Color.black.opacity(desktopParallax ? 0.18 : 0)
                 .ignoresSafeArea().allowsHitTesting(false)
@@ -264,6 +293,13 @@ struct HomeScreenView: View {
         }
         .onReceive(NotificationCenter.default.publisher(
             for: Notification.Name("ZCDesktopParallax"))) { note in
+            if let x = note.userInfo?["anchorX"] as? Double,
+               let y = note.userInfo?["anchorY"] as? Double,
+               desktopFrame.width > 1, desktopFrame.height > 1 {
+                parallaxAnchor = UnitPoint(
+                    x: (x - desktopFrame.minX) / desktopFrame.width,
+                    y: (y - desktopFrame.minY) / desktopFrame.height)
+            }
             guestParallax = (note.userInfo?["active"] as? Bool) ?? false
         }
         .onChange(of: coordinator.appSettingsCloseRequests) {
@@ -279,6 +315,12 @@ struct HomeScreenView: View {
             // already animated.
             guard wasFront, !isFront,
                   model.instantHostScreenIDs.isEmpty else { return }
+            if let icon = model.iconFrame(of: .settings),
+               desktopFrame.width > 1, desktopFrame.height > 1 {
+                parallaxAnchor = UnitPoint(
+                    x: (icon.midX - desktopFrame.minX) / desktopFrame.width,
+                    y: (icon.midY - desktopFrame.minY) / desktopFrame.height)
+            }
             var transaction = Transaction()
             transaction.disablesAnimations = true
             withTransaction(transaction) { settingsCloseParallax = true }

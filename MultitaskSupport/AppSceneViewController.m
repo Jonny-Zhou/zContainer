@@ -203,7 +203,7 @@
         self.hostingController = [[_UISceneHostingController alloc] initWithAdvancedConfiguration:config];
         /// !! do NOT use self.hostingController.sceneView here as it breaks keyboard focus on iOS 26 below. I have no idea why this happens even though both return the same object. Maybe sceneView didn't initialize its ViewController properly?
         self.contentView = self.hostingController.sceneViewController.view;
-        self.contentView.clipsToBounds = NO;
+        self.contentView.clipsToBounds = YES; // 2.0.0.121: guest overflow showed the desktop in landscape
         // _scenePresenter was a property in 26, but made only ivar in 27
         self.presenter = [self.contentView valueForKey:@"_scenePresenter"];
         self.sceneID = self.presenter.identifier;
@@ -308,8 +308,22 @@
 }
 
 - (void)viewWillLayoutSubviews {
-    /// For native window we let iPadOS handle it however it wants, which is usually live resize (autoresizingMask set in appSceneVCWillActivateScene)
-    if(_contentView.autoresizingMask != (UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight)) {
+    [super viewWillLayoutSubviews];
+    // Landscape sync (2.0.0.121): the guest
+    // content follows this view's bounds
+    // exactly on every size change — the
+    // old autoresizing check skipped the
+    // update entirely for hosting windows,
+    // so the scene kept its portrait frame
+    // inside a landscape window (offset,
+    // stretched, desktop showing through).
+    if (self.contentView &&
+        !CGSizeEqualToSize(self.contentView.frame.size,
+                           self.view.bounds.size)) {
+        self.contentView.frame = self.view.bounds;
+        self.contentView.clipsToBounds = YES;
+        [self updateFrameWithSettingsBlock:nil];
+    } else if(_contentView.autoresizingMask != (UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight)) {
         [self updateFrameWithSettingsBlock:nil];
     }
 }

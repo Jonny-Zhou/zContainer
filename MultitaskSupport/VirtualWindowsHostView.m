@@ -36,7 +36,25 @@ NSNotificationName const LCVirtualWindowsChangedNotification = @"LCVirtualWindow
     [LCWindowSnapManager.shared layoutInView:self];
     for (UIView *view in self.subviews) {
         DecoratedAppSceneViewController *window = (id)view._viewDelegate;
-        if ([window isKindOfClass:DecoratedAppSceneViewController.class] && window.isStashed) {
+        if (![window isKindOfClass:DecoratedAppSceneViewController.class]) {
+            continue;
+        }
+        // Landscape sync (2.0.0.121): a
+        // maximized window takes the host's
+        // new bounds exactly — its frame is
+        // set by hand and nothing else
+        // re-framed it on rotation, so it sat
+        // portrait-sized in a landscape
+        // screen (offset/stretched/desktop
+        // showing). The window's own layout
+        // then syncs the guest scene.
+        if (window.isMaximized && !window.switcherBorrowed &&
+            !CGRectEqualToRect(view.frame, self.bounds)) {
+            view.frame = self.bounds;
+            [view setNeedsLayout];
+            [view layoutIfNeeded];
+        }
+        if (window.isStashed) {
             [window restash];
         }
     }
