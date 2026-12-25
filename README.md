@@ -1,198 +1,78 @@
 <div align="center">
-   <img width="217" height="217" src="./screenshots/livecontainer_icon.png" alt="Logo">
+  <img width="180" height="180" src="./Scripts/zc/art/icon-preview.png" alt="zContainer 图标">
+  <h1><b>zContainer</b></h1>
+  <p><i>真桌面 + 容器 + 内置 SideStore，在一个应用里运行 iOS 应用，无需真正安装。</i></p>
 </div>
-   
 
-<div align="center">
-  <h1><b>LiveContainer</b></h1>
-  <p><i>无需真正安装即可运行 iOS 应用的启动器！</i></p>
-</div>
-<h6 align="center">
+zContainer（简称 ZC）由 [Jonny](https://github.com/Jonny-Zhou) 维护。它像一台桌面：图标、文件夹、壁纸都在桌面上排布，应用在容器里运行，全部客体共享宿主的一个 App ID，免费开发者账号也能装更多应用。二合一版内置 SideStore，配对、签名、续签都在 ZC 里完成，不用电脑。
 
-Crowdin 翻译项目：[![Crowdin](https://badges.crowdin.net/livecontainer/localized.svg)](https://crowdin.com/project/livecontainer) &nbsp;| &nbsp; 文档：[livecontainer.github.io](https://livecontainer.github.io/docs/intro)
+> [!NOTE]
+> zContainer 的问题请反馈到 [本仓 issues](https://github.com/Jonny-Zhou/zContainer/issues)，不要报给 LiveContainer 或 SideStore 上游。
 
-> **Jonny 维护说明**：本仓为 [Jonny-Zhou](https://github.com/Jonny-Zhou) 维护的 zContainer fork。中文说明由 Jonny-Zhou 整理翻译；项目原作者与上游归属见文末 Credits，许可证文件与版权声明保持原样。`main` 分支为 LiveContainer 上游线，zContainer 项目主线在 `zcontainer` 分支。
+## 下载
 
-# LiveContainer
+当前版本 **2.0.0.7**，两个版本二选一：
 
-- LiveContainer 是一个应用启动器（不是模拟器，也不是虚拟机），可以让你在它内部运行 iOS 应用。
-- 只需一个应用、一个 App ID 即可安装无限个应用（免费开发者账号的 3 个应用 / 10 个 App ID 限制不适用）。同一应用还可以装多个版本、配多个数据容器。
-- （iOS 26 以下）有 JIT 时完全绕过代码签名，安装前无需签名；没有 JIT 时，应用会用与 LiveContainer 相同的证书签名。
+| 版本 | 说明 | 下载 |
+| --- | --- | --- |
+| zContainer 独立版 | 桌面 + 容器，需用 AltStore Classic 等工具签名安装和续签 | [zContainer.ipa](https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa) |
+| zContainer+SideStore 二合一 | 内置 SideStore，可自签名、后台续签，推荐 | [zContainer+SideStore.ipa](https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa) |
 
-> [!CAUTION]
-> **关于第三方构建的重要提醒**
->
-> 近期出现了一些闭源的第三方 LiveContainer 构建。请注意：你的所有应用都装在 LiveContainer 内部，这意味着这些第三方构建**能完整访问你的数据，包括钥匙串条目、登录凭据等敏感信息**。
-> 
-> 另外，上游项目不为这些第三方构建的问题提供任何支持。
+只保留最新版，见 [Releases](https://github.com/Jonny-Zhou/zContainer/releases)。更新时覆盖安装即可，不要卸载，客体应用和数据都会保留。
 
+系统要求：iOS / iPadOS 17 或更高版本。
 
-# 安装
-**LiveContainer 分为独立版和内置 SideStore 的二合一版。[安装指南请看这里](https://livecontainer.github.io/docs/installation)**
+## 软件源
 
-遇到问题请先[查阅 FAQ](https://livecontainer.github.io/docs/faq)。
+把对应源添加到 AltStore Classic 或 SideStore，即可收到 ZC 更新：
 
-### 独立版
-<table>
-<tr>
-<td>
-稳定版（Jonny 封存构建 3.8.15.33）
-</td>
-<td>
-<a href="https://stikstore.app/altdirect/?url=https://github.com/Jonny-Zhou/Archive/releases/download/archive-lc-3.8.15.33/apps_nightly.json&exclude=livecontainer" target="_blank">
-   <img src="https://raw.githubusercontent.com/StikStore/altdirect/refs/heads/main/assets/png/AltSource_Blue.png" alt="添加软件源" width="200"/>
-</a>
-</td>
-<td>
-<a href="https://github.com/Jonny-Zhou/Archive/releases/download/archive-lc-3.8.15.33/LiveContainer.ipa" target="_blank">
-   <img src="https://raw.githubusercontent.com/StikStore/altdirect/refs/heads/main/assets/png/Download_Blue.png" alt="下载 .ipa" width="200"/>
-</a>
-</td>
-</tr>
-</table>
+- 独立版源：`https://raw.githubusercontent.com/Jonny-Zhou/Source/release/zc.json`
+- 二合一源：`https://raw.githubusercontent.com/Jonny-Zhou/Source/release/zc-ss.json`
 
-### LiveContainer+SideStore 二合一
-|稳定版（Jonny 封存构建 3.8.15.33）|
-|:-:|
-|<a href="https://github.com/Jonny-Zhou/Archive/releases/download/archive-lc-3.8.15.33/LiveContainer%2BSideStore.ipa" target="_blank"><img src="https://raw.githubusercontent.com/StikStore/altdirect/refs/heads/main/assets/png/Download_Blue.png" alt="下载 .ipa" width="200" /></a>|
+## 功能
 
+- **真桌面**：应用图标、1×1 文件夹、桌面壁纸（图片 / LivePhoto / 视频 / tendies 互动壁纸），像主屏幕一样整理应用。
+- **内置 SideStore（二合一）**：无线配对、统一签名、后台续签、App ID 管理都在 ZC 内完成；分享面板可直接把 IPA 交给 SideStore 签名安装。
+- **内置软件源**：桌面自带软件源应用，添加 AltSource 源后浏览、下载、更新应用。
+- **多任务**：悬浮按钮一键回桌面、长按关闭全部，多窗口切换不丢状态。
+- **模块系统**：Tweaks dylib 模块导入后自动签名；模块列表可开关模块、进模块设置、检查模块更新。例如 SideStore 汉化模块见 [LCTweaks](https://github.com/Jonny-Zhou/LCTweaks)。
+- **多容器**：同一应用可建多个容器，钥匙串访问组互不相同，账号互不干扰。
+- **无需越狱**：普通签名安装即可运行，客体应用免 JIT 运行（签名证书随包导入）。
 
-## 系统要求
+## 安装
 
-- iOS/iPadOS 15+
-   + 多任务需要 iOS/iPadOS 16.0+
-- AltStore 2.0+ / SideStore 0.6.0+
+1. 下载上表对应版本的 IPA。
+2. 用 AltStore Classic、SideStore 或你自己的签名方式安装（免费账号即可）。
+3. 二合一版首次打开 SideStore 时，按提示完成无线配对并登录 Apple ID，之后可自签名和续签。
+4. 在 ZC 桌面打开软件源，添加你常用的源，下载应用即可在桌面运行。
+5. 更新 ZC 时覆盖安装新版，不要卸载。
 
+常见问题：
 
-# 功能与指南
-
-### 安装应用
-- 打开 LiveContainer，点右上角加号，选择 IPA 文件安装。
-- 选好下次启动要打开的应用。
-- 长按应用可以管理它。
-
-### [把应用添加到主屏幕](https://livecontainer.github.io/docs/guides/add-to-home-screen)
-
-### [多个 LiveContainer 并行](https://livecontainer.github.io/docs/guides/multiple-livecontainers)
-同时使用多个 LiveContainer 可以并行运行多个不同应用，LiveContainer 之间的数据传输也*几乎*无缝。
-
-### [多任务](https://livecontainer.github.io/docs/guides/multitask)
-现在可以同时在应用内虚拟窗口中启动多个应用。这些窗口可以缩放、调整大小，甚至用原生画中画（PiP）显示。在 iPad 上，应用可以原生窗口模式运行，每个应用一个系统窗口。你也可以在设置里让应用默认以多任务模式启动。
-
-使用多任务：按住应用横幅，点 **「多任务」**。也可以在设置里把多任务设为默认启动模式。
-
->[!Note]
->1. 使用多任务时，通过 SideStore/AltStore 安装请勾选 **「保留应用扩展」**。  
->2. 如果想给多任务应用启用 JIT，需要支持按 PID 附加的 JIT 启用器（如 StikDebug）。
-
-### [JIT 支持](https://livecontainer.github.io/docs/guides/jit-support)
-### [安装外部插件](https://livecontainer.github.io/docs/guides/tweaks)
-### [多容器 / 外部容器](https://livecontainer.github.io/docs/guides/containers-and-external-data)
-### [隐藏应用](https://livecontainer.github.io/docs/guides/lock-app)
-
-### 修复文件选择器与本地通知
-有些应用在 LiveContainer 里文件选择器会出问题，或者申请不到通知权限。遇到时，在该应用的专属设置里打开「修复文件选择器」和「修复本地通知」即可。
-
-### 「在应用中打开」支持
-- 通过 iOS 原生分享菜单把链接或文件分享给应用：在分享菜单里选 LiveContainer，它会问你想用哪个应用打开这个链接/文件。
-- 也可以点「应用」标签页右上角的链接图标，输入 URL，LiveContainer 会检测合适的应用并询问是否启动。
-
-## 兼容性
-遗憾的是，并非所有应用都能在 LiveContainer 里运行，我们维护了一份[兼容性清单](https://github.com/Jonny-Zhou/zContainer/labels/compatibility)记录已知有问题的应用。不在清单上的应用大概率能跑；如果跑不了，欢迎[提 issue](https://github.com/Jonny-Zhou/zContainer/issues/new/choose)。
+- **App ID 占用**：ZC 宿主共占用 4 个 App ID（主应用 + 扩展），客体应用不额外占用；内置 SideStore 不增加占用。免费账号每周 10 个 App ID 的额度要注意分配。
+- **续签失败**：先确认配对状态和 Anisette 服务器可用（ZC 会显示每台服务器延迟），再重新登录或重置配对。
+- **排查日志**：ZC 与 SideStore 的日志在 `Documents/Logs/ZCSS.log`，反馈问题时附上它。
 
 ## 构建
-打开 Xcode，把 `xcconfigs/Global.xcconfig` 里的 `DEVELOPMENT_TEAM[config=Debug]` 改成你的团队 ID，然后编译。
 
-## 项目结构
-### 主可执行文件
-- LiveContainer 的核心。
-- 包含搭建客体环境、加载客体应用的逻辑。
-- 未选择应用时，加载 LiveContainerSwiftUI。
+在 Linux 上，无需 Xcode：
 
-### LiveContainerSwiftUI
-- LiveContainerUI 的 SwiftUI 重写版（@hugeBlack）。
-- 多语言文件 `Localizable.xcstrings` 在这里。想帮忙翻译 LiveContainer，请访问[我们的 Crowdin 项目](https://crowdin.com/project/livecontainer)。
+```sh
+git submodule update --init --recursive
+Scripts/zc/build.sh
+```
 
-### MultitaskSupport
-- 多任务功能的实现。
-- 基于 [FrontBoardAppLauncher](https://github.com/khanhduytran0/FrontBoardAppLauncher)。
+构建产物为 `build/zc/zContainer.ipa`，细节见 [Scripts/zc/README.md](Scripts/zc/README.md)。也可以用 Xcode 工程构建，把 `xcconfigs/Global.xcconfig` 里的 `DEVELOPMENT_TEAM` 设为你的团队 ID。
 
-### SideStore
-- 配合 SideStore 应用刷新的支持代码。
+## 致谢与许可证
 
-### TweakLoader
-- 一个简单的插件注入器，加载 CydiaSubstrate 并载入插件。
-- 会注入到你在 LiveContainer 里安装的每个应用。
+zContainer 基于 [LiveContainer](https://github.com/LiveContainer/LiveContainer)（作者 [Duy Tran (khanhduytran0)](https://github.com/khanhduytran0)、[Huge_Black (hugeBlack)](https://github.com/hugeBlack) 及其贡献者），桌面形态来自 Zeus 的 zContainer（[getzeusapp/LiveContainer](https://github.com/getzeusapp/LiveContainer)）；二合一版内置的 [SideStore](https://github.com/SideStore/SideStore) 由 SideStore 团队制作。感谢以上作者与项目。
 
-### ZSign
-- LiveContainer 内置的应用签名器。
-- 最初由 [zhlynn](https://github.com/zhlynn/zsign) 制作。
-- LiveContainer 使用 khcrysalis 修改的 [Feather](https://github.com/khcrysalis/Feather) 版 ZSign。
-- 为满足 LiveContainer 的需求做过改动。
+本项目采用 [GNU Affero 通用公共许可证 v3.0（AGPL-3.0）](LICENSE)，许可证文件与版权声明保持原样。完整源码位于 <https://github.com/Jonny-Zhou/zContainer>。本软件不提供任何担保。
 
-## 工作原理
+内置开源组件（应用内「设置 > 关于」附有各许可证全文）：
 
-### 修补客体可执行文件
-- 修补 `__PAGEZERO` 段：
-  + 把 `vmaddr` 改为 `0xFFFFC000`（`0x100000000 - 0x4000`）
-  + 把 `vmsize` 改为 `0x4000`
-- 把 `MH_EXECUTE` 改为 `MH_DYLIB`。
-- 注入一条加载命令，加载 `TweakLoader.dylib`。
-
-### 修补 `@executable_path`
-- Hook `dyld4::APIs::_NSGetExecutablePath`
-- 调用 `_NSGetExecutablePath`
-- 替换 `config.process.mainExecutablePath`
-  - 用 `dyld4::APIs` 实例（作为第一个参数传入）算出 `config.process.mainExecutablePath` 的地址
-  - 用 `builtin_vm_protect` 或 TPRO 解锁让它可写
-  - 把地址换成我们能控制的地址
-- 把原来的 `dyld4::APIs::_NSGetExecutablePath` 放回去
-
-> 旧方法
->- 用无效缓冲区指针调用 `_NSGetExecutablePath` -> SIGSEGV
->- 用一些[魔法操作](https://github.com/khanhduytran0/LiveContainer/blob/5ef1e6a/main.m#L74-L115)覆写 executable_path 的内容。
-
-### 修补 `NSBundle.mainBundle`
-- 该属性被覆写为客体应用的 bundle。
-
-### 绕过库验证
-- JIT 不是绕过代码签名的必需条件。无 JIT 模式下所有可执行文件都已签名，不涉及此项。
-- 衍生自 [Restoring Dyld Memory Loading](https://blog.xpnsec.com/restoring-dyld-memory-loading)。
-
-### dlopen 可执行文件
-- 用客体应用的可执行文件调用 `dlopen`
-- TweakLoader 加载所选文件夹里的全部插件
-- 找到入口点
-- 跳转到入口点
-- 客体应用的入口点调用 `UIApplicationMain`，像普通 iOS 应用一样启动。
-
-### 多账号支持与钥匙串半隔离
-创建了 [128 个钥匙串访问组](./entitlements.xml)，LiveContainer 会把它们随机分配给同一应用的每个容器。因此你可以创建 128 个钥匙串访问组互不相同的容器。
-
-## 限制
-- 客体应用的 entitlements 不会应用到宿主应用。侧载应用只需要基础 entitlements，所以这不算大问题。
-- 应用权限是全局生效的。
-- 客体应用容器没有沙盒隔离，一个客体应用可以访问其他客体应用的数据。
-- 不支持应用扩展：LiveContainer 处于沙盒中，SpringBoard 不知道 LiveContainer 里装了什么应用，而且扩展还会占用 App ID，所以无法注册。
-- 多任务可以通过多个 LiveContainer 加多任务功能实现。iPadOS 的物理键盘输入问题我们已修复（https://github.com/LiveContainer/LiveContainer/issues/524），但 iPhone 镜像使用不同的检查方式，仍然会出问题（https://github.com/LiveContainer/LiveContainer/issues/793）。
-- 远程推送通知无法工作。
-- 查询自定义 URL scheme 可能不工作（?）
-
-## TODO
-- 用 ChOma 替代自研 MachO 解析器
-
-## 许可证
-[GNU Affero 通用公共许可证 v3.0](https://github.com/Jonny-Zhou/zContainer/blob/main/LICENSE)
-
-## Credits（致谢）
-- [xpn 的博客：Restoring Dyld Memory Loading](https://blog.xpnsec.com/restoring-dyld-memory-loading)
-- [LinusHenze 的 CFastFind](https://github.com/pinauten/PatchfinderUtils/blob/master/Sources/CFastFind/CFastFind.c)：[MIT 许可证](https://github.com/pinauten/PatchfinderUtils/blob/master/LICENSE)
-- [litehook](https://github.com/opa334/litehook)：[MIT 许可证](https://github.com/opa334/litehook/blob/main/LICENSE)
-- @haxi0 与 @m1337v：图标
-- @Vishram1123：最初的快捷方式实现
-- @hugeBlack：SwiftUI 贡献
-- @Staubgeborener：AltStore/SideStore 软件源自动更新
-- @fkunn1326：应用隐藏改进
-- @slds1：动态颜色功能
-- @Vishram1123：iOS 26+ JIT 脚本支持
-- @StephenDev0：AltStore 软件源支持
+- [OpenSSL](https://www.openssl.org)：Apache License 2.0
+- [ElleKit](https://github.com/evelyneee/ellekit) 的 CydiaSubstrate（作者 Évelyne Bélanger）：BSD 许可证
+- [zsign](https://github.com/zhlynn/zsign)（作者 zhlynn），采用 [Feather](https://github.com/khcrysalis/Feather) 版本
+- [litehook](https://github.com/opa334/litehook)：MIT 许可证
