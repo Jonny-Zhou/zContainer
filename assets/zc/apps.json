@@ -16,20 +16,20 @@
       "subtitle": "桌面式容器应用",
       "version": "2.0.0.115",
       "versionDate": "2026-12-24T15:59:34Z",
-      "versionDescription": "更新版本：2.0.0.115\n更新时间：2026-12-25 09:15\n文件大小：10.2 MB（较上版 +0.0 MB）\n\n修复：\n- 打开动画按 iOS 原生重做：图标膨胀 morph、桌面推近、关闭落地交叉，不再黑一下\n- 客体冷启动用上次快照膨胀，首帧就绪交叉换真界面\n- 屏幕旋转锁定真锁桌面竖屏，打开应用跟随系统\n优化：\n- 动画流畅优先，减离屏渲染，不掉帧\n- 屏幕常亮与屏幕旋转锁定列表隐藏应用改人脸验证后查看\n",
+      "versionDescription": "更新版本：2.0.0.115\n更新时间：2026-12-25 09:29\n文件大小：10.2 MB（较上版 +0.0 MB）\n\n修复：\n- 打开动画按 iOS 原生重做：图标膨胀 morph、桌面推近、关闭落地交叉，不再黑一下\n- 客体冷启动用上次快照膨胀，首帧就绪交叉换真界面\n- 屏幕旋转锁定真锁桌面竖屏，打开应用跟随系统\n优化：\n- 动画流畅优先，减离屏渲染，不掉帧\n- 屏幕常亮与屏幕旋转锁定列表隐藏应用改人脸验证后查看\n- 设置-动画分 Camlo 与 Muse 两类，Muse 新增圆点雪花\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 10239873,
+      "size": 10241396,
       "versions": [
         {
           "version": "2.0.0.115",
-          "date": "2026-12-25T01:15:31Z",
-          "localizedDescription": "更新版本：2.0.0.115\n更新时间：2026-12-25 09:15\n文件大小：10.2 MB（较上版 +0.0 MB）\n\n修复：\n- 打开动画按 iOS 原生重做：图标膨胀 morph、桌面推近、关闭落地交叉，不再黑一下\n- 客体冷启动用上次快照膨胀，首帧就绪交叉换真界面\n- 屏幕旋转锁定真锁桌面竖屏，打开应用跟随系统\n优化：\n- 动画流畅优先，减离屏渲染，不掉帧\n- 屏幕常亮与屏幕旋转锁定列表隐藏应用改人脸验证后查看\n",
+          "date": "2026-12-25T01:29:24Z",
+          "localizedDescription": "更新版本：2.0.0.115\n更新时间：2026-12-25 09:29\n文件大小：10.2 MB（较上版 +0.0 MB）\n\n修复：\n- 打开动画按 iOS 原生重做：图标膨胀 morph、桌面推近、关闭落地交叉，不再黑一下\n- 客体冷启动用上次快照膨胀，首帧就绪交叉换真界面\n- 屏幕旋转锁定真锁桌面竖屏，打开应用跟随系统\n优化：\n- 动画流畅优先，减离屏渲染，不掉帧\n- 屏幕常亮与屏幕旋转锁定列表隐藏应用改人脸验证后查看\n- 设置-动画分 Camlo 与 Muse 两类，Muse 新增圆点雪花\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 10239873,
+          "size": 10241396,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -85,10 +85,10 @@
           "releases": [
             {
               "version": "2.0.0.115",
-              "date": "2026-12-25T01:15:31Z",
-              "localizedDescription": "更新版本：2.0.0.115\n更新时间：2026-12-25 09:15\n文件大小：10.2 MB（较上版 +0.0 MB）\n\n修复：\n- 打开动画按 iOS 原生重做：图标膨胀 morph、桌面推近、关闭落地交叉，不再黑一下\n- 客体冷启动用上次快照膨胀，首帧就绪交叉换真界面\n- 屏幕旋转锁定真锁桌面竖屏，打开应用跟随系统\n优化：\n- 动画流畅优先，减离屏渲染，不掉帧\n- 屏幕常亮与屏幕旋转锁定列表隐藏应用改人脸验证后查看\n",
+              "date": "2026-12-25T01:29:24Z",
+              "localizedDescription": "更新版本：2.0.0.115\n更新时间：2026-12-25 09:29\n文件大小：10.2 MB（较上版 +0.0 MB）\n\n修复：\n- 打开动画按 iOS 原生重做：图标膨胀 morph、桌面推近、关闭落地交叉，不再黑一下\n- 客体冷启动用上次快照膨胀，首帧就绪交叉换真界面\n- 屏幕旋转锁定真锁桌面竖屏，打开应用跟随系统\n优化：\n- 动画流畅优先，减离屏渲染，不掉帧\n- 屏幕常亮与屏幕旋转锁定列表隐藏应用改人脸验证后查看\n- 设置-动画分 Camlo 与 Muse 两类，Muse 新增圆点雪花\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 10239873,
+              "size": 10241396,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
