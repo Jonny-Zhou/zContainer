@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "内置 SideStore 的桌面式容器应用",
-      "version": "2.0.0.116",
-      "versionDate": "2026-12-25T03:23:08Z",
-      "versionDescription": "更新版本：2.0.0.116\n更新时间：2026-12-25 11:25\n文件大小：26.2 MB（较上版 +0.0 MB）\n\n修复：\n- 设置-动画 Camlo 与 Muse 分类真显示，Muse 雪花可选\n- SideStore 与 SourceBox 打开走完整 morph，不再黑一下\n- 快捷栏切设置从快捷栏出、最小化回快捷栏，设置卡片回桌面不闪\n- 返回桌面四周缩放，界面线性衔接成图标；无快照时图标放大代替黑屏\n- 后台卡片去圆角黑边，滑动同屏显示两个名称图标，两种进入场景分别入场\n",
+      "version": "2.0.0.117",
+      "versionDate": "2026-12-25T04:54:23Z",
+      "versionDescription": "更新版本：2.0.0.117\n更新时间：2026-12-25 12:54\n文件大小：26.2 MB（较上版 +0.0 MB）\n\n修复：\n- 设置退出桌面同步缩放，关闭桌面四周缩放\n- 长按主页键与悬浮按钮退出不再闪黑白屏，关闭落点对齐图标\n- 屏幕方向锁定改名并真生效，动画选择面板圆角\n- 多任务主页键回快捷栏线性衔接成圆形图标\n- 雪花满屏飘落，回桌面自动继续\n- 安装中打开应用图标加载防崩\n",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
       "localizedDescription": "zContainer+SideStore（Jonny 定制版）：内置 SideStore 的桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用并续签，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 26243791,
+      "size": 26247877,
       "versions": [
         {
-          "version": "2.0.0.116",
-          "date": "2026-12-25T03:23:08Z",
-          "localizedDescription": "更新版本：2.0.0.116\n更新时间：2026-12-25 11:25\n文件大小：26.2 MB（较上版 +0.0 MB）\n\n修复：\n- 设置-动画 Camlo 与 Muse 分类真显示，Muse 雪花可选\n- SideStore 与 SourceBox 打开走完整 morph，不再黑一下\n- 快捷栏切设置从快捷栏出、最小化回快捷栏，设置卡片回桌面不闪\n- 返回桌面四周缩放，界面线性衔接成图标；无快照时图标放大代替黑屏\n- 后台卡片去圆角黑边，滑动同屏显示两个名称图标，两种进入场景分别入场\n",
+          "version": "2.0.0.117",
+          "date": "2026-12-25T04:54:23Z",
+          "localizedDescription": "更新版本：2.0.0.117\n更新时间：2026-12-25 12:54\n文件大小：26.2 MB（较上版 +0.0 MB）\n\n修复：\n- 设置退出桌面同步缩放，关闭桌面四周缩放\n- 长按主页键与悬浮按钮退出不再闪黑白屏，关闭落点对齐图标\n- 屏幕方向锁定改名并真生效，动画选择面板圆角\n- 多任务主页键回快捷栏线性衔接成圆形图标\n- 雪花满屏飘落，回桌面自动继续\n- 安装中打开应用图标加载防崩\n",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-          "size": 26243791,
+          "size": 26247877,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.116",
-              "date": "2026-12-25T03:23:08Z",
-              "localizedDescription": "更新版本：2.0.0.116\n更新时间：2026-12-25 11:25\n文件大小：26.2 MB（较上版 +0.0 MB）\n\n修复：\n- 设置-动画 Camlo 与 Muse 分类真显示，Muse 雪花可选\n- SideStore 与 SourceBox 打开走完整 morph，不再黑一下\n- 快捷栏切设置从快捷栏出、最小化回快捷栏，设置卡片回桌面不闪\n- 返回桌面四周缩放，界面线性衔接成图标；无快照时图标放大代替黑屏\n- 后台卡片去圆角黑边，滑动同屏显示两个名称图标，两种进入场景分别入场\n",
+              "version": "2.0.0.117",
+              "date": "2026-12-25T04:54:23Z",
+              "localizedDescription": "更新版本：2.0.0.117\n更新时间：2026-12-25 12:54\n文件大小：26.2 MB（较上版 +0.0 MB）\n\n修复：\n- 设置退出桌面同步缩放，关闭桌面四周缩放\n- 长按主页键与悬浮按钮退出不再闪黑白屏，关闭落点对齐图标\n- 屏幕方向锁定改名并真生效，动画选择面板圆角\n- 多任务主页键回快捷栏线性衔接成圆形图标\n- 雪花满屏飘落，回桌面自动继续\n- 安装中打开应用图标加载防崩\n",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-              "size": 26243791,
+              "size": 26247877,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
