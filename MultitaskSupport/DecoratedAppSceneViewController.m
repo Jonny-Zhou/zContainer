@@ -1567,11 +1567,11 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
     // had not reached yet. Icon in at 0.32, the
     // square itself only fades at 0.46, on the
     // icon, as native hands over.
-    [UIView animateWithDuration:0.16 delay:0.30
+    [UIView animateWithDuration:0.14 delay:0.38
                         options:UIViewAnimationOptionBeginFromCurrentState
                      animations:^{ overlay.alpha = 1; }
                      completion:nil];
-    [UIView animateWithDuration:0.12 delay:0.44
+    [UIView animateWithDuration:0.10 delay:0.54
                         options:UIViewAnimationOptionBeginFromCurrentState
                      animations:^{ weakSelf.view.alpha = 0; }
                      completion:nil];
