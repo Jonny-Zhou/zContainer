@@ -441,7 +441,7 @@ NSURL* SideStoreSource_hook_altStoreSourceURL(id self, SEL cmd) {
     static NSURL* sourceURL = nil;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        sourceURL = [NSURL URLWithString:@"https://raw.githubusercontent.com/Jonny-Zhou/Source/release/zc-ss.json"];
+        sourceURL = [NSURL URLWithString:@"https://raw.githubusercontent.com/Jonny-Zhou/zContainer/release/zc-ss.json"];
     });
     return sourceURL;
 }
@@ -4537,7 +4537,7 @@ static void SSIconPrefetchSources(void) {
     SSIconSourcesFetching = YES;
     ZCSSLog([NSString stringWithFormat:@"icon fallback: cache dir=%@", SSIconCacheDirectory()]);
     NSDictionary<NSString *, NSString *> *sources = @{
-        @"zc-ss": @"https://raw.githubusercontent.com/Jonny-Zhou/Source/release/zc-ss.json",
+        @"zc-ss": @"https://raw.githubusercontent.com/Jonny-Zhou/zContainer/release/zc-ss.json",
         @"jonny-apps": @"https://raw.githubusercontent.com/Jonny-Zhou/Source/release/apps.json",
     };
     dispatch_group_t group = dispatch_group_create();
