@@ -133,6 +133,13 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         /// file itself, not one 4 MB slice. Optional
         /// so records written before it still decode.
         var singleStream: Bool? = nil
+        /// Validator from the probe response
+        /// (2.0.0.125): a resumed chunk sends it
+        /// as If-Range, so a file replaced at the
+        /// same URL is detected instead of splicing
+        /// old and new bytes. Optional so records
+        /// written before it still decode.
+        var etag: String? = nil
     }
 
     private final class Job: @unchecked Sendable {
@@ -149,6 +156,9 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         /// first 4 MB slice.
         var singleStream = false
         var finalURL: URL?
+        /// ETag of the file the chunks on disk
+        /// belong to (2.0.0.125); see JobRecord.
+        var etag: String?
         var finished = false
         /// Set by cancel()/discard(), cleared by the
         /// next download() for this job. Workers,
@@ -227,6 +237,7 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
                     && record.total > record.chunkSize
                     && (record.chunkBytes.first ?? 0) > record.chunkSize)
             self.finalURL = record.finalURL.flatMap(URL.init(string:))
+            self.etag = record.etag
             self.finished = record.finished
         }
 
@@ -459,6 +470,23 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         return try Data(contentsOf: temp)
     }
 
+    /// If-Range only matches a strong validator;
+    /// a weak ETag (W/...) must never be sent, or
+    /// every resume answers 200 (2.0.0.125). Weak
+    /// tags still compare on the response head.
+    private func strongETag(_ job: Job) -> String? {
+        job.lock.lock()
+        defer { job.lock.unlock() }
+        guard let etag = job.etag, !etag.hasPrefix("W/") else { return nil }
+        return etag
+    }
+
+    private func storedETag(_ job: Job) -> String? {
+        job.lock.lock()
+        defer { job.lock.unlock() }
+        return job.etag
+    }
+
     /// Applies the job's cache choice to a request: a
     /// bypassed request reads neither the local nor a
     /// shared cache, so a manifest check always sees the
@@ -669,6 +697,7 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         record.chunkBytes = job.chunkBytes
         record.finished = job.finished
         record.singleStream = job.singleStream
+        record.etag = job.etag
         job.lock.unlock()
         guard let data = try? JSONEncoder().encode(record) else { return }
         try? data.write(to: job.directory.appending(path: "job.json", directoryHint: .notDirectory), options: .atomic)
@@ -1108,12 +1137,48 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
     ) async throws -> (Int, URL, Int64, Int64) {
         var request = URLRequest(url: url)
         request.setValue("bytes=\(from)-\(to)", forHTTPHeaderField: "Range")
+        // Resume validation (2.0.0.125): with a
+        // strong ETag on record, If-Range makes a
+        // replaced file answer 200 (whole file)
+        // instead of a 206 slice of the new file
+        // spliced onto old chunks.
+        let knownETag = probing ? nil : storedETag(job)
+        if !probing, from > 0, let strong = strongETag(job) {
+            request.setValue(strong, forHTTPHeaderField: "If-Range")
+        }
         request.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
         request.timeoutInterval = 60
         applyCachePolicy(&request, job: job)
 
         let state = StreamState()
-        let handler = StreamHandler(state: state, onResponse: { [weak self] status, total, finalURL in
+        let handler = StreamHandler(state: state, onResponse: { [weak self] status, total, finalURL, etag in
+            // ETag bookkeeping (2.0.0.125): the
+            // probe (or a job with none on record)
+            // adopts the response validator; a
+            // resumed chunk whose answer carries a
+            // different one — or a 200 to an
+            // If-Range resume — is a replaced file:
+            // cut the stream before any new byte
+            // lands on old chunks.
+            if let etag {
+                if probing || knownETag == nil {
+                    job.lock.lock()
+                    if job.etag == nil || probing { job.etag = etag }
+                    job.lock.unlock()
+                } else if etag != knownETag, status == 200 || status == 206 {
+                    state.noteETagMismatch(etag)
+                    state.task?.cancel()
+                    return
+                }
+            } else if !probing, from > 0, status == 200, knownETag != nil,
+                      !(knownETag?.hasPrefix("W/") ?? true) {
+                // 200 to a strong If-Range resume
+                // with no validator echoed back is
+                // still the replaced-file answer.
+                state.noteETagMismatch(nil)
+                state.task?.cancel()
+                return
+            }
             // The response head already names the
             // total (Content-Range / length): publish
             // it now so probe progress is a real
@@ -1175,6 +1240,20 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
             task.cancel()
         }
 
+        if state.etagMismatch {
+            // Replaced file (2.0.0.125): drop this
+            // chunk's old bytes, take the new
+            // validator, and let the caller's retry
+            // re-ask the chunk from its start.
+            if let newETag = state.etag {
+                job.lock.lock()
+                job.etag = newETag
+                job.lock.unlock()
+            }
+            LCUtils.zcLog("[ZC] download engine etag mismatch chunk \(chunk), re-downloading chunk url=\(job.record.url)")
+            truncateChunk(job: job, chunk: chunk, to: 0)
+            throw ZCDownloadError.badResponse
+        }
         if job.isBackgroundWholeFile { throw BackgroundParkedError() }
         // cancel()/discard() cut this connection:
         // that is a cancellation, never a stall
@@ -1211,12 +1290,26 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
     /// skipping `skip` bytes already on disk.
     private func streamPlain(job: Job, url: URL, skip: Int64) async throws {
         var request = URLRequest(url: url)
+        // Single-stream resume validation
+        // (2.0.0.125): If-Match with the strong
+        // ETag; a replaced file answers 412
+        // instead of letting new bytes append
+        // after old ones.
+        if skip > 0, let strong = strongETag(job) {
+            request.setValue(strong, forHTTPHeaderField: "If-Match")
+        }
         request.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
         request.timeoutInterval = 60
         applyCachePolicy(&request, job: job)
         let state = StreamState()
         var skipped: Int64 = 0
-        let handler = StreamHandler(state: state) { [weak self] data in
+        let handler = StreamHandler(state: state, onResponse: { _, _, _, etag in
+            if skip == 0, let etag {
+                job.lock.lock()
+                job.etag = etag
+                job.lock.unlock()
+            }
+        }) { [weak self] data in
             guard let self else { return }
             var slice = data
             if skipped < skip {
@@ -1277,6 +1370,18 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         }
         if let writeError = state.writeError {
             throw writeError
+        }
+        if state.status == 412 {
+            // If-Match failed: the file changed
+            // under the bytes on disk (2.0.0.125).
+            // Drop them and the validator; the
+            // caller's retry streams from zero.
+            LCUtils.zcLog("[ZC] download engine etag mismatch single-stream, restarting url=\(job.record.url)")
+            job.lock.lock()
+            job.etag = nil
+            job.lock.unlock()
+            truncateChunk(job: job, chunk: 0, to: 0)
+            throw ZCDownloadError.badResponse
         }
         if (400...599).contains(state.status) {
             throw ZCDownloadError.http(state.status)
@@ -1680,6 +1785,9 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         guard let url = job.finalURL ?? URL(string: job.record.url) else { return }
         var request = URLRequest(url: url)
         request.setValue("bytes=\(from)-\(to)", forHTTPHeaderField: "Range")
+        if from > job.chunkRange(chunk).start, let strong = strongETag(job) {
+            request.setValue(strong, forHTTPHeaderField: "If-Range")
+        }
         request.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
         applyCachePolicy(&request, job: job)
         let task = backgroundSession.downloadTask(with: request)
@@ -1703,6 +1811,9 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         var request = URLRequest(url: url)
         if from > 0 {
             request.setValue("bytes=\(from)-", forHTTPHeaderField: "Range")
+            if let strong = strongETag(job) {
+                request.setValue(strong, forHTTPHeaderField: "If-Range")
+            }
         }
         request.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
         applyCachePolicy(&request, job: job)
@@ -1804,7 +1915,13 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
     /// carrying — two writers, one chunk file.
     private func kickReattach() {
         lock.lock()
-        if reattachDone || reattachInFlight {
+        // Rescan on every background wake
+        // (2.0.0.125): reattachDone used to make
+        // later kicks no-ops, so tasks that landed
+        // on disk after the first scan of a
+        // relaunched process were never claimed.
+        // Only an in-flight scan coalesces.
+        if reattachInFlight {
             lock.unlock()
             return
         }
@@ -1813,6 +1930,7 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         backgroundSession.getAllTasks { [weak self] tasks in
             guard let self else { return }
             var attached = 0
+            var orphanCancelled = 0
             for task in tasks {
                 guard let description = task.taskDescription else { continue }
                 let parts = description.split(separator: "|")
@@ -1821,16 +1939,31 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
                 self.lock.lock()
                 let job = self.jobs[String(parts[0])]
                 self.lock.unlock()
-                guard let job, !job.finished, !job.isCancelled else { continue }
+                guard let job, !job.finished, !job.isCancelled else {
+                    // Orphan (2.0.0.125): the job is
+                    // gone, finished or cancelled, so
+                    // nobody will ever claim this
+                    // task; cancel it instead of
+                    // letting it burn traffic in the
+                    // background.
+                    if task.state != .completed && task.state != .canceling {
+                        task.cancel()
+                        orphanCancelled += 1
+                    }
+                    continue
+                }
                 job.lock.lock()
+                let isNew = !job.backgroundChunks.contains(chunk)
+                    || job.backgroundTaskBytes[task.taskIdentifier] == nil
                 job.backgroundChunks.insert(chunk)
                 if parts.count == 3 { job.backgroundWholeFile = true }
-                job.backgroundTaskBytes[task.taskIdentifier] = task.countOfBytesReceived
+                job.backgroundTaskBytes[task.taskIdentifier] =
+                    max(job.backgroundTaskBytes[task.taskIdentifier] ?? 0, task.countOfBytesReceived)
                 job.lock.unlock()
-                attached += 1
+                if isNew { attached += 1 }
             }
-            if attached > 0 {
-                LCUtils.zcLog("[ZC] download engine bg reattach tasks=\(attached)")
+            if attached > 0 || orphanCancelled > 0 {
+                LCUtils.zcLog("[ZC] download engine bg reattach attached=\(attached) orphan-cancelled=\(orphanCancelled)")
             }
             self.lock.lock()
             self.reattachDone = true
@@ -1847,7 +1980,7 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
     /// background task for the same chunk (.114).
     private func ensureReattached() async {
         lock.lock()
-        if reattachDone {
+        if reattachDone && !reattachInFlight {
             lock.unlock()
             return
         }
@@ -1855,7 +1988,7 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         kickReattach()
         await withCheckedContinuation { continuation in
             lock.lock()
-            if reattachDone {
+            if reattachDone && !reattachInFlight {
                 lock.unlock()
                 continuation.resume()
             } else {
@@ -1884,6 +2017,8 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         private var _status = 0
         private var _total: Int64 = -1
         private var _finalURL: URL?
+        private var _etag: String?
+        private var _etagMismatch = false
         private var _error: Error?
         private var _writeError: Error?
         private var _stalled = false
@@ -1894,6 +2029,14 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
         var status: Int { lock.lock(); defer { lock.unlock() }; return _status }
         var total: Int64 { lock.lock(); defer { lock.unlock() }; return _total }
         var finalURL: URL? { lock.lock(); defer { lock.unlock() }; return _finalURL }
+        var etag: String? { lock.lock(); defer { lock.unlock() }; return _etag }
+        var etagMismatch: Bool { lock.lock(); defer { lock.unlock() }; return _etagMismatch }
+        func noteETagMismatch(_ etag: String?) {
+            lock.lock()
+            _etagMismatch = true
+            if let etag { _etag = etag }
+            lock.unlock()
+        }
         var error: Error? { lock.lock(); defer { lock.unlock() }; return _error }
         var writeError: Error? { lock.lock(); defer { lock.unlock() }; return _writeError }
 
@@ -1918,11 +2061,12 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
             lock.unlock()
         }
 
-        func noteResponse(status: Int, total: Int64, finalURL: URL?) {
+        func noteResponse(status: Int, total: Int64, finalURL: URL?, etag: String? = nil) {
             lock.lock()
             _status = status
             _total = total
             _finalURL = finalURL
+            if let etag { _etag = etag }
             _lastByteAt = Date()
             lock.unlock()
         }
@@ -1955,11 +2099,11 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
     /// delegate (.114).
     private final class StreamHandler: @unchecked Sendable {
         let state: StreamState
-        let onResponse: ((Int, Int64, URL?) -> Void)?
+        let onResponse: ((Int, Int64, URL?, String?) -> Void)?
         let onData: (Data) -> Void
 
         init(state: StreamState,
-             onResponse: ((Int, Int64, URL?) -> Void)? = nil,
+             onResponse: ((Int, Int64, URL?, String?) -> Void)? = nil,
              onData: @escaping (Data) -> Void) {
             self.state = state
             self.onResponse = onResponse
@@ -2058,8 +2202,9 @@ public final class ZCDownloadEngine: NSObject, @unchecked Sendable {
             } else if response.expectedContentLength > 0 {
                 total = response.expectedContentLength
             }
-            handler.state.noteResponse(status: http?.statusCode ?? 0, total: total, finalURL: response.url)
-            handler.onResponse?(http?.statusCode ?? 0, total, response.url)
+            let etag = http?.value(forHTTPHeaderField: "ETag")
+            handler.state.noteResponse(status: http?.statusCode ?? 0, total: total, finalURL: response.url, etag: etag)
+            handler.onResponse?(http?.statusCode ?? 0, total, response.url, etag)
             completionHandler(.allow)
         }
 
@@ -2160,7 +2305,8 @@ extension ZCDownloadEngine: URLSessionDownloadDelegate {
         guard let (job, chunk, whole) = jobAndChunk(for: downloadTask), !job.isCancelled else { return }
         let status = (downloadTask.response as? HTTPURLResponse)?.statusCode ?? 0
         if whole {
-            finishWholeFile(job: job, status: status, location: location, taskID: downloadTask.taskIdentifier)
+            finishWholeFile(job: job, status: status, location: location, taskID: downloadTask.taskIdentifier,
+                            responseETag: (downloadTask.response as? HTTPURLResponse)?.value(forHTTPHeaderField: "ETag"))
             return
         }
         job.lock.lock()
@@ -2170,6 +2316,33 @@ extension ZCDownloadEngine: URLSessionDownloadDelegate {
         let range = job.chunkRange(chunk)
         job.lock.unlock()
 
+        // ETag validation on landing (2.0.0.125):
+        // a 200 to an If-Range chunk task, or a
+        // 206 carrying a different validator, is a
+        // replaced file — discard the landed
+        // bytes, drop the chunk's old bytes, take
+        // the new validator and re-hand the chunk
+        // from its start.
+        let responseETag = (downloadTask.response as? HTTPURLResponse)?.value(forHTTPHeaderField: "ETag")
+        if let known = storedETag(job),
+           (status == 200 && have > 0 && !known.hasPrefix("W/"))
+            || (status == 206 && responseETag != nil && responseETag != known) {
+            if let responseETag {
+                job.lock.lock()
+                job.etag = responseETag
+                job.lock.unlock()
+            }
+            LCUtils.zcLog("[ZC] download engine etag mismatch bg chunk \(chunk) status=\(status), re-downloading chunk url=\(job.record.url)")
+            truncateChunk(job: job, chunk: chunk, to: 0)
+            continueOrResume(job: job)
+            return
+        }
+        if let responseETag, storedETag(job) == nil {
+            job.lock.lock()
+            job.etag = responseETag
+            job.lock.unlock()
+            persist(job)
+        }
         guard status == 206 else {
             // Range refused in the background: re-hand
             // in the background, foreground-retry on
@@ -2209,17 +2382,35 @@ extension ZCDownloadEngine: URLSessionDownloadDelegate {
     /// A short or refused body keeps the foreground
     /// bytes and retries (background, capped) or
     /// resumes in the foreground.
-    private func finishWholeFile(job: Job, status: Int, location: URL, taskID: Int) {
+    private func finishWholeFile(job: Job, status: Int, location: URL, taskID: Int, responseETag: String? = nil) {
         let size = (try? FileManager.default.attributesOfItem(atPath: location.path))?[.size] as? Int64 ?? 0
         job.lock.lock()
         job.backgroundChunks.remove(0)
         job.backgroundWholeFile = false
-        job.backgroundWholeFileFrom = 0
         job.backgroundTaskBytes[taskID] = nil
         let knownTotal = job.total
+        // Read the remainder offset before clearing
+        // it (2.0.0.125): clearing first made
+        // `from` always 0, so the 206-remainder
+        // path below never ran.
         let from = job.backgroundWholeFileFrom
         job.backgroundWholeFileFrom = 0
         job.lock.unlock()
+        // Remainder of a replaced file (2.0.0.125):
+        // a 206 whose validator differs must not
+        // append onto the old bytes. Drop them,
+        // take the new validator, retry whole.
+        // (A 200 whole file below adopts as-is.)
+        if status == 206, from > 0, let responseETag,
+           let known = storedETag(job), responseETag != known {
+            job.lock.lock()
+            job.etag = responseETag
+            job.lock.unlock()
+            LCUtils.zcLog("[ZC] download engine etag mismatch bg whole-file remainder, restarting url=\(job.record.url)")
+            truncateChunk(job: job, chunk: 0, to: 0)
+            retryWholeFileOrResume(job: job)
+            return
+        }
         if status == 206, from > 0, knownTotal > from, size > 0 {
             // The remainder landed (or part of it):
             // append streamed, keep every byte, and
@@ -2279,6 +2470,7 @@ extension ZCDownloadEngine: URLSessionDownloadDelegate {
         }
         job.lock.lock()
         job.singleStream = true
+        if let responseETag { job.etag = responseETag }
         job.total = size
         job.chunkBytes = [size]
         job.probeBytes = 0
