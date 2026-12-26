@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "内置 SideStore 的桌面式容器应用",
-      "version": "2.0.0.124",
-      "versionDate": "2026-12-26T02:35:02Z",
-      "versionDescription": "更新版本：2.0.0.124\n更新时间：2026-12-26 10:35\n文件大小：26.3 MB（较上版 -0.0 MB）\n\n修复：Live Photo 壁纸桌面不动——长按桌面重播（原长按层被分页盖住触发不到），点亮/回前台也自动播一次。",
+      "version": "2.0.0.125",
+      "versionDate": "2026-12-26T05:35:11Z",
+      "versionDescription": "更新版本：2.0.0.125\n更新时间：2026-12-26 13:35\n文件大小：26.3 MB（较上版 +0.0 MB）\n\n优化：下载核心三处——孤儿后台任务自动取消不再占流量，后台唤醒重新认领分片，续传带 ETag 校验、同名换包不再拼错文件。",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
       "localizedDescription": "zContainer+SideStore（Jonny 定制版）：内置 SideStore 的桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用并续签，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 26254706,
+      "size": 26257345,
       "versions": [
         {
-          "version": "2.0.0.124",
-          "date": "2026-12-26T02:35:02Z",
-          "localizedDescription": "更新版本：2.0.0.124\n更新时间：2026-12-26 10:35\n文件大小：26.3 MB（较上版 -0.0 MB）\n\n修复：Live Photo 壁纸桌面不动——长按桌面重播（原长按层被分页盖住触发不到），点亮/回前台也自动播一次。",
+          "version": "2.0.0.125",
+          "date": "2026-12-26T05:35:11Z",
+          "localizedDescription": "更新版本：2.0.0.125\n更新时间：2026-12-26 13:35\n文件大小：26.3 MB（较上版 +0.0 MB）\n\n优化：下载核心三处——孤儿后台任务自动取消不再占流量，后台唤醒重新认领分片，续传带 ETag 校验、同名换包不再拼错文件。",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-          "size": 26254706,
+          "size": 26257345,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.124",
-              "date": "2026-12-26T02:35:02Z",
-              "localizedDescription": "更新版本：2.0.0.124\n更新时间：2026-12-26 10:35\n文件大小：26.3 MB（较上版 -0.0 MB）\n\n修复：Live Photo 壁纸桌面不动——长按桌面重播（原长按层被分页盖住触发不到），点亮/回前台也自动播一次。",
+              "version": "2.0.0.125",
+              "date": "2026-12-26T05:35:11Z",
+              "localizedDescription": "更新版本：2.0.0.125\n更新时间：2026-12-26 13:35\n文件大小：26.3 MB（较上版 +0.0 MB）\n\n优化：下载核心三处——孤儿后台任务自动取消不再占流量，后台唤醒重新认领分片，续传带 ETag 校验、同名换包不再拼错文件。",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-              "size": 26254706,
+              "size": 26257345,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
