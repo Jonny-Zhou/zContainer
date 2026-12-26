@@ -197,6 +197,7 @@ struct WallpaperVideoView: UIViewRepresentable {
             guard !loops, let player, force || didFinish else {
                 return
             }
+            ZCSideStoreSupport.log("wallpaper livephoto replay force=\(force) wantsPlayback=\(wantsPlayback)")
             didFinish = false
             player.seek(to: .zero, toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] _ in
                 self?.applyPlayback()

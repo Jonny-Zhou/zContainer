@@ -177,6 +177,17 @@ struct HomeWallpaperImage: View {
             .onChange(of: model.livePhotoReplayRequests) { _, _ in
                 replayToken += 1
             }
+            // Wake replay (2.0.0.124): like the system
+            // wallpaper, a Live Photo plays when the
+            // screen lights / the app returns, not only
+            // on long press. The coordinator replays
+            // only a non-looping video, so a plain video
+            // wallpaper is untouched.
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active, wallpaper.sourceIsLivePhoto {
+                    replayToken += 1
+                }
+            }
     }
 }
 

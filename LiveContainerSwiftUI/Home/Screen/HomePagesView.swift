@@ -71,6 +71,26 @@ struct HomePagesView: View {
         // so a pull that starts on an icon counts too. Edit mode leaves the
         // pages to dragging icons.
         .simultaneousGesture(pullDown, including: model.isEditing ? .subviews : .all)
+        // Long press on the desktop (2.0.0.124): the
+        // wallpaper's own long press sits in the scroll
+        // content's background, under the clear page
+        // stops that fill the screen, so it never
+        // received the touch — a Live Photo wallpaper
+        // played once and then rested forever, and
+        // empty-space long press never entered edit
+        // mode. The gesture lives on the scroll view
+        // itself, simultaneous so paging and the icon
+        // menus keep theirs; a page swipe's movement
+        // cancels it by distance.
+        .simultaneousGesture(
+            LongPressGesture(minimumDuration: 0.5, maximumDistance: 10)
+                .onEnded { _ in
+                    guard !model.isEditing, model.drag == nil else { return }
+                    model.livePhotoReplayRequests += 1
+                    model.beginEditing()
+                },
+            including: model.isEditing ? .subviews : .all
+        )
         .onChange(of: pull, pullChanged)
         // HomeMetrics places the icons from the screen's top left corner, so
         // the pages fill the screen without the usual safe area margins.
