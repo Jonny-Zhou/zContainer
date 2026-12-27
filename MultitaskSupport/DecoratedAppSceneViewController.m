@@ -924,24 +924,29 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
     UIView *superview = self.view.superview;
     NSString *container = self.dataUUID ?: @"";
     BOOL anchorDock = [MultitaskDockManager anchorIsDockForContainer:container];
-    CGRect live = [MultitaskDockManager liveIconFrameForContainer:container];
-    if (!anchorDock && !CGRectIsEmpty(live) && superview) {
-        NSLog(@"[ZC] anchor desktop icon frame container=%@ frame=%@", container, NSStringFromCGRect(live));
-        return [superview convertRect:live fromView:nil];
-    }
-    // A desktop anchor whose live frame can't be read
-    // right now still flies from the desktop icon an
-    // earlier desktop open recorded (2.0.0.97,
-    // Jonny): the quick bar is the fallback only
-    // when no desktop frame is known at all, never
-    // ahead of the recorded one — that order sent a
-    // desktop reopen out of the quick bar whenever
-    // the live lookup missed.
+    // Recorded frame first (2.0.0.132, Jonny's log
+    // 2026-12-27): the live frame read at close time
+    // had drifted 17pt above the resting icon
+    // (open anchor y=438.01, close live y=421.16)
+    // because the desktop metrics move while a guest
+    // is front, so every close landed above the
+    // icon. The frame recorded at launch is the
+    // resting icon itself — where the morph must
+    // land. Live is only the fallback when nothing
+    // was recorded, and the quick bar after that.
     if (!anchorDock && superview) {
         CGRect recorded = [MultitaskDockManager iconFrameForContainer:container];
+        CGRect live = [MultitaskDockManager liveIconFrameForContainer:container];
+        NSLog(@"[ZC] anchor recorded=%@ live=%@ dy=%.2f container=%@",
+              NSStringFromCGRect(recorded), NSStringFromCGRect(live),
+              CGRectIsEmpty(recorded) || CGRectIsEmpty(live) ? 0
+                  : CGRectGetMidY(live) - CGRectGetMidY(recorded),
+              container);
         if (!CGRectIsEmpty(recorded)) {
-            NSLog(@"[ZC] anchor recorded desktop icon frame container=%@ frame=%@", container, NSStringFromCGRect(recorded));
             return [superview convertRect:recorded fromView:nil];
+        }
+        if (!CGRectIsEmpty(live)) {
+            return [superview convertRect:live fromView:nil];
         }
     }
     if (superview) {
@@ -1403,8 +1408,14 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
         // icon ~4% small of the landing square.
         CGFloat iconStart = MIN(5.0, MAX(1.0,
             self.view.bounds.size.width / 96.0));
+        // Icon grows outward with the window
+        // (2.0.0.132, Jonny: 打开图标缩放反了):
+        // ending at 1.0 made the icon shrink
+        // 109pt→96pt while the window expanded.
+        // 1.6 ends it at ~154pt, growing the
+        // whole way as native does.
         overlay = [self zcIconPlaceholderOverlayIconFromScale:iconStart
-                                                      toScale:1.0
+                                                      toScale:1.6
                                                      response:0.42
                                                       damping:0.86 clearGround:NO
                                                      circular:dockAnchor];

@@ -182,7 +182,19 @@ struct HomeScreenView: View {
           // the window covered top/bottom. 1.04
           // halves the landing offset and still
           // moves all four edges.
-          .scaleEffect(desktopParallax ? 1.04 : 1, anchor: parallaxAnchor)
+          // Scale about the screen center, native
+          // style (2.0.0.132, Jonny: 关闭桌面依旧
+          // 左右): scaling about the target icon
+          // (.127/.128) moves that icon's row purely
+          // left/right and its column purely up/down
+          // under the morph window, so only the side
+          // columns read as moving. About the center
+          // every row and column moves outward
+          // together, four sides at once; the morph
+          // anchor is the recorded resting frame and
+          // the settle shares the morph spring, so
+          // icon and square converge at rest.
+          .scaleEffect(desktopParallax ? 1.04 : 1, anchor: .center)
           .overlay {
             Color.black.opacity(desktopParallax ? 0.18 : 0)
                 .ignoresSafeArea().allowsHitTesting(false)
