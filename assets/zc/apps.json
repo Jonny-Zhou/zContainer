@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.126",
-      "versionDate": "2026-12-27T04:31:22Z",
-      "versionDescription": "更新版本：2.0.0.126\n更新时间：2026-12-27 12:31\n文件大小：10.3 MB（较上版 -0.0 MB）\n\n修复：关闭应用返回桌面动画改为四周缩放，落点对准图标。\n修复：SideStore 登录补 GrandSlam 客户端声明，解决 -20970 登录失败。",
+      "version": "2.0.0.127",
+      "versionDate": "2026-12-27T05:02:12Z",
+      "versionDescription": "更新版本：2.0.0.127\n更新时间：2026-12-27 13:02\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n修复：SideStore 登录声明拦截修正，解决 -20970 登录失败。\n修复：关闭应用桌面四周缩放，落点对准图标。",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
       "localizedDescription": "zContainer（Jonny 定制版）：桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 10256574,
+      "size": 10259510,
       "versions": [
         {
-          "version": "2.0.0.126",
-          "date": "2026-12-27T04:31:22Z",
-          "localizedDescription": "更新版本：2.0.0.126\n更新时间：2026-12-27 12:31\n文件大小：10.3 MB（较上版 -0.0 MB）\n\n修复：关闭应用返回桌面动画改为四周缩放，落点对准图标。\n修复：SideStore 登录补 GrandSlam 客户端声明，解决 -20970 登录失败。",
+          "version": "2.0.0.127",
+          "date": "2026-12-27T05:02:12Z",
+          "localizedDescription": "更新版本：2.0.0.127\n更新时间：2026-12-27 13:02\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n修复：SideStore 登录声明拦截修正，解决 -20970 登录失败。\n修复：关闭应用桌面四周缩放，落点对准图标。",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 10256574,
+          "size": 10259510,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -84,11 +84,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.126",
-              "date": "2026-12-27T04:31:22Z",
-              "localizedDescription": "更新版本：2.0.0.126\n更新时间：2026-12-27 12:31\n文件大小：10.3 MB（较上版 -0.0 MB）\n\n修复：关闭应用返回桌面动画改为四周缩放，落点对准图标。\n修复：SideStore 登录补 GrandSlam 客户端声明，解决 -20970 登录失败。",
+              "version": "2.0.0.127",
+              "date": "2026-12-27T05:02:12Z",
+              "localizedDescription": "更新版本：2.0.0.127\n更新时间：2026-12-27 13:02\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n修复：SideStore 登录声明拦截修正，解决 -20970 登录失败。\n修复：关闭应用桌面四周缩放，落点对准图标。",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 10256574,
+              "size": 10259510,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
