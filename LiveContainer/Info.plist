@@ -2,10 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>ALTAppGroups</key>
+	<array>
+		<string>group.com.SideStore.SideStore</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>app.reiko.zcontainer.bgtask.*</string>
+	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDisplayName</key>
-	<string>LiveContainer</string>
+	<string>zContainer</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -19,10 +27,33 @@
 			</array>
 		</dict>
 	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>iOS App</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.apple.itunes.ipa</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>ipa</string>
+					<string>tipa</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/x-ios-app</string>
+			</dict>
+		</dict>
+	</array>
 	<key>CFBundleExecutable</key>
 	<string>LiveContainer</string>
 	<key>CFBundleIconName</key>
-	<string>AppIcon</string>
+	<string>ZCAppIcon</string>
 	<key>CFBundleIconUsesAutomaticDarkModeVariant</key>
 	<true/>
 	<key>CFBundleIdentifier</key>
@@ -30,26 +61,26 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>LiveContainer</string>
+	<string>zContainer</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>3.8.11</string>
+	<string>2.0.0.131</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.kdt.livecontainer.urlscheme</string>
+			<string>app.reiko.zcontainer.urlscheme</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>livecontainer</string>
+				<string>zcontainer</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>3.8.11</string>
+	<string>2.0.0.131</string>
 	<key>GCSupportedGameControllers</key>
 	<array>
 		<dict>
@@ -71,10 +102,12 @@
 	<string>public.app-category.education</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
-		<string>sidestore</string>
-		<string>livecontainer</string>
-		<string>livecontainer2</string>
-		<string>livecontainer3</string>
+		<string>zcontainer</string>
+		<string>zeus</string>
+		<string>weixin</string>
+		<string>altstore-classic</string>
+		<string>hatch</string>
+		<string>localdevvpn</string>
 	</array>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
@@ -146,6 +179,38 @@
 		<string>_stikpairprobe._tcp</string>
 		<string>_flux._udp</string>
 		<string>_dicom._tcp</string>
+		<string>_altserver._tcp</string>
+		<string>_remotepairing-manual-pairing._tcp</string>
+		<string>_services._dns-sd._udp</string>
+		<string>_asquic._udp</string>
+		<string>_meshcop._udp</string>
+		<string>_rp-tunnel._tcp</string>
+		<string>_srpl-tls._tcp</string>
+		<string>_trel._udp</string>
+		<string>_airport._tcp</string>
+		<string>_touch-able._tcp</string>
+		<string>_workstation._tcp</string>
+		<string>_rdlink._tcp</string>
+		<string>_telnet._tcp</string>
+		<string>_coaps._udp</string>
+		<string>_adb._tcp</string>
+		<string>_sidecar._tcp</string>
+		<string>_plex._tcp</string>
+		<string>_amzn-alexa._tcp</string>
+		<string>_home-assistant._tcp</string>
+		<string>_rtsp._tcp</string>
+		<string>_sip._udp</string>
+		<string>_h323._udp</string>
+		<string>_ws._tcp</string>
+		<string>_wss._tcp</string>
+		<string>_remoted._tcp</string>
+		<string>_coredevice._tcp</string>
+		<string>_appletv-v2._tcp</string>
+		<string>_apple-mobdev._tcp</string>
+		<string>_jitstreamer._tcp</string>
+		<string>_matterc._udp</string>
+		<string>_airprint._tcp</string>
+		<string>_vnc._tcp</string>
 	</array>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>The guest app is requesting for this permission.</string>
@@ -172,7 +237,7 @@
 	<key>NSIdentityUsageDescription</key>
 	<string>The guest app is requesting for this permission.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>The guest app is requesting for this permission.</string>
+	<string>客体应用正在请求本地网络权限，用于发现配对与设备服务。</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>The guest app is requesting for this permission.</string>
 	<key>NSLocationDefaultAccuracyReduced</key>
@@ -222,6 +287,7 @@
 		<string>nearby-interaction</string>
 		<string>remote-notification</string>
 		<string>voip</string>
+		<string>processing</string>
 	</array>
 	<key>UIDeviceFamily</key>
 	<array>
@@ -322,5 +388,12 @@
 	</array>
 	<key>UISupportsDocumentBrowser</key>
 	<true/>
+	<key>ZeusCompanion</key>
+	<dict>
+		<key>Kind</key>
+		<string>zContainer</string>
+		<key>Protocol</key>
+		<integer>1</integer>
+	</dict>
 </dict>
 </plist>

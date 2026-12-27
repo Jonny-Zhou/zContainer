@@ -1,0 +1,408 @@
+project developmentRegion=en
+project AD_HOC_CODE_SIGNING_ALLOWED = YES
+project ALWAYS_SEARCH_USER_PATHS = NO
+project ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES
+project CLANG_CXX_LANGUAGE_STANDARD = gnu++20
+project CLANG_ENABLE_MODULES = YES
+project CLANG_ENABLE_OBJC_ARC = YES
+project CLANG_ENABLE_OBJC_WEAK = YES
+project CODE_SIGNING_REQUIRED = NO
+project CODE_SIGN_IDENTITY = 
+project COPY_PHASE_STRIP = NO
+project DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
+project DEVELOPMENT_TEAM = $(DEVELOPMENT_TEAM)
+project ENABLE_NS_ASSERTIONS = NO
+project ENABLE_STRICT_OBJC_MSGSEND = YES
+project ENABLE_USER_SCRIPT_SANDBOXING = NO
+project ENTITLEMENTS_REQUIRED = NO
+project GCC_C_LANGUAGE_STANDARD = gnu17
+project GCC_NO_COMMON_BLOCKS = YES
+project IPHONEOS_DEPLOYMENT_TARGET = 17.5
+project LOCALIZATION_PREFERS_STRING_CATALOGS = YES
+project LOCALIZED_STRING_SWIFTUI_SUPPORT = NO
+project MTL_ENABLE_DEBUG_INFO = NO
+project MTL_FAST_MATH = YES
+project SDKROOT = iphoneos
+project SWIFT_COMPILATION_MODE = wholemodule
+project VALIDATE_PRODUCT = YES
+target LiveContainer type=com.apple.product-type.application
+  depends LiveContainerSwiftUI
+  depends TweakLoader
+  depends ZSign
+  depends LiveProcess
+  depends LiveContainerShared
+  depends LaunchAppExtension
+  depends SideStoreSupport
+  depends ZCJIT
+  depends ShareExtension
+  phase PBXSourcesBuildPhase  files=['main.c']
+  phase PBXFrameworksBuildPhase  files=[]
+  phase PBXResourcesBuildPhase  files=[]
+  phase PBXCopyFilesBuildPhase Embed Foundation Extensions dst=13: files=['ShareExtension.appex[RemoveHeadersOnCopy]', 'LaunchAppExtension.appex[RemoveHeadersOnCopy]', 'LiveProcess.appex[RemoveHeadersOnCopy]']
+  phase PBXCopyFilesBuildPhase Embed Frameworks dst=10: files=['TweakLoader.dylib[CodeSignOnCopy]', 'TestJITLess.dylib', 'OpenSSL.xcframework[CodeSignOnCopy,RemoveHeadersOnCopy]', 'LiveContainerShared.framework[CodeSignOnCopy,RemoveHeadersOnCopy]', 'SideStoreSupport.framework[CodeSignOnCopy,RemoveHeadersOnCopy]', 'LiveContainerSwiftUI.framework[CodeSignOnCopy,RemoveHeadersOnCopy]', 'ZSign.dylib[CodeSignOnCopy]']
+  phase PBXCopyFilesBuildPhase Copy ZCJIT Seed dst=7: files=['ZCJIT.framework[CodeSignOnCopy,RemoveHeadersOnCopy]', 'ZCJIT.framework.module.json']
+  phase PBXShellScriptBuildPhase Run Script script='# Type a script or drag a script file from your workspace to insert its path.\nINFO_PLIST="${TARGET_BUILD_DIR}"/"${INFOPLIST_PATH}"\n\n# Get current Git branch and commit hash\nCONFIG_BRANCH=$(git rev-parse --abbrev-ref HEAD)\nCONFIG_COMMIT=$(git log -1 --format=%h)\n\n# Combine values into a version info string\nLCVersionInfo="$CONFIGURATION ($CONFIG_BRANCH/$CONFIG_COMMIT)"\n\n/usr/libexec/PlistBuddy -c "Add :LCVersionInfo string $LCVersionInfo" "${INFO_PLIST}"\ncp -n -r "$SRCROOT"/Resources/*.lproj "$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH"\n\n# License texts the About page shows (LCLicense.swift), as Scripts/zc/assemble.py copies them\nLICENSES="$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Licenses"\nmkdir -p "$LICENSES"\ncp "$SRCROOT"/LICENSE "$LICENSES"/zContainer.txt\ncp "$SRCROOT"/OpenSSL/LICENSE.txt "$LICENSES"/OpenSSL.txt\ncp "$SRCROOT"/Resources/Frameworks/CydiaSubstrate.framework/LICENSE "$LICENSES"/ElleKit.txt\ncp "$SRCROOT"/litehook/LICENSE "$LICENSES"/litehook.txt\ncp "$SRCROOT"/Dependencies/StikJIT-LICENSE.txt "$LICENSES"/StikJIT.txt\ncp "$SRCROOT"/Resources/Licenses/*.txt "$LICENSES"\n\n# The icons Settings > Appearance offers instead of zContainer\'s own, as Scripts/zc/assemble.py adds them\npython3 "$SRCROOT"/Scripts/zc/alternate_icons.py "$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH" "${INFO_PLIST}"\necho 1\n' files=[]
+  phase PBXCopyFilesBuildPhase Embed ExtensionKit Extensions dst=16:$(EXTENSIONS_FOLDER_PATH) files=[]
+  ASSETCATALOG_COMPILER_APPICON_NAME = ZCAppIcon
+  ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+  ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES
+  CODE_SIGNING_ALLOWED = YES
+  CODE_SIGN_ENTITLEMENTS = entitlements.xml
+  CODE_SIGN_IDENTITY = $(inherited)
+  CODE_SIGN_STYLE = Automatic
+  CURRENT_PROJECT_VERSION = 2.0.0.131
+  DEVELOPMENT_TEAM = $(DEVELOPMENT_TEAM)
+  FRAMEWORK_SEARCH_PATHS = $(inherited) $(PROJECT_DIR)/Resources/Frameworks $(PROJECT_DIR)/OpenSSL/Frameworks/iphoneos
+  GENERATE_INFOPLIST_FILE = NO
+  INFOPLIST_FILE = LiveContainer/Info.plist
+  INFOPLIST_KEY_CFBundleDisplayName = LiveContainer
+  INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES
+  INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen
+  INFOPLIST_KEY_UIMainStoryboardFile = Main
+  INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+  INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+  IPHONEOS_DEPLOYMENT_TARGET = 15.0
+  LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks
+  MARKETING_VERSION = 2.0.0.131
+  NEW_SETTING = 
+  OTHER_LDFLAGS = -e _LiveContainerMainC
+  PRODUCT_BUNDLE_IDENTIFIER = $(PRODUCT_BUNDLE_IDENTIFIER)
+  PRODUCT_NAME = LiveContainer
+  PROVISIONING_PROFILE_SPECIFIER = 
+  SWIFT_EMIT_LOC_STRINGS = NO
+  SWIFT_VERSION = 5.0
+  TARGETED_DEVICE_FAMILY = 1,2
+target LiveContainerSwiftUI type=com.apple.product-type.framework
+  synced folder LiveContainerSwiftUI
+  phase PBXHeadersBuildPhase  files=[]
+  phase PBXSourcesBuildPhase  files=[]
+  phase PBXFrameworksBuildPhase  files=['IOKit.framework', 'LiveContainerShared.framework', 'libarchive.tbd']
+  phase PBXResourcesBuildPhase  files=[]
+  BUILD_LIBRARY_FOR_DISTRIBUTION = NO
+  CODE_SIGN_STYLE = Automatic
+  CURRENT_PROJECT_VERSION = 2.0.0.131
+  DEFINES_MODULE = YES
+  DEVELOPMENT_TEAM = 
+  DYLIB_COMPATIBILITY_VERSION = 1
+  DYLIB_CURRENT_VERSION = 1
+  DYLIB_INSTALL_NAME_BASE = @rpath
+  ENABLE_MODULE_VERIFIER = YES
+  GENERATE_INFOPLIST_FILE = YES
+  INFOPLIST_KEY_NSHumanReadableCopyright = 
+  INSTALL_PATH = $(LOCAL_LIBRARY_DIR)/Frameworks
+  IPHONEOS_DEPLOYMENT_TARGET = 17.5
+  LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @loader_path/Frameworks
+  MARKETING_VERSION = 2.0.0.131
+  MODULE_VERIFIER_SUPPORTED_LANGUAGES = objective-c objective-c++
+  MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = gnu17 gnu++20
+  OTHER_CFLAGS = -DCONFIG_TYPE=\"$(CONFIG_TYPE)\" -DCONFIG_BRANCH=\"$(CONFIG_BRANCH)\" -DCONFIG_COMMIT=\"$(CONFIG_COMMIT)\"
+  OTHER_LDFLAGS = -Wl,-U,_OBJC_CLASS_$_RBSTarget
+  PRODUCT_BUNDLE_IDENTIFIER = com.kdtLiveContainerSwiftUI
+  PRODUCT_NAME = $(TARGET_NAME:c99extidentifier)
+  SKIP_INSTALL = YES
+  SWIFT_EMIT_LOC_STRINGS = NO
+  SWIFT_INSTALL_OBJC_HEADER = NO
+  SWIFT_OBJC_BRIDGING_HEADER = LiveContainerSwiftUI/LiveContainerSwiftUI-Bridging-Header.h
+  SWIFT_VERSION = 5.0
+  TARGETED_DEVICE_FAMILY = 1,2
+  VERSIONING_SYSTEM = apple-generic
+  VERSION_INFO_PREFIX = 
+target TweakLoader type=com.apple.product-type.library.dynamic
+  phase PBXHeadersBuildPhase  files=[]
+  phase PBXSourcesBuildPhase  files=[]
+  phase PBXFrameworksBuildPhase  files=[]
+  CODE_SIGN_STYLE = Automatic
+  DEVELOPMENT_TEAM = $(DEVELOPMENT_TEAM)
+  DYLIB_COMPATIBILITY_VERSION = 1
+  DYLIB_CURRENT_VERSION = 1
+  EXECUTABLE_PREFIX = 
+  IPHONEOS_DEPLOYMENT_TARGET = 15.0
+  MACOSX_DEPLOYMENT_TARGET = 15.2
+  OTHER_LDFLAGS = -Wl,-U,_OBJC_CLASS_$_FBSSceneParameters -Wl,-U,_OBJC_CLASS_$_LSApplicationWorkspace -Wl,-U,_OBJC_CLASS_$_DOCConfiguration
+  PRODUCT_NAME = $(TARGET_NAME)
+  SDKROOT = iphoneos
+  SKIP_INSTALL = YES
+  SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+  SUPPORTS_MACCATALYST = NO
+  TARGETED_DEVICE_FAMILY = 1,2
+target ZSign type=com.apple.product-type.library.dynamic
+  synced folder ZSign
+  phase PBXHeadersBuildPhase  files=[]
+  phase PBXSourcesBuildPhase  files=[]
+  phase PBXFrameworksBuildPhase  files=['OpenSSL.xcframework']
+  phase PBXCopyFilesBuildPhase Embed Frameworks dst=10: files=[]
+  CODE_SIGN_STYLE = Automatic
+  DEVELOPMENT_ASSET_PATHS = OpenSSL/Frameworks/iphoneos/OpenSSL.framework
+  DEVELOPMENT_TEAM = $(DEVELOPMENT_TEAM)
+  DYLIB_COMPATIBILITY_VERSION = 1
+  DYLIB_CURRENT_VERSION = 1
+  EXECUTABLE_PREFIX = 
+  FRAMEWORK_SEARCH_PATHS = $(inherited) $(PROJECT_DIR)/OpenSSL/Frameworks/iphoneos
+  IPHONEOS_DEPLOYMENT_TARGET = 15.0
+  LOCALIZED_STRING_SWIFTUI_SUPPORT = NO
+  MACOSX_DEPLOYMENT_TARGET = 15.2
+  PRODUCT_NAME = $(TARGET_NAME)
+  SDKROOT = iphoneos
+  SKIP_INSTALL = YES
+  SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+  SUPPORTS_MACCATALYST = NO
+  TARGETED_DEVICE_FAMILY = 1,2
+target TestJITLess type=com.apple.product-type.library.dynamic
+  synced folder TestJITLess
+  phase PBXHeadersBuildPhase  files=[]
+  phase PBXSourcesBuildPhase  files=[]
+  phase PBXFrameworksBuildPhase  files=[]
+  CODE_SIGN_STYLE = Automatic
+  DEVELOPMENT_TEAM = $(DEVELOPMENT_TEAM)
+  DYLIB_COMPATIBILITY_VERSION = 1
+  DYLIB_CURRENT_VERSION = 1
+  EXECUTABLE_PREFIX = 
+  IPHONEOS_DEPLOYMENT_TARGET = 15.0
+  MACOSX_DEPLOYMENT_TARGET = 15.2
+  PRODUCT_NAME = $(TARGET_NAME)
+  SDKROOT = iphoneos
+  SKIP_INSTALL = YES
+target LiveProcess type=com.apple.product-type.app-extension
+  synced folder LiveProcess
+  phase PBXSourcesBuildPhase  files=[]
+  phase PBXFrameworksBuildPhase  files=['LiveContainerShared.framework']
+  phase PBXResourcesBuildPhase  files=[]
+  CODE_SIGN_ENTITLEMENTS = LiveProcess/LiveProcess.entitlements
+  CODE_SIGN_IDENTITY = $(inherited)
+  CODE_SIGN_STYLE = Automatic
+  CURRENT_PROJECT_VERSION = 2.0.0.131
+  DEAD_CODE_STRIPPING = NO
+  DEVELOPMENT_TEAM = $(DEVELOPMENT_TEAM)
+  ENABLE_USER_SCRIPT_SANDBOXING = YES
+  EXECUTABLE_EXTENSION = 
+  EXECUTABLE_NAME = LiveProcess
+  GENERATE_INFOPLIST_FILE = YES
+  INFOPLIST_FILE = LiveProcess/Info.plist
+  INFOPLIST_KEY_CFBundleDisplayName = LiveProcess
+  INFOPLIST_KEY_GCSupportsControllerUserInteraction = YES
+  INFOPLIST_KEY_GCSupportsGameMode = YES
+  INFOPLIST_KEY_NFCReaderUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSAppleMusicUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSBluetoothPeripheralUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSCameraUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSContactsUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSFaceIDUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSFallDetectionUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSGKFriendListUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSHealthClinicalHealthRecordsShareUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSHealthShareUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSHealthUpdateUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSHomeKitUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSHumanReadableCopyright = 
+  INFOPLIST_KEY_NSIdentityUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSLocalNetworkUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSLocationTemporaryUsageDescriptionDictionary = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSLocationUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSMicrophoneUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSMotionUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSNearbyInteractionAllowOnceUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSNearbyInteractionUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSPhotoLibraryUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSSensorKitUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSSiriUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_NSUserTrackingUsageDescription = The guest app is requesting for this permission.
+  INFOPLIST_KEY_UIMainStoryboardFile = Main
+  IPHONEOS_DEPLOYMENT_TARGET = 15.0
+  LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks
+  MARKETING_VERSION = 2.0.0.131
+  PRODUCT_BUNDLE_IDENTIFIER = $(PRODUCT_BUNDLE_IDENTIFIER)
+  PRODUCT_NAME = $(TARGET_NAME)
+  PROVISIONING_PROFILE_SPECIFIER = 
+  SKIP_INSTALL = YES
+  STRIP_STYLE = debugging
+  SWIFT_EMIT_LOC_STRINGS = YES
+  TARGETED_DEVICE_FAMILY = 1,2
+target LiveContainerShared type=com.apple.product-type.framework
+  synced folder Tweaks
+  phase PBXHeadersBuildPhase  files=['dyld_bypass_validation.h']
+  phase PBXSourcesBuildPhase  files=['dyld_bypass_validation.m', 'Localization.m', 'LCMachOUtils.m', 'LCSharedUtils.m', 'LCZeusCertificate.m', 'LCBootstrap.m', 'utils.m']
+  phase PBXFrameworksBuildPhase  files=[]
+  phase PBXResourcesBuildPhase  files=[]
+  CLANG_ENABLE_MODULES = YES
+  CODE_SIGN_IDENTITY = $(inherited)
+  CODE_SIGN_STYLE = Automatic
+  CURRENT_PROJECT_VERSION = 2.0.0.131
+  DEFINES_MODULE = YES
+  DEVELOPMENT_TEAM = 
+  DYLIB_COMPATIBILITY_VERSION = 1
+  DYLIB_CURRENT_VERSION = 1
+  DYLIB_INSTALL_NAME_BASE = @rpath
+  ENABLE_MODULE_VERIFIER = YES
+  ENABLE_USER_SCRIPT_SANDBOXING = YES
+  GCC_PREPROCESSOR_DEFINITIONS = FISHHOOK_EXPORT=1
+  GENERATE_INFOPLIST_FILE = YES
+  INFOPLIST_KEY_NSHumanReadableCopyright = 
+  INSTALL_PATH = $(LOCAL_LIBRARY_DIR)/Frameworks
+  IPHONEOS_DEPLOYMENT_TARGET = 15.0
+  LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @loader_path/Frameworks
+  MARKETING_VERSION = 2.0.0.131
+  MODULE_VERIFIER_SUPPORTED_LANGUAGES = objective-c objective-c++
+  MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = gnu17 gnu++20
+  OTHER_CFLAGS = -fcommon
+  OTHER_LDFLAGS = 
+  PRODUCT_BUNDLE_IDENTIFIER = com.kdt.livecontainer.LiveContainerShared
+  PRODUCT_NAME = $(TARGET_NAME:c99extidentifier)
+  SKIP_INSTALL = YES
+  STRIP_STYLE = debugging
+  SWIFT_EMIT_LOC_STRINGS = YES
+  SWIFT_VERSION = 6.0
+  TARGETED_DEVICE_FAMILY = 1,2
+  VERSIONING_SYSTEM = apple-generic
+  VERSION_INFO_PREFIX = 
+target LaunchAppExtension type=com.apple.product-type.extensionkit-extension
+  synced folder LaunchAppExtension
+  phase PBXSourcesBuildPhase  files=[]
+  phase PBXFrameworksBuildPhase  files=['LiveContainerShared.framework']
+  phase PBXResourcesBuildPhase  files=[]
+  CODE_SIGN_ENTITLEMENTS = LaunchAppExtension/LaunchAppExtension.entitlements
+  CODE_SIGN_IDENTITY = $(inherited)
+  CODE_SIGN_STYLE = Automatic
+  CURRENT_PROJECT_VERSION = 2.0.0.131
+  DEVELOPMENT_TEAM = $(DEVELOPMENT_TEAM)
+  ENABLE_USER_SCRIPT_SANDBOXING = YES
+  GENERATE_INFOPLIST_FILE = YES
+  INFOPLIST_FILE = LaunchAppExtension/Info.plist
+  INFOPLIST_KEY_CFBundleDisplayName = LaunchAppExtension
+  INFOPLIST_KEY_NSHumanReadableCopyright = 
+  IPHONEOS_DEPLOYMENT_TARGET = 16.0
+  LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks
+  MARKETING_VERSION = 2.0.0.131
+  OTHER_LDFLAGS = 
+  PRODUCT_BUNDLE_IDENTIFIER = $(PRODUCT_BUNDLE_IDENTIFIER)
+  PRODUCT_NAME = $(TARGET_NAME)
+  SKIP_INSTALL = YES
+  STRING_CATALOG_GENERATE_SYMBOLS = YES
+  SWIFT_APPROACHABLE_CONCURRENCY = YES
+  SWIFT_EMIT_LOC_STRINGS = YES
+  SWIFT_OBJC_BRIDGING_HEADER = LaunchAppExtension/LaunchAppExtension-Bridging-Header.h
+  SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES
+  SWIFT_VERSION = 5.0
+  TARGETED_DEVICE_FAMILY = 1,2
+target ShareExtension type=com.apple.product-type.app-extension
+  depends LiveContainerShared
+  synced folder ShareExtension
+  phase PBXSourcesBuildPhase  files=[]
+  phase PBXFrameworksBuildPhase  files=['LiveContainerShared.framework']
+  phase PBXResourcesBuildPhase  files=[]
+  CLANG_ENABLE_MODULES = YES
+  CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements
+  CODE_SIGN_IDENTITY = $(inherited)
+  CODE_SIGN_STYLE = Automatic
+  CURRENT_PROJECT_VERSION = 2.0.0.131
+  DEVELOPMENT_TEAM = $(DEVELOPMENT_TEAM)
+  ENABLE_USER_SCRIPT_SANDBOXING = YES
+  GENERATE_INFOPLIST_FILE = NO
+  INFOPLIST_FILE = ShareExtension/Info.plist
+  INFOPLIST_KEY_CFBundleDisplayName = zContainer
+  INFOPLIST_KEY_NSHumanReadableCopyright = 
+  IPHONEOS_DEPLOYMENT_TARGET = 16.0
+  LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks
+  MARKETING_VERSION = 2.0.0.131
+  OTHER_LDFLAGS = 
+  PRODUCT_BUNDLE_IDENTIFIER = $(PRODUCT_BUNDLE_IDENTIFIER)
+  PRODUCT_NAME = $(TARGET_NAME)
+  SKIP_INSTALL = YES
+  STRING_CATALOG_GENERATE_SYMBOLS = YES
+  SWIFT_APPROACHABLE_CONCURRENCY = YES
+  SWIFT_EMIT_LOC_STRINGS = YES
+  SWIFT_OBJC_BRIDGING_HEADER = ShareExtension/ShareExtension-Bridging-Header.h
+  SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES
+  SWIFT_VERSION = 5.0
+  TARGETED_DEVICE_FAMILY = 1,2
+target SideStoreSupport type=com.apple.product-type.framework
+  synced folder SideStoreSupport
+  phase PBXHeadersBuildPhase  files=[]
+  phase PBXSourcesBuildPhase  files=[]
+  phase PBXFrameworksBuildPhase  files=['LiveContainerShared.framework']
+  phase PBXResourcesBuildPhase  files=[]
+  ALWAYS_SEARCH_USER_PATHS = NO
+  CLANG_CXX_LANGUAGE_STANDARD = gnu++20
+  CLANG_ENABLE_OBJC_WEAK = YES
+  CODE_SIGN_STYLE = Automatic
+  CURRENT_PROJECT_VERSION = 2.0.0.131
+  DEFINES_MODULE = YES
+  DYLIB_COMPATIBILITY_VERSION = 1
+  DYLIB_CURRENT_VERSION = 1
+  DYLIB_INSTALL_NAME_BASE = @rpath
+  ENABLE_MODULE_VERIFIER = YES
+  GENERATE_INFOPLIST_FILE = YES
+  IPHONEOS_DEPLOYMENT_TARGET = 17.0
+  LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @loader_path/Frameworks
+  MARKETING_VERSION = 2.0.0.131
+  MODULE_VERIFIER_SUPPORTED_LANGUAGES = objective-c objective-c++
+  MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = gnu17 gnu++20
+  PRODUCT_BUNDLE_IDENTIFIER = app.reiko.zcontainer.SideStoreSupport
+  PRODUCT_NAME = $(TARGET_NAME:c99extidentifier)
+  SKIP_INSTALL = YES
+  SWIFT_APPROACHABLE_CONCURRENCY = YES
+  SWIFT_EMIT_LOC_STRINGS = YES
+  SWIFT_OBJC_BRIDGING_HEADER = SideStoreSupport/SideStore-Bridging-Header.h
+  SWIFT_VERSION = 5.0
+  TARGETED_DEVICE_FAMILY = 1,2
+target ZCJIT type=com.apple.product-type.framework
+  synced folder ZCJIT
+  phase PBXHeadersBuildPhase  files=[]
+  phase PBXSourcesBuildPhase  files=[]
+  phase PBXFrameworksBuildPhase  files=['StikJIT.xcframework']
+  phase PBXResourcesBuildPhase  files=[]
+  phase PBXCopyFilesBuildPhase Embed Frameworks dst=10: files=['StikJIT.xcframework[CodeSignOnCopy,RemoveHeadersOnCopy]']
+  ALWAYS_SEARCH_USER_PATHS = NO
+  CLANG_CXX_LANGUAGE_STANDARD = gnu++20
+  CLANG_ENABLE_OBJC_WEAK = YES
+  CODE_SIGN_STYLE = Automatic
+  CURRENT_PROJECT_VERSION = 2.0.0.131
+  DEFINES_MODULE = YES
+  DYLIB_COMPATIBILITY_VERSION = 1
+  DYLIB_CURRENT_VERSION = 1
+  DYLIB_INSTALL_NAME_BASE = @rpath
+  ENABLE_MODULE_VERIFIER = YES
+  GENERATE_INFOPLIST_FILE = YES
+  IPHONEOS_DEPLOYMENT_TARGET = 17.4
+  LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @loader_path/Frameworks
+  MARKETING_VERSION = 2.0.0.131
+  MODULE_VERIFIER_SUPPORTED_LANGUAGES = objective-c objective-c++
+  MODULE_VERIFIER_SUPPORTED_LANGUAGE_STANDARDS = gnu17 gnu++20
+  PRODUCT_BUNDLE_IDENTIFIER = app.reiko.zcontainer.ZCJIT
+  PRODUCT_NAME = $(TARGET_NAME:c99extidentifier)
+  SKIP_INSTALL = YES
+  SWIFT_APPROACHABLE_CONCURRENCY = YES
+  SWIFT_EMIT_LOC_STRINGS = YES
+  SWIFT_OBJC_BRIDGING_HEADER = ZCJIT/ZCJIT-Bridging-Header.h
+  SWIFT_VERSION = 5.0
+  TARGETED_DEVICE_FAMILY = 1,2
+synced folder Resources
+  PBXFileSystemSynchronizedBuildFileExceptionSet LiveContainer: ['Assets.xcassets', 'Localizable.xcstrings', 'Settings.bundle', 'Shortcuts/shortcut-altstore.png', 'Shortcuts/shortcut-muse-dark.png', 'Shortcuts/shortcut-muse.png', 'Shortcuts/shortcut-wechat.png', 'SourceBox/SourceBox.ipa', 'SourceBox/sourcebox-icon-dark.png', 'SourceBox/sourcebox-icon.png', 'universal.js']
+  PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet Embed Frameworks: ['Frameworks/CydiaSubstrate.framework'] attrs={'Frameworks/CydiaSubstrate.framework': ['CodeSignOnCopy', 'RemoveHeadersOnCopy']}
+synced folder LiveContainerSwiftUI
+synced folder TweakLoader
+  PBXFileSystemSynchronizedBuildFileExceptionSet TweakLoader: ['BackgroundTasks.m', 'DocumentPicker.m', 'HomeButton/LCAppDeparture.m', 'HomeButton/LCHomeButtonController.m', 'HomeButton/LCHomeButtonPlacement.m', 'HomeButton/LCHomeButtonView.m', 'HomeButton/LCHomeButtonViewController.m', 'HomeButton/LCHomeButtonWindow.m', 'Notification.m', 'TweakLoader.m', 'UIKit+GuestHooks.m']
+synced folder ZSign
+synced folder TestJITLess
+synced folder litehook
+  PBXFileSystemSynchronizedBuildFileExceptionSet LiveContainerShared: ['src/litehook.c']
+synced folder xcconfigs
+synced folder LaunchAppExtension
+  PBXFileSystemSynchronizedBuildFileExceptionSet LaunchAppExtension: ['Info.plist']
+synced folder ShareExtension
+  PBXFileSystemSynchronizedBuildFileExceptionSet ShareExtension: ['Info.plist']
+synced folder SideStoreSupport
+  PBXFileSystemSynchronizedBuildFileExceptionSet SideStoreSupport: ['SideStore-Bridging-Header.h', 'XPCServer.h']
+  PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet 2C5100052E2C7913001B3B4C: ['XPCServer.h']
+synced folder ZCJIT
+synced folder LiveProcess
+  PBXFileSystemSynchronizedBuildFileExceptionSet LiveProcess: ['Info.plist']
+synced folder Tweaks
+  PBXFileSystemSynchronizedBuildFileExceptionSet LiveContainerShared: ['Tweaks.h']
+synced folder MultitaskSupport
+  PBXFileSystemSynchronizedBuildFileExceptionSet LiveContainerSwiftUI: ['AppSceneViewController.h', 'AppSceneViewController.m', 'DecoratedAppSceneViewController.h', 'DecoratedAppSceneViewController.m', 'LCSplitDividerView.h', 'LCSplitDividerView.m', 'LCStatusBarManager.h', 'LCStatusBarManager.m', 'LCWindowSnapManager.h', 'LCWindowSnapManager.m', 'MultitaskAppWindow.swift', 'MultitaskDockView.swift', 'MultitaskManager.swift', 'PiPManager.h', 'PiPManager.m', 'ResizeHandleView.h', 'ResizeHandleView.m', 'UIKitHooks.m', 'UIKitPrivate+MultitaskSupport.h', 'VirtualWindowsHostView.h', 'VirtualWindowsHostView.m']
+  PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet 17413FB02D9C0BAE00F3F928: ['LCStatusBarManager.m', 'VirtualWindowsHostView.m']
