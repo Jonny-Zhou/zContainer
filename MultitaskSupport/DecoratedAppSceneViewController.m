@@ -495,6 +495,22 @@ static NSNotificationName const LCWindowTouchedNotification = @"LCWindowTouchedN
 /// The running iOS zoom morph (2.0.0.112), kept so a
 /// rapid reversal stops it instead of stacking a second one.
 @property(nonatomic, strong) UIViewPropertyAnimator *zcIOSZoomAnimator;
+/// The close morph runs its transform on the
+/// same CASpring as the mask, corner radius,
+/// icon counter-scale and the desktop settle
+/// (2.0.0.126, Jonny: 关闭只有左右缩放、
+/// 落点靠上): the property animator's spring
+/// is normalized to its duration, so the
+/// window scale ran ahead of the mask-height
+/// spring and the visible rect stayed tall
+/// and narrow — only the left/right edges
+/// read as shrinking, top/bottom covered
+/// until the end. One curve for every
+/// channel, the rect interpolates into the
+/// icon as one square, four edges together.
+/// The flag stands where the animator stood
+/// for interruption and layout guards.
+@property(nonatomic) BOOL zcCloseMorphInFlight;
 /// Cold-start snapshot overlay (2.0.0.115): the
 /// guest's last picture, shown through the open
 /// morph until the live scene crossfades in.
@@ -616,7 +632,7 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
         if (!weakSelf || weakSelf.isAppTerminationRequested) return;
         // Already raised or minimized by another
         // path in between: that path owns it.
-        if (weakSelf.zcIOSZoomAnimator) return;
+        if (weakSelf.zcIOSZoomAnimator || weakSelf.zcCloseMorphInFlight) return;
         if (!weakSelf.view.hidden) return;
         [weakSelf zcIOSZoomOpen];
     });
@@ -808,7 +824,7 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
     // guest scene settings follow at once.
     UIView *host = self.view.superview;
     if (host && self.isMaximized && !self.switcherBorrowed &&
-        !self.zcIOSZoomAnimator &&
+        !self.zcIOSZoomAnimator && !self.zcCloseMorphInFlight &&
         !CGRectEqualToRect(self.view.frame, host.bounds)) {
         self.view.frame = host.bounds;
         self.appSceneVC.view.clipsToBounds = YES;
@@ -995,7 +1011,7 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
     // Interruption continues from presentation values
     // (2.0.0.112), never snaps to identity mid-flight.
     CALayer *presentation = self.view.layer.presentationLayer;
-    BOOL wasAnimating = self.zcIOSZoomAnimator != nil;
+    BOOL wasAnimating = self.zcIOSZoomAnimator != nil || self.zcCloseMorphInFlight;
     if (wasAnimating && presentation) {
         self.view.transform =
             CATransform3DGetAffineTransform(presentation.transform);
@@ -1006,6 +1022,7 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
         [self.zcIOSZoomAnimator stopAnimation:YES];
         self.zcIOSZoomAnimator = nil;
     }
+    self.zcCloseMorphInFlight = NO;
     [self.view.layer removeAllAnimations];
     if (!wasAnimating) {
         self.view.transform = CGAffineTransformIdentity;
@@ -1547,40 +1564,60 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
     // when it next lands.
     self.capsule.hidden = YES;
     self.capsule.alpha = 0;
-    UIViewPropertyAnimator *animator = [self zcIOSZoomAnimatorWithResponse:0.48 dampingRatio:0.88];
-    self.zcIOSZoomAnimator = animator;
+    // Transform on the morph's own CASpring
+    // (2.0.0.126): from the presentation
+    // transform, so interrupting an open
+    // reverses from where the window stands.
+    // Model lands on the anchor transform at
+    // once; the spring carries the picture
+    // there on the same curve as the mask
+    // height, corner radius, icon
+    // counter-scale and desktop settle.
     __weak typeof(self) weakSelf = self;
-    [animator addAnimations:^{
-        weakSelf.view.transform = to;
-    }];
+    CALayer *presentation = self.view.layer.presentationLayer;
+    CATransform3D fromTransform = presentation
+        ? presentation.transform : CATransform3DIdentity;
+    self.zcCloseMorphInFlight = YES;
+    self.view.transform = to;
+    [self.view.layer addAnimation:
+        [self zcMorphSpringForKeyPath:@"transform"
+                                 from:[NSValue valueWithCATransform3D:fromTransform]
+                                   to:[NSValue valueWithCATransform3D:
+                                       CATransform3DMakeAffineTransform(to)]
+                             response:0.48
+                              damping:0.88]
+                           forKey:@"zcCloseTransform"];
     // Landing handover (2.0.0.116): the icon
     // crossfades in as the rect nears the
     // icon, then the whole square fades the
     // last step onto the real icon under it.
-    // Alpha is set before scheduling — the
-    // .115 code set alpha = 1 after scheduling
-    // the fade, fighting its own animation.
     // The handover waits for the landing
-    // (2.0.0.119, Jonny: 落点依旧偏上): fading
-    // at 0.40 caught the spring still travelling,
-    // so the square vanished above the icon it
-    // had not reached yet. Icon in at 0.32, the
-    // square itself only fades at 0.46, on the
-    // icon, as native hands over.
-    [UIView animateWithDuration:0.14 delay:0.38
+    // (2.0.0.126, Jonny: 落点靠上): the old
+    // fade was scheduled at 0.54 but the
+    // animator completed and hid the window
+    // at 0.48, so the fade never played and
+    // the last visible frame was the spring
+    // still travelling above the icon. Icon
+    // in at 0.34, the square fades at 0.46 —
+    // the 0.48/0.88 spring is within a point
+    // of the anchor there, desktop icon
+    // settled under it — and the hide lands
+    // after the fade, at 0.58.
+    [UIView animateWithDuration:0.14 delay:0.34
                         options:UIViewAnimationOptionBeginFromCurrentState
                      animations:^{ overlay.alpha = 1; }
                      completion:nil];
-    [UIView animateWithDuration:0.10 delay:0.54
+    [UIView animateWithDuration:0.10 delay:0.46
                         options:UIViewAnimationOptionBeginFromCurrentState
                      animations:^{ weakSelf.view.alpha = 0; }
                      completion:nil];
     [self zcSpringCornerRadiusTo:radius
                         response:0.48 damping:0.88];
     [self zcPostDesktopParallax:NO];
-    [animator addCompletion:^(UIViewAnimatingPosition finalPosition) {
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW,
+                                 (int64_t)(0.58 * NSEC_PER_SEC)),
+                   dispatch_get_main_queue(), ^{
         if (generation != weakSelf.zcAnimationGeneration) return;
-        weakSelf.zcIOSZoomAnimator = nil;
         [weakSelf zcStopIOSZoomAnimation];
         // Stop restores alpha 1 (2.0.0.117):
         // re-zero in the same runloop, before
@@ -1588,9 +1625,11 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
         // flashing black/white over the desktop.
         weakSelf.view.alpha = 0;
         if (completion) completion();
-    }];
-    [animator startAnimation];
-    NSLog(@"[ZC] ios-zoom close container=%@ response=0.48 damping=0.88", self.dataUUID);
+    });
+    NSLog(@"[ZC] ios-zoom close container=%@ response=0.48 damping=0.88 anchor=%@ center=%@",
+          self.dataUUID,
+          NSStringFromCGRect([self zcIconFrame]),
+          NSStringFromCGPoint(self.view.center));
 }
 
 - (void)closeWindow {
