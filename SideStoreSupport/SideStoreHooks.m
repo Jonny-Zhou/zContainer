@@ -376,6 +376,52 @@ static void SSInstallLaunchCover(void)
 
 @end
 
+
+// GrandSlam 登录补 app 名声明（2.0.0.126，Jonny 批准与关闭动画
+// 同版、不行回退）：Apple 自 2026-12-25 起对不声明客户端 app 名
+// 的 GrandSlam init/complete 直接回 -20970（账号层之前就拒，与
+// 账号密码无关，Anisette 服务器经手不了这条请求、修不了）。
+// SideInstaller/BariStore 已验证 init+complete 两步带
+// X-Apple-I-Client-Bundle-Id 与 X-Apple-Client-App-Name 后过
+// -20970。只补这两步、只填 SideStore 自己的 bundle id/名字；
+// lookup/validate/token/2FA 请求一律不加。SideStore 本体二进制
+// 零改动，声明在宿主钩子层加，单独可 revert。
+static NSURLRequest *ZCSSGrandSlamDeclaredRequest(NSURLRequest *request) {
+    NSURL *url = request.URL;
+    if (![url.host isEqualToString:@"gsa.apple.com"]) {
+        return request;
+    }
+    NSString *path = url.path ?: @"";
+    if (![path hasSuffix:@"/init"] && ![path hasSuffix:@"/complete"]) {
+        return request;
+    }
+    if ([request valueForHTTPHeaderField:@"X-Apple-Client-App-Name"].length) {
+        return request;
+    }
+    NSMutableURLRequest *declared = [request mutableCopy];
+    [declared setValue:@"com.SideStore.SideStore"
+        forHTTPHeaderField:@"X-Apple-I-Client-Bundle-Id"];
+    [declared setValue:@"SideStore"
+        forHTTPHeaderField:@"X-Apple-Client-App-Name"];
+    ZCSSLog([NSString stringWithFormat:
+        @"GrandSlam %@ app-name declaration added", path.lastPathComponent]);
+    return declared;
+}
+
+@implementation NSURLSession(SideStoreHooks)
+
+- (NSURLSessionDataTask *)ss_hook_dataTaskWithRequest:(NSURLRequest *)request
+                                    completionHandler:(void (^)(NSData *, NSURLResponse *, NSError *))completionHandler {
+    return [self ss_hook_dataTaskWithRequest:ZCSSGrandSlamDeclaredRequest(request)
+                           completionHandler:completionHandler];
+}
+
+- (NSURLSessionDataTask *)ss_hook_dataTaskWithRequest:(NSURLRequest *)request {
+    return [self ss_hook_dataTaskWithRequest:ZCSSGrandSlamDeclaredRequest(request)];
+}
+
+@end
+
 @implementation NSFileManager(SideStoreHooks)
 
 // 裸组名兜底：SideStore 自己的组（group.com.SideStore.SideStore
@@ -5787,6 +5833,13 @@ void installSideStoreHooks(void) {
     }
     // 裸组名容器兜底（见 NSFileManager(SideStoreHooks) 注释）。
     swizzle(NSFileManager.class, @selector(containerURLForSecurityApplicationGroupIdentifier:), @selector(ss_hook_containerURLForSecurityApplicationGroupIdentifier:));
+    // GrandSlam 登录声明（见 NSURLSession(SideStoreHooks)）。
+    swizzle(NSURLSession.class,
+            @selector(dataTaskWithRequest:completionHandler:),
+            @selector(ss_hook_dataTaskWithRequest:completionHandler:));
+    swizzle(NSURLSession.class,
+            @selector(dataTaskWithRequest:),
+            @selector(ss_hook_dataTaskWithRequest:));
     ZCSSLog(@"hooks installed: identity=app.reiko.zcontainer group fallback on");
 
     // CoreData 诊断：存储加载与 save 时刻的 stores 数写进 ZCSS.log。
