@@ -388,13 +388,43 @@ static void SSInstallLaunchCover(void)
 // 双路拦截：NSURLSession 任务创建钩子（data/upload/download 变体）
 // + NSURLProtocol 兜底（Swift async 内部任务创建若不经 ObjC 分发，
 // 协议层仍能拦）。SS 本体二进制零改动，单独可 revert。
-static NSString *ZCSSGrandSlamOperation(NSURLRequest *request) {
+static BOOL ZCSSIsGrandSlamEndpoint(NSURLRequest *request) {
     NSURL *url = request.URL;
-    if (![url.host isEqualToString:@"gsa.apple.com"] ||
-        ![url.path isEqualToString:@"/grandslam/GsService2"]) {
+    return [url.host isEqualToString:@"gsa.apple.com"] &&
+        [url.path isEqualToString:@"/grandslam/GsService2"];
+}
+
+// .127 真机实锤：钩子装在 SS 的 LiveProcess 进程内（install branch
+// liveProcess=1 sideStore=1，SS main 之前），不是进程问题；仍无
+// declaration added。Swift async data(for:) 不经 ObjC
+// dataTaskWithRequest: 分发，NSURLProtocol 拿到的请求 HTTPBody
+// 又常被搬成 HTTPBodyStream，.127 靠 HTTPBody 解析 op 永远 nil。
+// .128：协议层只看 host+path 就拦，startLoading 里把 body
+// （含 stream）读出来解析 op，只 init/complete 补声明，其余
+// 原样转发；session 创建钩子给任意配置注入协议类，覆盖
+// SideSign 自建 session；每条 GsService2 请求写 seen 诊断行。
+static NSData *ZCSSGrandSlamBodyData(NSURLRequest *request, BOOL *fromStream) {
+    if (fromStream) *fromStream = NO;
+    if (request.HTTPBody.length) {
+        return request.HTTPBody;
+    }
+    NSInputStream *stream = request.HTTPBodyStream;
+    if (!stream) {
         return nil;
     }
-    NSData *body = request.HTTPBody;
+    if (fromStream) *fromStream = YES;
+    NSMutableData *data = [NSMutableData data];
+    [stream open];
+    uint8_t buffer[8192];
+    NSInteger read = 0;
+    while ((read = [stream read:buffer maxLength:sizeof(buffer)]) > 0) {
+        [data appendBytes:buffer length:(NSUInteger)read];
+    }
+    [stream close];
+    return data.length ? data : nil;
+}
+
+static NSString *ZCSSGrandSlamOperationFromBody(NSData *body) {
     if (!body.length) {
         return nil;
     }
@@ -408,26 +438,36 @@ static NSString *ZCSSGrandSlamOperation(NSURLRequest *request) {
     return [op isKindOfClass:NSString.class] ? op : nil;
 }
 
-static BOOL ZCSSIsGrandSlamAuthStep(NSURLRequest *request) {
-    NSString *op = ZCSSGrandSlamOperation(request);
-    return [op isEqualToString:@"init"] || [op isEqualToString:@"complete"];
-}
-
 static NSURLRequest *ZCSSGrandSlamDeclaredRequest(NSURLRequest *request) {
-    if (!ZCSSIsGrandSlamAuthStep(request)) {
+    if (!ZCSSIsGrandSlamEndpoint(request)) {
         return request;
     }
-    if ([request valueForHTTPHeaderField:@"X-Apple-Client-App-Name"].length) {
+    BOOL fromStream = NO;
+    NSData *body = ZCSSGrandSlamBodyData(request, &fromStream);
+    NSString *op = ZCSSGrandSlamOperationFromBody(body);
+    ZCSSLog([NSString stringWithFormat:
+        @"GrandSlam seen op=%@ body=%lu stream=%d",
+        op ?: @"(unparsed)", (unsigned long)body.length, fromStream]);
+    BOOL authStep = [op isEqualToString:@"init"] ||
+        [op isEqualToString:@"complete"];
+    BOOL hasDeclaration =
+        [request valueForHTTPHeaderField:@"X-Apple-Client-App-Name"].length > 0;
+    if (!authStep && !fromStream) {
         return request;
     }
     NSMutableURLRequest *declared = [request mutableCopy];
-    [declared setValue:@"com.SideStore.SideStore"
-        forHTTPHeaderField:@"X-Apple-I-Client-Bundle-Id"];
-    [declared setValue:@"SideStore"
-        forHTTPHeaderField:@"X-Apple-Client-App-Name"];
-    ZCSSLog([NSString stringWithFormat:
-        @"GrandSlam %@ app-name declaration added",
-        ZCSSGrandSlamOperation(request)]);
+    if (fromStream && body.length) {
+        declared.HTTPBody = body;
+        declared.HTTPBodyStream = nil;
+    }
+    if (authStep && !hasDeclaration) {
+        [declared setValue:@"com.SideStore.SideStore"
+            forHTTPHeaderField:@"X-Apple-I-Client-Bundle-Id"];
+        [declared setValue:@"SideStore"
+            forHTTPHeaderField:@"X-Apple-Client-App-Name"];
+        ZCSSLog([NSString stringWithFormat:
+            @"GrandSlam %@ app-name declaration added", op]);
+    }
     return declared;
 }
 
@@ -440,8 +480,7 @@ static NSURLRequest *ZCSSGrandSlamDeclaredRequest(NSURLRequest *request) {
     if ([NSURLProtocol propertyForKey:@"ZCSSGrandSlamDeclared" inRequest:request]) {
         return NO;
     }
-    return ZCSSIsGrandSlamAuthStep(request) &&
-        ![request valueForHTTPHeaderField:@"X-Apple-Client-App-Name"].length;
+    return ZCSSIsGrandSlamEndpoint(request);
 }
 
 + (NSURLRequest *)canonicalRequestForRequest:(NSURLRequest *)request {
@@ -455,6 +494,10 @@ static NSURLRequest *ZCSSGrandSlamDeclaredRequest(NSURLRequest *request) {
                      inRequest:declared];
     NSURLSessionConfiguration *config =
         NSURLSessionConfiguration.defaultSessionConfiguration;
+    NSMutableArray *protocols =
+        [config.protocolClasses mutableCopy] ?: [NSMutableArray array];
+    [protocols removeObject:ZCSSGrandSlamProtocol.class];
+    config.protocolClasses = protocols;
     NSURLSession *session = [NSURLSession sessionWithConfiguration:config];
     __weak __typeof(self) weakSelf = self;
     NSURLSessionDataTask *task =
@@ -485,6 +528,26 @@ static NSURLRequest *ZCSSGrandSlamDeclaredRequest(NSURLRequest *request) {
 @end
 
 @implementation NSURLSession(SideStoreHooks)
+
++ (NSURLSession *)ss_hook_sessionWithConfiguration:(NSURLSessionConfiguration *)configuration
+                                          delegate:(id<NSURLSessionDelegate>)delegate
+                                     delegateQueue:(NSOperationQueue *)queue {
+    NSMutableArray *protocols =
+        [configuration.protocolClasses mutableCopy] ?: [NSMutableArray array];
+    if (![protocols containsObject:ZCSSGrandSlamProtocol.class]) {
+        [protocols insertObject:ZCSSGrandSlamProtocol.class atIndex:0];
+        configuration.protocolClasses = protocols;
+    }
+    return [self ss_hook_sessionWithConfiguration:configuration
+                                         delegate:delegate
+                                    delegateQueue:queue];
+}
+
++ (NSURLSession *)ss_hook_sessionWithConfiguration:(NSURLSessionConfiguration *)configuration {
+    return [self ss_hook_sessionWithConfiguration:configuration
+                                         delegate:nil
+                                    delegateQueue:nil];
+}
 
 - (NSURLSessionDataTask *)ss_hook_dataTaskWithRequest:(NSURLRequest *)request
                                     completionHandler:(void (^)(NSData *, NSURLResponse *, NSError *))completionHandler {
@@ -5978,6 +6041,13 @@ void installSideStoreHooks(void) {
             @selector(ss_hook_downloadTaskWithRequest:));
     // Swift async data(for:) 兜底：协议层拦截 + 新建 session 配置注入。
     [NSURLProtocol registerClass:ZCSSGrandSlamProtocol.class];
+    swizzleClassMethod(NSURLSession.class,
+            @selector(sessionWithConfiguration:delegate:delegateQueue:),
+            @selector(ss_hook_sessionWithConfiguration:delegate:delegateQueue:));
+    swizzleClassMethod(NSURLSession.class,
+            @selector(sessionWithConfiguration:),
+            @selector(ss_hook_sessionWithConfiguration:));
+    ZCSSLog(@"GrandSlam declaration hooks installed (protocol+session injection)");
     swizzleClassMethod(NSURLSessionConfiguration.class,
             @selector(defaultSessionConfiguration),
             @selector(ss_hook_defaultSessionConfiguration));
