@@ -477,7 +477,7 @@ static NSURLRequest *ZCSSGrandSlamDeclaredRequest(NSURLRequest *request) {
     // text/x-xml-plist，X-Xcode-Version/X-Apple-App-Info/
     // Connection: close 已有不覆盖），其余步骤不改，cpd 不动。
     if (authStep) {
-        [declared setValue:@"<MacBookPro17,1> <Mac OS X;26.2.2;25G241> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
+        [declared setValue:@"<MacBookPro18,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
             forHTTPHeaderField:@"X-Mme-Client-Info"];
         [declared setValue:@"akd/1.0 CFNetwork/3860.100.1 Darwin/25.2.0"
             forHTTPHeaderField:@"User-Agent"];
@@ -496,7 +496,61 @@ static NSURLRequest *ZCSSGrandSlamDeclaredRequest(NSURLRequest *request) {
                 forHTTPHeaderField:@"Connection"];
         }
         ZCSSLog([NSString stringWithFormat:
-            @"GrandSlam %@ claim override MacBookPro17,1 Mac OS X;26.2.2 consistent", op]);
+            @"GrandSlam %@ claim override MacBookPro18,3 Mac OS X;26.6 current-mac", op]);
+    }
+    // .133 claim 换 BariStore CURRENT_MAC（18,3/26.6;25F84，Jonny 批准修 SS）：
+    // .131/.132 三件套齐全仍 init 503，init 503 查身份串形式；
+    // .129 单换此串仍 503 是当时无 cpd/headers，这次新组合。
+    // .131 cpd 改 BariStore 9 字段字符串版（Jonny 批准）：.130
+    // 真机一致 claim+补头仍 503。BariStore anisette.py cpd()
+    // 实查原样：bootstrap/icscrec/prkgen="true"、pbe="false"、
+    // loc="en_US"、svct="iCloud"（全字符串）+ pairs() 三项
+    // X-Mme-Device-Id/X-Apple-I-MD/X-Apple-I-MD-M。SS 原 cpd
+    // 15 字段布尔值，多 Client-Time/Locale/TimeZone/MD-LU/
+    // MD-RINFO/SRL-NO，AltStore 503 修复记录称 cpd 改 9 字段
+    // 字符串是修复一部分。只 init/complete 改，保留三项原值，
+    // SRP 字段（A2k/M1/c/u/ps）不动，重序列化 XML plist 并
+    // 更新 Content-Length；解析失败原样放行（fail closed 不
+    // 挡登录）。推测：cpd 形态是剩余 503 条件之一，未真机验。
+    if (authStep && body.length) {
+        id plist = [NSPropertyListSerialization propertyListWithData:body
+            options:NSPropertyListMutableContainersAndLeaves
+            format:NULL error:nil];
+        id req = [plist isKindOfClass:NSMutableDictionary.class]
+            ? plist[@"Request"] : nil;
+        id cpd = [req isKindOfClass:NSMutableDictionary.class]
+            ? req[@"cpd"] : nil;
+        if ([cpd isKindOfClass:NSDictionary.class]) {
+            NSMutableDictionary *newCpd = [NSMutableDictionary dictionary];
+            newCpd[@"bootstrap"] = @"true";
+            newCpd[@"icscrec"] = @"true";
+            newCpd[@"loc"] = @"en_US";
+            newCpd[@"pbe"] = @"false";
+            newCpd[@"prkgen"] = @"true";
+            newCpd[@"svct"] = @"iCloud";
+            for (NSString *key in @[@"X-Mme-Device-Id",
+                                    @"X-Apple-I-MD",
+                                    @"X-Apple-I-MD-M"]) {
+                if (cpd[key]) {
+                    newCpd[key] = cpd[key];
+                }
+            }
+            req[@"cpd"] = newCpd;
+            NSError *serError = nil;
+            NSData *newBody = [NSPropertyListSerialization
+                dataWithPropertyList:plist
+                format:NSPropertyListXMLFormat_v1_0
+                options:0 error:&serError];
+            if (newBody.length && !serError) {
+                declared.HTTPBody = newBody;
+                declared.HTTPBodyStream = nil;
+                [declared setValue:[NSString stringWithFormat:@"%lu",
+                    (unsigned long)newBody.length]
+                    forHTTPHeaderField:@"Content-Length"];
+                ZCSSLog([NSString stringWithFormat:
+                    @"GrandSlam %@ cpd rewritten 9-field", op]);
+            }
+        }
     }
     return declared;
 }
