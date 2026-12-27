@@ -468,20 +468,35 @@ static NSURLRequest *ZCSSGrandSlamDeclaredRequest(NSURLRequest *request) {
         ZCSSLog([NSString stringWithFormat:
             @"GrandSlam %@ app-name declaration added", op]);
     }
-    // .129 claim 覆盖（Jonny 批准试 503）：.128 真机声明已加上、
-    // -20970 过关，Apple 回 503。BariStore 扒清：503 换 claim+
-    // 服务器，不换身份；<macOS; 拼写必 503，必须 <Mac OS X;。
-    // init/complete 把 X-Mme-Client-Info/UA 改写为 BariStore 的
-    // CURRENT_MAC 串，其余步骤不改。adi.pb 在 SS 的 Keychain
-    // （OnDeviceAnisetteManager），标识未查清不硬删，靠 SS 设置
-    // 里 Reset adi.pb 手动重置。
+    // .130 claim 一致化（Jonny 批准）：.129 真机声明+18,3 claim
+    // 覆盖都生效、Reset adi.pb 后仍 503。扒清：adi 在咱服务器串
+    // （17,1/26.2.2）下 provision，登录 claim 改 18,3/26.6 与
+    // provisioning 不一致被 Apple 拒（BariStore 两者永远一致）。
+    // init/complete 把 X-Mme-Client-Info/UA 改写为与咱服务器
+    // advertised 一致的串，并补 BariStore 全套头（Accept 改
+    // text/x-xml-plist，X-Xcode-Version/X-Apple-App-Info/
+    // Connection: close 已有不覆盖），其余步骤不改，cpd 不动。
     if (authStep) {
-        [declared setValue:@"<MacBookPro18,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
+        [declared setValue:@"<MacBookPro17,1> <Mac OS X;26.2.2;25G241> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
             forHTTPHeaderField:@"X-Mme-Client-Info"];
-        [declared setValue:@"AuthKit/1 (Macintosh; OS X 26.6) (com.apple.akd/1.0)"
+        [declared setValue:@"akd/1.0 CFNetwork/3860.100.1 Darwin/25.2.0"
             forHTTPHeaderField:@"User-Agent"];
+        [declared setValue:@"text/x-xml-plist"
+            forHTTPHeaderField:@"Accept"];
+        if (![declared valueForHTTPHeaderField:@"X-Xcode-Version"]) {
+            [declared setValue:@"14.2 (14C18)"
+                forHTTPHeaderField:@"X-Xcode-Version"];
+        }
+        if (![declared valueForHTTPHeaderField:@"X-Apple-App-Info"]) {
+            [declared setValue:@"com.apple.gs.xcode.auth"
+                forHTTPHeaderField:@"X-Apple-App-Info"];
+        }
+        if (![declared valueForHTTPHeaderField:@"Connection"]) {
+            [declared setValue:@"close"
+                forHTTPHeaderField:@"Connection"];
+        }
         ZCSSLog([NSString stringWithFormat:
-            @"GrandSlam %@ claim override MacBookPro18,3 Mac OS X;26.6", op]);
+            @"GrandSlam %@ claim override MacBookPro17,1 Mac OS X;26.2.2 consistent", op]);
     }
     return declared;
 }
