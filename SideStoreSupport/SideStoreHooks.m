@@ -468,6 +468,21 @@ static NSURLRequest *ZCSSGrandSlamDeclaredRequest(NSURLRequest *request) {
         ZCSSLog([NSString stringWithFormat:
             @"GrandSlam %@ app-name declaration added", op]);
     }
+    // .129 claim 覆盖（Jonny 批准试 503）：.128 真机声明已加上、
+    // -20970 过关，Apple 回 503。BariStore 扒清：503 换 claim+
+    // 服务器，不换身份；<macOS; 拼写必 503，必须 <Mac OS X;。
+    // init/complete 把 X-Mme-Client-Info/UA 改写为 BariStore 的
+    // CURRENT_MAC 串，其余步骤不改。adi.pb 在 SS 的 Keychain
+    // （OnDeviceAnisetteManager），标识未查清不硬删，靠 SS 设置
+    // 里 Reset adi.pb 手动重置。
+    if (authStep) {
+        [declared setValue:@"<MacBookPro18,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
+            forHTTPHeaderField:@"X-Mme-Client-Info"];
+        [declared setValue:@"AuthKit/1 (Macintosh; OS X 26.6) (com.apple.akd/1.0)"
+            forHTTPHeaderField:@"User-Agent"];
+        ZCSSLog([NSString stringWithFormat:
+            @"GrandSlam %@ claim override MacBookPro18,3 Mac OS X;26.6", op]);
+    }
     return declared;
 }
 
