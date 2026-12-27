@@ -291,11 +291,28 @@ struct HomeScreenView: View {
             guestParallax = (note.userInfo?["active"] as? Bool) ?? false
             if let ax = note.userInfo?["anchorX"] as? Double,
                let ay = note.userInfo?["anchorY"] as? Double {
+                // The scaled container is safe-area tall,
+                // not full-screen (2.0.0.128, Jonny:
+                // .127 落点仍偏上): a UnitPoint computed
+                // against the screen height lands tens
+                // of points above the icon inside the
+                // shorter container, so the settle
+                // dragged the target icon away from the
+                // morph's static anchor. Convert the
+                // window-coordinate anchor into the
+                // container's own geometry, like the
+                // quick bar's live convert.
                 let screen = UIScreen.main.bounds.size
-                if screen.width > 1, screen.height > 1 {
+                let insets = UIApplication.shared.connectedScenes
+                    .compactMap { ($0 as? UIWindowScene)?.keyWindow }
+                    .first?.safeAreaInsets ?? .zero
+                let containerWidth = screen.width - insets.left - insets.right
+                let containerHeight = screen.height - insets.top - insets.bottom
+                if containerWidth > 1, containerHeight > 1 {
                     parallaxAnchor = UnitPoint(
-                        x: min(max(ax / screen.width, 0), 1),
-                        y: min(max(ay / screen.height, 0), 1))
+                        x: min(max((ax - insets.left) / containerWidth, 0), 1),
+                        y: min(max((ay - insets.top) / containerHeight, 0), 1))
+                    LCUtils.zcLog("[ZC] desktop parallax anchor window=(\(ax),\(ay)) unit=(\(parallaxAnchor.x),\(parallaxAnchor.y)) container=\(containerWidth)x\(containerHeight) insetsTop=\(insets.top) insetsBottom=\(insets.bottom)")
                 }
             }
         }

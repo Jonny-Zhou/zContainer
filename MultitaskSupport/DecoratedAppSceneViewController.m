@@ -1640,13 +1640,18 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
         if (completion) completion();
     });
     CGRect zcAnchor = [self zcIconFrame];
-    NSLog(@"[ZC] ios-zoom close container=%@ response=0.48 damping=0.88 anchor=%@ iconCenter=%@ center=%@ bounds=%@",
+    NSLog(@"[ZC] ios-zoom close container=%@ response=0.48 damping=0.88 anchor=%@ iconCenter=%@ center=%@ bounds=%@ maskH=%.1f windowH=%.1f m11=%.4f m22=%.4f anchorPoint=%@ superview=%@",
           self.dataUUID,
           NSStringFromCGRect(zcAnchor),
           NSStringFromCGPoint(CGPointMake(CGRectGetMidX(zcAnchor),
                                           CGRectGetMidY(zcAnchor))),
           NSStringFromCGPoint(self.view.center),
-          NSStringFromCGRect(self.view.bounds));
+          NSStringFromCGRect(self.view.bounds),
+          self.zcMorphMaskLayer.bounds.size.height,
+          self.view.bounds.size.height,
+          to.a, to.d,
+          NSStringFromCGPoint(self.view.layer.anchorPoint),
+          NSStringFromCGRect(self.view.superview.bounds));
 }
 
 - (void)closeWindow {
