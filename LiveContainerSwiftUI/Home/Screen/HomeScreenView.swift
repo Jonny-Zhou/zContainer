@@ -32,6 +32,15 @@ struct HomeScreenView: View {
     /// it stutter. The desktop now sits still
     /// under it; the morph alone moves.
     @State private var guestParallax = false
+    /// Desktop scale anchor = morph target icon center
+    /// (2.0.0.127, Jonny: 快捷栏锚点准、桌面落点偏上):
+    /// like the quick bar's live-geometry anchor, the
+    /// desktop scales about the icon the window lands
+    /// on, so that icon stays put while all four sides
+    /// move around it; scaling about screen center
+    /// moved the target icon away from the morph's
+    /// static anchor during the settle.
+    @State private var parallaxAnchor: UnitPoint = .center
     /// Settings closing settles the desktop
     /// (2.0.0.119, Jonny: 设置关闭动画桌面也
     /// 不缩放): opening still never scales it
@@ -173,7 +182,7 @@ struct HomeScreenView: View {
           // the window covered top/bottom. 1.04
           // halves the landing offset and still
           // moves all four edges.
-          .scaleEffect(desktopParallax ? 1.07 : 1, anchor: .center)
+          .scaleEffect(desktopParallax ? 1.04 : 1, anchor: parallaxAnchor)
           .overlay {
             Color.black.opacity(desktopParallax ? 0.18 : 0)
                 .ignoresSafeArea().allowsHitTesting(false)
@@ -280,6 +289,15 @@ struct HomeScreenView: View {
         .onReceive(NotificationCenter.default.publisher(
             for: Notification.Name("ZCDesktopParallax"))) { note in
             guestParallax = (note.userInfo?["active"] as? Bool) ?? false
+            if let ax = note.userInfo?["anchorX"] as? Double,
+               let ay = note.userInfo?["anchorY"] as? Double {
+                let screen = UIScreen.main.bounds.size
+                if screen.width > 1, screen.height > 1 {
+                    parallaxAnchor = UnitPoint(
+                        x: min(max(ax / screen.width, 0), 1),
+                        y: min(max(ay / screen.height, 0), 1))
+                }
+            }
         }
         .onChange(of: coordinator.appSettingsCloseRequests) {
             model.closeAppSettings()

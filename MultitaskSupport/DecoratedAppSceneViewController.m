@@ -1182,6 +1182,19 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
         iconView.layer.cornerCurve = kCACornerCurveContinuous;
         iconView.clipsToBounds = YES;
         [overlay addSubview:iconView];
+        // Pin to the overlay center with constraints
+        // (2.0.0.127): frame+autoresizing let the
+        // window stack layout shift the placeholder
+        // icon above the card center on close
+        // (Jonny's recording), so the landing read
+        // above the desktop icon.
+        iconView.translatesAutoresizingMaskIntoConstraints = NO;
+        [NSLayoutConstraint activateConstraints:@[
+            [iconView.centerXAnchor constraintEqualToAnchor:overlay.centerXAnchor],
+            [iconView.centerYAnchor constraintEqualToAnchor:overlay.centerYAnchor],
+            [iconView.widthAnchor constraintEqualToConstant:iconSize],
+            [iconView.heightAnchor constraintEqualToConstant:iconSize],
+        ]];
         // The icon counter-scales against the
         // window (2.0.0.116): opening, it starts
         // large relative to the small square —
@@ -1607,7 +1620,7 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
                         options:UIViewAnimationOptionBeginFromCurrentState
                      animations:^{ overlay.alpha = 1; }
                      completion:nil];
-    [UIView animateWithDuration:0.10 delay:0.46
+    [UIView animateWithDuration:0.10 delay:0.52
                         options:UIViewAnimationOptionBeginFromCurrentState
                      animations:^{ weakSelf.view.alpha = 0; }
                      completion:nil];
@@ -1615,7 +1628,7 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
                         response:0.48 damping:0.88];
     [self zcPostDesktopParallax:NO];
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW,
-                                 (int64_t)(0.58 * NSEC_PER_SEC)),
+                                 (int64_t)(0.64 * NSEC_PER_SEC)),
                    dispatch_get_main_queue(), ^{
         if (generation != weakSelf.zcAnimationGeneration) return;
         [weakSelf zcStopIOSZoomAnimation];
@@ -1626,10 +1639,14 @@ static void ZCStoreGuestSnapshot(NSString *key, UIView *image) {
         weakSelf.view.alpha = 0;
         if (completion) completion();
     });
-    NSLog(@"[ZC] ios-zoom close container=%@ response=0.48 damping=0.88 anchor=%@ center=%@",
+    CGRect zcAnchor = [self zcIconFrame];
+    NSLog(@"[ZC] ios-zoom close container=%@ response=0.48 damping=0.88 anchor=%@ iconCenter=%@ center=%@ bounds=%@",
           self.dataUUID,
-          NSStringFromCGRect([self zcIconFrame]),
-          NSStringFromCGPoint(self.view.center));
+          NSStringFromCGRect(zcAnchor),
+          NSStringFromCGPoint(CGPointMake(CGRectGetMidX(zcAnchor),
+                                          CGRectGetMidY(zcAnchor))),
+          NSStringFromCGPoint(self.view.center),
+          NSStringFromCGRect(self.view.bounds));
 }
 
 - (void)closeWindow {
