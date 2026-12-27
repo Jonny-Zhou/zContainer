@@ -253,12 +253,18 @@ final class HomeScreenModel {
             layout = .firstLaunch(apps: apps)
             HomeLayoutStorage.save(layout)
         }
-        let returnPage = min(HomeLayoutStorage.takeReturnPage(), max(layout.pages.count - 1, 0))
-        page = returnPage
-        builtPages = (returnPage - 1)...(returnPage + 1)
+        // Cold start always lands on the first page
+        // (2.0.0.134, Jonny): restoring the page an
+        // app was opened from made a cold start
+        // sometimes open on the last page. The saved
+        // page is still taken (cleared) so it cannot
+        // leak into a later launch.
+        _ = HomeLayoutStorage.takeReturnPage()
+        page = 0
+        builtPages = (-1)...1
         syncApps(apps)
         loadDockRecents()
-        prerenderReturnPageIcons(returnPage: returnPage)
+        prerenderReturnPageIcons(returnPage: 0)
         // Windows grow out of their desktop icon and
         // shrink back into it (the C open/close,
         // 2.0.0.50): the window layer asks here where

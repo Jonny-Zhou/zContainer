@@ -106,7 +106,23 @@ class SceneDelegate: NSObject, UIWindowSceneDelegate, ObservableObject { // Make
         }
     }
 
+    func sceneWillResignActive(_ scene: UIScene) {
+        // Arm snapshot-ignore as soon as any scene
+        // resigns active (2.0.0.134, Jonny: 冷启动
+        // 偶尔蹦快照，最后一次 app 界面/快捷栏):
+        // sceneDidEnterBackground alone misses kills
+        // from the foreground (update install, crash,
+        // jetsam) and guest-scene-front backgrounding,
+        // so iOS replayed the last guest/quick-bar
+        // snapshot on cold start, occasionally.
+        UIApplication.shared.ignoreSnapshotOnNextApplicationLaunch()
+    }
+
     func sceneDidBecomeActive(_ scene: UIScene) {
+        // Re-arm on every activation too, so a
+        // foreground kill after this point still
+        // cold-starts on the launch screen.
+        UIApplication.shared.ignoreSnapshotOnNextApplicationLaunch()
         // 屏幕常亮 follows the window in front (2.0.0.58):
         // back on the desktop, the screen sleeps again.
         // 屏幕锁定 re-decides with it (2.0.0.114): back
