@@ -18,7 +18,7 @@
       "versionDate": "2026-12-28T19:05:43+08:00",
       "versionDescription": "更新版本：2.0.0.140\n更新时间：2026-12-28 19:05\n文件大小：26.3 MB（较上版 -0.0 MB）\n\n修复：导入登录保留 Anisette 身份标识、只重新建立 adiPb，解决导入后门户与续签报 session expired (1100)。",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer%2BSideStore.ipa",
-      "localizedDescription": "更新版本：2.0.0.139\n更新时间：2026-12-28 18:05\n文件大小：26.3 MB（较上版 +0.0 MB）\n\n修复：导入登录不再带入 Anisette 身份，改由 SideStore 首次使用时自动建立，解决导入后门户与续签报 -45061。",
+      "localizedDescription": "zContainer+SideStore（Jonny 定制版）：内置 SideStore 的桌面式容器应用，桌面主屏、文件夹、多任务窗口，容器内运行其他应用并续签，内置汉化与 JIT。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
