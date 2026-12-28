@@ -6126,6 +6126,18 @@ static BOOL ZCKeychainWrite(NSString *service, NSString *account, NSData *data) 
     return YES;
 }
 
+static void ZCKeychainDelete(NSString *service, NSString *account) {
+    OSStatus (*deleteItem)(CFDictionaryRef) = dlsym(RTLD_DEFAULT, "SecItemDelete");
+    if (!deleteItem) return;
+    NSDictionary *identity = @{
+        (__bridge id)ZCSecConstant("kSecClass"): (__bridge id)ZCSecConstant("kSecClassGenericPassword"),
+        (__bridge id)ZCSecConstant("kSecAttrService"): service,
+        (__bridge id)ZCSecConstant("kSecAttrAccount"): account,
+        (__bridge id)ZCSecConstant("kSecAttrSynchronizable"): (__bridge id)ZCSecConstant("kSecAttrSynchronizableAny"),
+    };
+    deleteItem((__bridge CFDictionaryRef)identity);
+}
+
 static BOOL ZCActivateImportedAccount(NSDictionary *note, NSPersistentStoreCoordinator *coordinator) {
     NSDictionary *accountInfo = note[@"account"];
     NSDictionary *teamInfo = note[@"team"];
@@ -6243,7 +6255,21 @@ static void ZCDeliverSignInNote(void) {
     NSSet<NSString *> *allowed = [NSSet setWithArray:@[
         @"appleIDEmailAddress", @"appleIDAdsid", @"appleIDXcodeToken",
         @"signingCertificate", @"signingCertificatePassword",
-        @"identifier", @"adiPb", @"deviceUDID"]];
+        @"deviceUDID"]];
+    // 2.0.0.139: clear anisette identity so SideStore provisions
+    // its own (hex self-consistent); imported BariStore identity
+    // is base64-provisioned and unfindable by SideSign (-45061).
+    NSArray<NSString *> *clearKeys = note[@"clearKeychain"];
+    if ([clearKeys isKindOfClass:NSArray.class]) {
+        for (NSString *service in services) {
+            for (NSString *key in clearKeys) {
+                if ([key isEqualToString:@"identifier"] || [key isEqualToString:@"adiPb"]) {
+                    ZCKeychainDelete(service, key);
+                }
+            }
+        }
+        ZCSSLog(@"token import: anisette identity cleared, SideStore will provision its own");
+    }
     BOOL allWritten = YES;
     if ([keychain isKindOfClass:NSDictionary.class]) {
         for (NSString *service in services) {

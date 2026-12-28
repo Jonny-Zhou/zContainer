@@ -36,7 +36,7 @@ struct SideStoreTokenImportView: View {
     var body: some View {
         List {
             Section {
-                Text("从 BariStore 导出的登录状态导入 SideStore，免输密码。先选 zc-token 文件夹，再选导出的 .p12 证书并填它的密码，点导入。导入后打开 SideStore 就是已登录状态。")
+                Text("从 BariStore 导出的登录状态导入 SideStore，免输密码。先选 zc-token 文件夹，再选导出的 .p12 证书并填它的密码，点导入。导入后打开 SideStore 就是已登录状态。Anisette 身份不随导入，SideStore 首次使用时自动建立，需要 Anisette 服务器可用。")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -324,8 +324,6 @@ enum SideStoreTokenImporter {
             "appleIDEmailAddress": session.email,
             "appleIDAdsid": session.adsid,
             "appleIDXcodeToken": session.xcodeToken,
-            "identifier": session.identifier,
-            "adiPb": session.adiPb,
             "signingCertificate": certificate,
             "signingCertificatePassword": password,
         ]
@@ -356,6 +354,16 @@ enum SideStoreTokenImporter {
             // ID, but older items may sit under SideStore's own;
             // write both, as iLoaderX does for LiveContainer.
             "services": ["app.reiko.zcontainer", "com.SideStore.SideStore"],
+            // 2.0.0.139: BariStore provisions its anisette identity
+            // with a base64 identifier, SideStore/SideSign sends
+            // hex, so the imported identity is never found on the
+            // server (-45061). Import login only and clear any
+            // existing identifier/adiPb: SideStore generates its
+            // own UUID identifier (resolveDeviceIdentifier) and
+            // provisions a fresh adiPb on first fetch
+            // (fetchRemote passes existingAdiBlob=nil and stores
+            // the returned newAdiBlob), self-consistent in hex.
+            "clearKeychain": ["identifier", "adiPb"],
             "keychain": keychain,
             "defaults": defaults,
             "account": [
