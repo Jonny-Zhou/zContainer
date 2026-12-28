@@ -377,32 +377,34 @@ static void SSInstallLaunchCover(void)
 @end
 
 
-// GrandSlam 登录补 app 名声明（2.0.0.126 Jonny 批准，.127 修正拦截）：
-// Apple 自 2026-12-25 起对不声明客户端 app 名的 GrandSlam init/complete
-// 直接回 -20970。SideSign 源码实查：init/complete 都是 POST
-// https://gsa.apple.com/grandslam/GsService2，步骤在 body plist 的
-// Request.o（init/complete），走 Swift async session.data(for:)。
-// .126 按 path 后缀 /init、/complete 判断永远不命中（真机日志实锤：
-// 无 declaration added 行）。lookup/validate 是 GsService2 子路径，
-// token/2FA 不是 init/complete，一律不加。已有声明不覆盖。
-// 双路拦截：NSURLSession 任务创建钩子（data/upload/download 变体）
-// + NSURLProtocol 兜底（Swift async 内部任务创建若不经 ObjC 分发，
-// 协议层仍能拦）。SS 本体二进制零改动，单独可 revert。
+// GrandSlam 登录声明（2.0.0.126 Jonny 批准，.135 收回对齐上游
+// SideSign PR #13 olivame，Jonny 2026-12-28 批准）：
+// Apple 自 2026-12-25 起对不声明客户端 app 名的 GrandSlam 请求
+// 直接回 -20970。PR #13 只改 SideSign sendAuthenticationRequest
+// 一个口（init/complete/apptokens，及 listDevices/
+// removeAuthDevice 同口），全链真机验证。钩子层等价复刻：
+// cpd 只加 capp=Xcode、X-Apple-I-SRL-NO 用 resolved 值（原值
+// trim 后为空或 "0" 时 C02000000000，否则原值），cpd 其余字段
+// 原样（布尔值、Client-Time/Locale/TimeZone/MD-LU/MD-RINFO
+// 全保留）；头无条件覆盖为 Xcode 身份（App-Name/Bundle-Id/
+// App-Info/SRL-NO），X-MMe-Client-Info 只做 <macOS; →
+// <Mac OS X; 规范化，Accept/User-Agent/Connection 原样不动，
+// X-Xcode-Version 已有非空才保留、没有不发明。
+// .129-.133 的 claim 硬改、UA/Accept 改写、cpd 9 字段重写
+// 全部撤掉——那套不是干净对照，登录仍 503。
+// op 名在 body plist 的 Request.o；listDevices/removeAuthDevice
+// 的 op 串无实查依据，钩子覆盖全部 GsService2 已解析 op
+// （lookup/validate 是子路径不在此口，2FA 走 idmsa 不动）。
+// 双路拦截：NSURLSession 任务创建钩子 + NSURLProtocol 兜底
+// （Swift async 内部任务创建若不经 ObjC 分发，协议层仍能拦，
+// .128 真机实锤协议层读 stream 才命中）。解析失败原样放行，
+// fail-closed 不挡登录。SS 本体二进制零改动，单独可 revert。
 static BOOL ZCSSIsGrandSlamEndpoint(NSURLRequest *request) {
     NSURL *url = request.URL;
     return [url.host isEqualToString:@"gsa.apple.com"] &&
         [url.path isEqualToString:@"/grandslam/GsService2"];
 }
 
-// .127 真机实锤：钩子装在 SS 的 LiveProcess 进程内（install branch
-// liveProcess=1 sideStore=1，SS main 之前），不是进程问题；仍无
-// declaration added。Swift async data(for:) 不经 ObjC
-// dataTaskWithRequest: 分发，NSURLProtocol 拿到的请求 HTTPBody
-// 又常被搬成 HTTPBodyStream，.127 靠 HTTPBody 解析 op 永远 nil。
-// .128：协议层只看 host+path 就拦，startLoading 里把 body
-// （含 stream）读出来解析 op，只 init/complete 补声明，其余
-// 原样转发；session 创建钩子给任意配置注入协议类，覆盖
-// SideSign 自建 session；每条 GsService2 请求写 seen 诊断行。
 static NSData *ZCSSGrandSlamBodyData(NSURLRequest *request, BOOL *fromStream) {
     if (fromStream) *fromStream = NO;
     if (request.HTTPBody.length) {
@@ -424,134 +426,115 @@ static NSData *ZCSSGrandSlamBodyData(NSURLRequest *request, BOOL *fromStream) {
     return data.length ? data : nil;
 }
 
-static NSString *ZCSSGrandSlamOperationFromBody(NSData *body) {
-    if (!body.length) {
-        return nil;
-    }
-    id plist = [NSPropertyListSerialization propertyListWithData:body
-        options:NSPropertyListImmutable format:NULL error:nil];
-    if (![plist isKindOfClass:NSDictionary.class]) {
-        return nil;
-    }
-    id req = plist[@"Request"];
-    id op = [req isKindOfClass:NSDictionary.class] ? req[@"o"] : nil;
-    return [op isKindOfClass:NSString.class] ? op : nil;
-}
-
 static NSURLRequest *ZCSSGrandSlamDeclaredRequest(NSURLRequest *request) {
     if (!ZCSSIsGrandSlamEndpoint(request)) {
         return request;
     }
     BOOL fromStream = NO;
     NSData *body = ZCSSGrandSlamBodyData(request, &fromStream);
-    NSString *op = ZCSSGrandSlamOperationFromBody(body);
+    // stream 已被读走：无论改不改，都要把 body 还回去。
+    NSMutableURLRequest *restored = [request mutableCopy];
+    if (fromStream && body.length) {
+        restored.HTTPBody = body;
+        restored.HTTPBodyStream = nil;
+    }
+    id plist = body.length
+        ? [NSPropertyListSerialization propertyListWithData:body
+            options:NSPropertyListMutableContainersAndLeaves
+            format:NULL error:nil]
+        : nil;
+    id req = [plist isKindOfClass:NSMutableDictionary.class]
+        ? plist[@"Request"] : nil;
+    id opValue = [req isKindOfClass:NSMutableDictionary.class]
+        ? req[@"o"] : nil;
+    NSString *op = [opValue isKindOfClass:NSString.class] ? opValue : nil;
     ZCSSLog([NSString stringWithFormat:
         @"GrandSlam seen op=%@ body=%lu stream=%d",
         op ?: @"(unparsed)", (unsigned long)body.length, fromStream]);
-    BOOL authStep = [op isEqualToString:@"init"] ||
-        [op isEqualToString:@"complete"];
-    BOOL hasDeclaration =
-        [request valueForHTTPHeaderField:@"X-Apple-Client-App-Name"].length > 0;
-    if (!authStep && !fromStream) {
-        return request;
+    if (!op.length) {
+        // 解析失败原样放行（fail-closed 不挡登录）。
+        return restored;
     }
-    NSMutableURLRequest *declared = [request mutableCopy];
-    if (fromStream && body.length) {
-        declared.HTTPBody = body;
+    id cpd = [req isKindOfClass:NSMutableDictionary.class]
+        ? req[@"cpd"] : nil;
+    BOOL hasCpd = [cpd isKindOfClass:NSMutableDictionary.class];
+    // SRL-NO resolved：cpd 原值 trim 后为空或 "0" 回退
+    // C02000000000，否则原值（PR #13 原样）。
+    NSString *srlRaw = nil;
+    if (hasCpd) {
+        id srlValue = cpd[@"X-Apple-I-SRL-NO"];
+        if ([srlValue isKindOfClass:NSString.class]) {
+            srlRaw = srlValue;
+        } else if (srlValue) {
+            srlRaw = [srlValue description];
+        }
+    }
+    NSString *srlTrimmed = [srlRaw stringByTrimmingCharactersInSet:
+        NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    BOOL srlFallback = !srlTrimmed.length ||
+        [srlTrimmed isEqualToString:@"0"];
+    NSString *srlResolved = srlFallback ? @"C02000000000" : srlTrimmed;
+    NSString *deviceId = nil;
+    if (hasCpd) {
+        id deviceValue = cpd[@"X-Mme-Device-Id"];
+        deviceId = [deviceValue isKindOfClass:NSString.class]
+            ? deviceValue : [deviceValue description];
+    }
+    NSMutableURLRequest *declared = restored;
+    if (hasCpd) {
+        // cpd 只动两处：capp + SRL-NO resolved，其余原样。
+        cpd[@"capp"] = @"Xcode";
+        cpd[@"X-Apple-I-SRL-NO"] = srlResolved;
+        NSError *serError = nil;
+        NSData *newBody = [NSPropertyListSerialization
+            dataWithPropertyList:plist
+            format:NSPropertyListXMLFormat_v1_0
+            options:0 error:&serError];
+        if (!newBody.length || serError) {
+            ZCSSLog([NSString stringWithFormat:
+                @"GrandSlam %@ cpd reserialize failed, pass through", op]);
+            return restored;
+        }
+        declared.HTTPBody = newBody;
         declared.HTTPBodyStream = nil;
+        [declared setValue:[NSString stringWithFormat:@"%lu",
+            (unsigned long)newBody.length]
+            forHTTPHeaderField:@"Content-Length"];
     }
-    if (authStep && !hasDeclaration) {
-        [declared setValue:@"com.SideStore.SideStore"
-            forHTTPHeaderField:@"X-Apple-I-Client-Bundle-Id"];
-        [declared setValue:@"SideStore"
-            forHTTPHeaderField:@"X-Apple-Client-App-Name"];
-        ZCSSLog([NSString stringWithFormat:
-            @"GrandSlam %@ app-name declaration added", op]);
+    // 头无条件覆盖为 Xcode 身份（PR #13 setValue 原样）。
+    [declared setValue:@"Xcode"
+        forHTTPHeaderField:@"X-Apple-Client-App-Name"];
+    [declared setValue:@"com.apple.dt.Xcode"
+        forHTTPHeaderField:@"X-Apple-I-Client-Bundle-Id"];
+    [declared setValue:@"com.apple.gs.xcode.auth"
+        forHTTPHeaderField:@"X-Apple-App-Info"];
+    [declared setValue:srlResolved
+        forHTTPHeaderField:@"X-Apple-I-SRL-NO"];
+    // X-MMe-Client-Info 只做 <macOS; → <Mac OS X; 规范化。
+    NSString *clientInfo =
+        [declared valueForHTTPHeaderField:@"X-MMe-Client-Info"];
+    BOOL normalized = NO;
+    if ([clientInfo containsString:@"<macOS;"]) {
+        clientInfo = [clientInfo stringByReplacingOccurrencesOfString:@"<macOS;"
+            withString:@"<Mac OS X;"];
+        [declared setValue:clientInfo
+            forHTTPHeaderField:@"X-MMe-Client-Info"];
+        normalized = YES;
     }
-    // .130 claim 一致化（Jonny 批准）：.129 真机声明+18,3 claim
-    // 覆盖都生效、Reset adi.pb 后仍 503。扒清：adi 在咱服务器串
-    // （17,1/26.2.2）下 provision，登录 claim 改 18,3/26.6 与
-    // provisioning 不一致被 Apple 拒（BariStore 两者永远一致）。
-    // init/complete 把 X-Mme-Client-Info/UA 改写为与咱服务器
-    // advertised 一致的串，并补 BariStore 全套头（Accept 改
-    // text/x-xml-plist，X-Xcode-Version/X-Apple-App-Info/
-    // Connection: close 已有不覆盖），其余步骤不改，cpd 不动。
-    if (authStep) {
-        [declared setValue:@"<MacBookPro18,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
-            forHTTPHeaderField:@"X-Mme-Client-Info"];
-        [declared setValue:@"akd/1.0 CFNetwork/3860.100.1 Darwin/25.2.0"
-            forHTTPHeaderField:@"User-Agent"];
-        [declared setValue:@"text/x-xml-plist"
-            forHTTPHeaderField:@"Accept"];
-        if (![declared valueForHTTPHeaderField:@"X-Xcode-Version"]) {
-            [declared setValue:@"14.2 (14C18)"
-                forHTTPHeaderField:@"X-Xcode-Version"];
-        }
-        if (![declared valueForHTTPHeaderField:@"X-Apple-App-Info"]) {
-            [declared setValue:@"com.apple.gs.xcode.auth"
-                forHTTPHeaderField:@"X-Apple-App-Info"];
-        }
-        if (![declared valueForHTTPHeaderField:@"Connection"]) {
-            [declared setValue:@"close"
-                forHTTPHeaderField:@"Connection"];
-        }
-        ZCSSLog([NSString stringWithFormat:
-            @"GrandSlam %@ claim override MacBookPro18,3 Mac OS X;26.6 current-mac", op]);
+    // X-Xcode-Version 已有非空保留原值，没有不发明；空值去掉。
+    NSString *xcodeVersion =
+        [declared valueForHTTPHeaderField:@"X-Xcode-Version"];
+    if (xcodeVersion && !xcodeVersion.length) {
+        [declared setValue:nil forHTTPHeaderField:@"X-Xcode-Version"];
+        xcodeVersion = nil;
     }
-    // .133 claim 换 BariStore CURRENT_MAC（18,3/26.6;25F84，Jonny 批准修 SS）：
-    // .131/.132 三件套齐全仍 init 503，init 503 查身份串形式；
-    // .129 单换此串仍 503 是当时无 cpd/headers，这次新组合。
-    // .131 cpd 改 BariStore 9 字段字符串版（Jonny 批准）：.130
-    // 真机一致 claim+补头仍 503。BariStore anisette.py cpd()
-    // 实查原样：bootstrap/icscrec/prkgen="true"、pbe="false"、
-    // loc="en_US"、svct="iCloud"（全字符串）+ pairs() 三项
-    // X-Mme-Device-Id/X-Apple-I-MD/X-Apple-I-MD-M。SS 原 cpd
-    // 15 字段布尔值，多 Client-Time/Locale/TimeZone/MD-LU/
-    // MD-RINFO/SRL-NO，AltStore 503 修复记录称 cpd 改 9 字段
-    // 字符串是修复一部分。只 init/complete 改，保留三项原值，
-    // SRP 字段（A2k/M1/c/u/ps）不动，重序列化 XML plist 并
-    // 更新 Content-Length；解析失败原样放行（fail closed 不
-    // 挡登录）。推测：cpd 形态是剩余 503 条件之一，未真机验。
-    if (authStep && body.length) {
-        id plist = [NSPropertyListSerialization propertyListWithData:body
-            options:NSPropertyListMutableContainersAndLeaves
-            format:NULL error:nil];
-        id req = [plist isKindOfClass:NSMutableDictionary.class]
-            ? plist[@"Request"] : nil;
-        id cpd = [req isKindOfClass:NSMutableDictionary.class]
-            ? req[@"cpd"] : nil;
-        if ([cpd isKindOfClass:NSDictionary.class]) {
-            NSMutableDictionary *newCpd = [NSMutableDictionary dictionary];
-            newCpd[@"bootstrap"] = @"true";
-            newCpd[@"icscrec"] = @"true";
-            newCpd[@"loc"] = @"en_US";
-            newCpd[@"pbe"] = @"false";
-            newCpd[@"prkgen"] = @"true";
-            newCpd[@"svct"] = @"iCloud";
-            for (NSString *key in @[@"X-Mme-Device-Id",
-                                    @"X-Apple-I-MD",
-                                    @"X-Apple-I-MD-M"]) {
-                if (cpd[key]) {
-                    newCpd[key] = cpd[key];
-                }
-            }
-            req[@"cpd"] = newCpd;
-            NSError *serError = nil;
-            NSData *newBody = [NSPropertyListSerialization
-                dataWithPropertyList:plist
-                format:NSPropertyListXMLFormat_v1_0
-                options:0 error:&serError];
-            if (newBody.length && !serError) {
-                declared.HTTPBody = newBody;
-                declared.HTTPBodyStream = nil;
-                [declared setValue:[NSString stringWithFormat:@"%lu",
-                    (unsigned long)newBody.length]
-                    forHTTPHeaderField:@"Content-Length"];
-                ZCSSLog([NSString stringWithFormat:
-                    @"GrandSlam %@ cpd rewritten 9-field", op]);
-            }
-        }
-    }
+    // Accept/User-Agent/Connection 原样不动（基线已有）。
+    ZCSSLog([NSString stringWithFormat:
+        @"GrandSlam %@ declaration Xcode cpd=%d srlFallback=%d "
+        @"normalized=%d xcodeVersion=%@ clientInfo=%@ deviceId=%@",
+        op, hasCpd, srlFallback, normalized,
+        xcodeVersion ?: @"(none)", clientInfo ?: @"(none)",
+        deviceId ?: @"(none)"]);
     return declared;
 }
 
