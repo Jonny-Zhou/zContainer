@@ -14,22 +14,22 @@
       "bundleIdentifier": "app.reiko.zcontainer",
       "developerName": "Jonny",
       "subtitle": "桌面式容器应用",
-      "version": "2.0.0.135",
-      "versionDate": "2026-12-28T14:12:00+08:00",
-      "versionDescription": "更新版本：2.0.0.135\n更新时间：2026-12-28 14:12\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n修复：SideStore 登录声明对齐上游已验证方案，撤掉此前多余改写。",
+      "version": "2.0.0.136",
+      "versionDate": "2026-12-28T15:51:00+08:00",
+      "versionDescription": "更新版本：2.0.0.136\n更新时间：2026-12-28 15:51\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n新增：设置-通用「SideStore 导入登录」，可导入已导出的登录状态，免输密码。",
       "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-      "localizedDescription": "更新版本：2.0.0.135\n更新时间：2026-12-28 14:12\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n修复：SideStore 登录声明对齐上游已验证方案，撤掉此前多余改写。",
+      "localizedDescription": "更新版本：2.0.0.136\n更新时间：2026-12-28 15:51\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n新增：设置-通用「SideStore 导入登录」，可导入已导出的登录状态，免输密码。",
       "iconURL": "https://raw.githubusercontent.com/Jonny-Zhou/zContainer/zcontainer/Resources/Assets.xcassets/ZCAppIcon.appiconset/AppIcon1024.png",
       "tintColor": "#CE55A2",
       "category": "utilities",
-      "size": 10261206,
+      "size": 10288074,
       "versions": [
         {
-          "version": "2.0.0.135",
-          "date": "2026-12-28T14:12:00+08:00",
-          "localizedDescription": "更新版本：2.0.0.135\n更新时间：2026-12-28 14:12\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n修复：SideStore 登录声明对齐上游已验证方案，撤掉此前多余改写。",
+          "version": "2.0.0.136",
+          "date": "2026-12-28T15:51:00+08:00",
+          "localizedDescription": "更新版本：2.0.0.136\n更新时间：2026-12-28 15:51\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n新增：设置-通用「SideStore 导入登录」，可导入已导出的登录状态，免输密码。",
           "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-          "size": 10261206,
+          "size": 10288074,
           "minOSVersion": "17.0",
           "appPermissions": {
             "entitlements": [
@@ -85,11 +85,11 @@
           "track": "stable",
           "releases": [
             {
-              "version": "2.0.0.135",
-              "date": "2026-12-28T14:12:00+08:00",
-              "localizedDescription": "更新版本：2.0.0.135\n更新时间：2026-12-28 14:12\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n修复：SideStore 登录声明对齐上游已验证方案，撤掉此前多余改写。",
+              "version": "2.0.0.136",
+              "date": "2026-12-28T15:51:00+08:00",
+              "localizedDescription": "更新版本：2.0.0.136\n更新时间：2026-12-28 15:51\n文件大小：10.3 MB（较上版 +0.0 MB）\n\n新增：设置-通用「SideStore 导入登录」，可导入已导出的登录状态，免输密码。",
               "downloadURL": "https://github.com/Jonny-Zhou/zContainer/releases/download/latest/zContainer.ipa",
-              "size": 10261206,
+              "size": 10288074,
               "minOSVersion": "17.0",
               "appPermissions": {
                 "entitlements": [
