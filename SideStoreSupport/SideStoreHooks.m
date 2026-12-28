@@ -6085,13 +6085,13 @@ static CFStringRef ZCSecConstant(const char *name) {
     return slot ? *slot : NULL;
 }
 
-static NSString *ZCKeychainReadEmail(NSString *service) {
+static NSString *ZCKeychainReadString(NSString *service, NSString *account) {
     ZCSecItemFn copyMatching = dlsym(RTLD_DEFAULT, "SecItemCopyMatching");
     if (!copyMatching) return nil;
     NSDictionary *query = @{
         (__bridge id)ZCSecConstant("kSecClass"): (__bridge id)ZCSecConstant("kSecClassGenericPassword"),
         (__bridge id)ZCSecConstant("kSecAttrService"): service,
-        (__bridge id)ZCSecConstant("kSecAttrAccount"): @"appleIDEmailAddress",
+        (__bridge id)ZCSecConstant("kSecAttrAccount"): account,
         (__bridge id)ZCSecConstant("kSecAttrSynchronizable"): (__bridge id)ZCSecConstant("kSecAttrSynchronizableAny"),
         (__bridge id)ZCSecConstant("kSecReturnData"): @YES,
         (__bridge id)ZCSecConstant("kSecMatchLimit"): (__bridge id)ZCSecConstant("kSecMatchLimitOne"),
@@ -6208,16 +6208,38 @@ static void ZCDeliverSignInNote(void) {
     if (![services isKindOfClass:NSArray.class] || services.count == 0) {
         services = @[@"app.reiko.zcontainer", @"com.SideStore.SideStore"];
     }
-    // A different account already signed in wins; never stomp it.
+    // The note only exists because the user explicitly tapped
+    // 导入登录 in host Settings (2.0.0.138): it replaces whatever
+    // account residue is in the keychain. A leftover email with
+    // no certificate/active account must not block it (that was
+    // the .137 failure). Log the replaced domain only.
     for (NSString *service in services) {
-        NSString *existing = ZCKeychainReadEmail(service);
+        NSString *existing = ZCKeychainReadString(service, @"appleIDEmailAddress");
         if (existing.length && [existing caseInsensitiveCompare:accountInfo[@"appleID"]] != NSOrderedSame) {
-            ZCSSLog(@"token import: different account already signed in, note dropped");
-            [fm removeItemAtPath:path error:nil];
-            return;
+            NSString *domain = [existing componentsSeparatedByString:@"@"].lastObject ?: @"?";
+            ZCSSLog([NSString stringWithFormat:@"token import: explicit import replaces existing account (%@, %@)", service, domain]);
         }
     }
-    NSDictionary *keychain = note[@"keychain"];
+    NSMutableDictionary *keychain = [note[@"keychain"] isKindOfClass:NSDictionary.class]
+        ? [note[@"keychain"] mutableCopy] : nil;
+    // deviceUDID: the host only knows it after SideStore's pairing
+    // channel published it, so the note may lack it (udid=false).
+    // Preserve any UDID already in the keychain under either
+    // service and mirror it to both; SideStore re-learns it from
+    // pairing otherwise. Not required for token sign-in itself.
+    if (keychain && !keychain[@"deviceUDID"]) {
+        for (NSString *service in services) {
+            NSString *udid = ZCKeychainReadString(service, @"deviceUDID");
+            if (udid.length >= 20) {
+                keychain[@"deviceUDID"] = udid;
+                ZCSSLog(@"token import: deviceUDID preserved from existing keychain");
+                break;
+            }
+        }
+        if (!keychain[@"deviceUDID"]) {
+            ZCSSLog(@"token import: deviceUDID absent, SideStore pairing will supply it");
+        }
+    }
     NSSet<NSString *> *allowed = [NSSet setWithArray:@[
         @"appleIDEmailAddress", @"appleIDAdsid", @"appleIDXcodeToken",
         @"signingCertificate", @"signingCertificatePassword",
