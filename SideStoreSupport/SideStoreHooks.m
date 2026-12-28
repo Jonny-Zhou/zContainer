@@ -6060,8 +6060,239 @@ static void ZCSSInstallBackgroundEventsHandler(void) {
     });
 }
 
+
+// ---------------------------------------------------------------------------
+// 导入登录投递 (2.0.0.136): the host Settings page writes a
+// sign-in note (Library/Preferences/signin-courier.plist in the
+// guest container) from a BariStore session export; this courier
+// delivers it inside the guest on launch — keychain items under
+// both service names, standard defaults, then CoreData Account/
+// Team activation once SideStore's own store is open — and
+// deletes the note. Shape follows iLoaderX's SignInCourier.
+// SideStore itself is untouched; remove this section together
+// with SideStoreTokenImportView.swift when upstream sign-in
+// works again. Secrets are never logged.
+
+static NSString *ZCSignInNotePath(void) {
+    return [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Preferences/signin-courier.plist"];
+}
+
+// Security symbols resolve dynamically: this framework does not
+// link Security (same as ZCPublishDeviceUDID).
+typedef OSStatus (*ZCSecItemFn)(CFDictionaryRef, CFTypeRef *);
+static CFStringRef ZCSecConstant(const char *name) {
+    CFStringRef *slot = dlsym(RTLD_DEFAULT, name);
+    return slot ? *slot : NULL;
+}
+
+static NSString *ZCKeychainReadEmail(NSString *service) {
+    ZCSecItemFn copyMatching = dlsym(RTLD_DEFAULT, "SecItemCopyMatching");
+    if (!copyMatching) return nil;
+    NSDictionary *query = @{
+        (__bridge id)ZCSecConstant("kSecClass"): (__bridge id)ZCSecConstant("kSecClassGenericPassword"),
+        (__bridge id)ZCSecConstant("kSecAttrService"): service,
+        (__bridge id)ZCSecConstant("kSecAttrAccount"): @"appleIDEmailAddress",
+        (__bridge id)ZCSecConstant("kSecAttrSynchronizable"): (__bridge id)ZCSecConstant("kSecAttrSynchronizableAny"),
+        (__bridge id)ZCSecConstant("kSecReturnData"): @YES,
+        (__bridge id)ZCSecConstant("kSecMatchLimit"): (__bridge id)ZCSecConstant("kSecMatchLimitOne"),
+    };
+    CFTypeRef result = NULL;
+    if (copyMatching((__bridge CFDictionaryRef)query, &result) != errSecSuccess || !result) {
+        return nil;
+    }
+    return [[NSString alloc] initWithData:(__bridge_transfer NSData *)result encoding:NSUTF8StringEncoding];
+}
+
+static BOOL ZCKeychainWrite(NSString *service, NSString *account, NSData *data) {
+    ZCSecItemFn add = dlsym(RTLD_DEFAULT, "SecItemAdd");
+    OSStatus (*deleteItem)(CFDictionaryRef) = dlsym(RTLD_DEFAULT, "SecItemDelete");
+    if (!add || !deleteItem) return NO;
+    NSDictionary *identity = @{
+        (__bridge id)ZCSecConstant("kSecClass"): (__bridge id)ZCSecConstant("kSecClassGenericPassword"),
+        (__bridge id)ZCSecConstant("kSecAttrService"): service,
+        (__bridge id)ZCSecConstant("kSecAttrAccount"): account,
+        (__bridge id)ZCSecConstant("kSecAttrSynchronizable"): (__bridge id)ZCSecConstant("kSecAttrSynchronizableAny"),
+    };
+    deleteItem((__bridge CFDictionaryRef)identity);
+    NSMutableDictionary *item = [identity mutableCopy];
+    item[(__bridge id)ZCSecConstant("kSecAttrSynchronizable")] = @YES;
+    item[(__bridge id)ZCSecConstant("kSecAttrAccessible")] = (__bridge id)ZCSecConstant("kSecAttrAccessibleAfterFirstUnlock");
+    item[(__bridge id)ZCSecConstant("kSecValueData")] = data;
+    OSStatus status = add((__bridge CFDictionaryRef)item, NULL);
+    if (status != errSecSuccess) {
+        ZCSSLog([NSString stringWithFormat:@"token import: keychain write %@/%@ failed status=%d", service, account, (int)status]);
+        return NO;
+    }
+    return YES;
+}
+
+static BOOL ZCActivateImportedAccount(NSDictionary *note, NSPersistentStoreCoordinator *coordinator) {
+    NSDictionary *accountInfo = note[@"account"];
+    NSDictionary *teamInfo = note[@"team"];
+    NSManagedObjectModel *model = coordinator.managedObjectModel;
+    NSEntityDescription *accountEntity = model.entitiesByName[@"Account"];
+    NSEntityDescription *teamEntity = model.entitiesByName[@"Team"];
+    if (!accountEntity || !teamEntity ||
+        !accountEntity.attributesByName[@"appleID"] || !teamEntity.attributesByName[@"identifier"]) {
+        ZCSSLog(@"token import: Account/Team entities missing, activation skipped");
+        return NO;
+    }
+    NSManagedObjectContext *context = [[NSManagedObjectContext alloc] initWithConcurrencyType:NSPrivateQueueConcurrencyType];
+    context.persistentStoreCoordinator = coordinator;
+    context.mergePolicy = NSMergeByPropertyObjectTrumpMergePolicy;
+    __block BOOL ok = NO;
+    [context performBlockAndWait:^{
+        @try {
+            NSFetchRequest *teamFetch = [NSFetchRequest fetchRequestWithEntityName:@"Team"];
+            teamFetch.predicate = [NSPredicate predicateWithFormat:@"identifier == %@", teamInfo[@"identifier"]];
+            NSManagedObject *team = [context executeFetchRequest:teamFetch error:nil].firstObject;
+            NSManagedObject *account = [team valueForKey:@"account"];
+            if (!account) {
+                NSFetchRequest *accountFetch = [NSFetchRequest fetchRequestWithEntityName:@"Account"];
+                accountFetch.predicate = [NSPredicate predicateWithFormat:@"identifier == %@ OR appleID ==[c] %@",
+                                          accountInfo[@"identifier"], accountInfo[@"appleID"]];
+                account = [context executeFetchRequest:accountFetch error:nil].firstObject;
+            }
+            if (!account) {
+                account = [[NSManagedObject alloc] initWithEntity:accountEntity insertIntoManagedObjectContext:context];
+                [account setValue:accountInfo[@"identifier"] forKey:@"identifier"];
+                [account setValue:accountInfo[@"firstName"] ?: @"" forKey:@"firstName"];
+                [account setValue:accountInfo[@"lastName"] ?: @"" forKey:@"lastName"];
+            }
+            if (!team) {
+                team = [[NSManagedObject alloc] initWithEntity:teamEntity insertIntoManagedObjectContext:context];
+                [team setValue:teamInfo[@"identifier"] forKey:@"identifier"];
+            }
+            [account setValue:accountInfo[@"appleID"] forKey:@"appleID"];
+            [team setValue:teamInfo[@"name"] ?: @"" forKey:@"name"];
+            [team setValue:teamInfo[@"type"] ?: @0 forKey:@"type"];
+            if (![team valueForKey:@"account"]) {
+                [team setValue:account forKey:@"account"];
+            }
+            for (NSManagedObject *other in [context executeFetchRequest:[NSFetchRequest fetchRequestWithEntityName:@"Account"] error:nil]) {
+                [other setValue:@(other == account) forKey:@"isActiveAccount"];
+            }
+            for (NSManagedObject *other in [context executeFetchRequest:[NSFetchRequest fetchRequestWithEntityName:@"Team"] error:nil]) {
+                [other setValue:@(other == team) forKey:@"isActiveTeam"];
+            }
+            NSError *error = nil;
+            ok = [context save:&error];
+            ZCSSLog([NSString stringWithFormat:@"token import: CoreData activation %@%@",
+                     ok ? @"done" : @"failed", error ? [NSString stringWithFormat:@" (%@)", error.localizedDescription] : @""]);
+        } @catch (NSException *exception) {
+            ZCSSLog([NSString stringWithFormat:@"token import: CoreData activation exception %@", exception.name]);
+        }
+    }];
+    return ok;
+}
+
+static void ZCDeliverSignInNote(void) {
+    NSString *path = ZCSignInNotePath();
+    NSData *data = [NSData dataWithContentsOfFile:path];
+    if (!data) return;
+    NSDictionary *note = [NSPropertyListSerialization propertyListWithData:data options:0 format:nil error:nil];
+    NSFileManager *fm = NSFileManager.defaultManager;
+    NSDictionary *accountInfo = note[@"account"];
+    NSDictionary *teamInfo = note[@"team"];
+    NSDate *until = note[@"until"];
+    if (![note isKindOfClass:NSDictionary.class] || [note[@"format"] intValue] != 1 ||
+        ![until isKindOfClass:NSDate.class] || until.timeIntervalSinceNow < 0 ||
+        ![accountInfo[@"appleID"] isKindOfClass:NSString.class] ||
+        ![accountInfo[@"identifier"] isKindOfClass:NSString.class] ||
+        ![teamInfo[@"identifier"] isKindOfClass:NSString.class]) {
+        ZCSSLog(@"token import: note invalid or expired, dropped");
+        [fm removeItemAtPath:path error:nil];
+        return;
+    }
+    NSArray<NSString *> *services = note[@"services"];
+    if (![services isKindOfClass:NSArray.class] || services.count == 0) {
+        services = @[@"app.reiko.zcontainer", @"com.SideStore.SideStore"];
+    }
+    // A different account already signed in wins; never stomp it.
+    for (NSString *service in services) {
+        NSString *existing = ZCKeychainReadEmail(service);
+        if (existing.length && [existing caseInsensitiveCompare:accountInfo[@"appleID"]] != NSOrderedSame) {
+            ZCSSLog(@"token import: different account already signed in, note dropped");
+            [fm removeItemAtPath:path error:nil];
+            return;
+        }
+    }
+    NSDictionary *keychain = note[@"keychain"];
+    NSSet<NSString *> *allowed = [NSSet setWithArray:@[
+        @"appleIDEmailAddress", @"appleIDAdsid", @"appleIDXcodeToken",
+        @"signingCertificate", @"signingCertificatePassword",
+        @"identifier", @"adiPb", @"deviceUDID"]];
+    BOOL allWritten = YES;
+    if ([keychain isKindOfClass:NSDictionary.class]) {
+        for (NSString *service in services) {
+            for (NSString *key in keychain) {
+                if (![allowed containsObject:key]) continue;
+                id value = keychain[key];
+                NSData *bytes = [value isKindOfClass:NSData.class] ? value
+                    : [value isKindOfClass:NSString.class] ? [value dataUsingEncoding:NSUTF8StringEncoding] : nil;
+                if (bytes && !ZCKeychainWrite(service, key, bytes)) {
+                    allWritten = NO;
+                }
+            }
+        }
+    }
+    if (!allWritten) {
+        // Keep the note; next launch retries.
+        ZCSSLog(@"token import: keychain delivery incomplete, note kept for retry");
+        return;
+    }
+    // Secrets leave the note the moment they are delivered.
+    NSMutableDictionary *stripped = [note mutableCopy];
+    [stripped removeObjectForKey:@"keychain"];
+    NSData *strippedData = [NSPropertyListSerialization dataWithPropertyList:stripped format:NSPropertyListBinaryFormat_v1_0 options:0 error:nil];
+    [strippedData writeToFile:path atomically:YES];
+
+    NSDictionary *defaults = note[@"defaults"];
+    if ([defaults isKindOfClass:NSDictionary.class]) {
+        NSUserDefaults *standard = NSUserDefaults.standardUserDefaults;
+        for (NSString *key in defaults) {
+            // isDeviceRegistered / activeAppsLimit only seed when
+            // absent (courier rule); the anisette alignment keys
+            // must win over whatever was picked before.
+            BOOL seedOnly = [key isEqualToString:@"isDeviceRegistered"] || [key isEqualToString:@"activeAppsLimit"];
+            if (seedOnly && [standard objectForKey:key]) continue;
+            [standard setObject:defaults[key] forKey:key];
+        }
+        [standard removeObjectForKey:@"customAnisetteSerialNumber"];
+        [standard synchronize];
+    }
+    ZCSSLog(@"token import: keychain+defaults delivered, waiting for store");
+
+    // CoreData activation waits for SideStore's own coordinator
+    // to open its store; the note (now secret-free) is deleted
+    // once activation lands.
+    __block id observer = nil;
+    observer = [NSNotificationCenter.defaultCenter
+        addObserverForName:NSPersistentStoreCoordinatorStoresDidChangeNotification
+                    object:nil
+                     queue:nil
+                usingBlock:^(NSNotification *notification) {
+        NSPersistentStoreCoordinator *coordinator = notification.object;
+        if (![coordinator isKindOfClass:NSPersistentStoreCoordinator.class] ||
+            coordinator.persistentStores.count == 0) {
+            return;
+        }
+        [NSNotificationCenter.defaultCenter removeObserver:observer];
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)),
+                       dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+            if (ZCActivateImportedAccount(note, coordinator)) {
+                [NSFileManager.defaultManager removeItemAtPath:path error:nil];
+                ZCSSLog(@"token import: note delivered and removed");
+            } else {
+                ZCSSLog(@"token import: activation failed, note kept");
+            }
+        });
+    }];
+}
+
 void installSideStoreHooks(void) {
     ZCInstallCrashDiagnostics();
+    ZCDeliverSignInNote();
 
     // 每个钩子都先验宿主接口存在，缺失则跳过并记日志。
     if ([NSBundle respondsToSelector:@selector(appbundleIdentifier)]) {

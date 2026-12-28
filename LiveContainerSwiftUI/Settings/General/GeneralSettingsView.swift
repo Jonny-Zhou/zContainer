@@ -86,6 +86,16 @@ struct GeneralSettingsView: View {
                             }
                         }
                     }
+
+                    // 导入登录 (2.0.0.136): import a BariStore
+                    // session into the built-in SideStore while
+                    // its own sign-in is broken upstream.
+                    NavigationLink {
+                        SideStoreTokenImportView()
+                            .settingsPageMargins()
+                    } label: {
+                        SettingsRow(title: "SideStore 导入登录", systemImage: "person.crop.circle.badge.checkmark", color: .green)
+                    }
                 }
             }
 
