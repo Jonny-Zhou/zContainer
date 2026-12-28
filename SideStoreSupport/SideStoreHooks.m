@@ -6254,11 +6254,14 @@ static void ZCDeliverSignInNote(void) {
     }
     NSSet<NSString *> *allowed = [NSSet setWithArray:@[
         @"appleIDEmailAddress", @"appleIDAdsid", @"appleIDXcodeToken",
+        @"identifier",
         @"signingCertificate", @"signingCertificatePassword",
         @"deviceUDID"]];
-    // 2.0.0.139: clear anisette identity so SideStore provisions
-    // its own (hex self-consistent); imported BariStore identity
-    // is base64-provisioned and unfindable by SideSign (-45061).
+    // 2.0.0.140: keep BariStore's identifier (SideStore parses
+    // its base64 form into the same UUID), clear only adiPb so
+    // SideStore re-provisions it in hex under that identity.
+    // Importing adiPb as-is was -45061 (.138); clearing the
+    // identifier too made Apple reject the session (1100, .139).
     NSArray<NSString *> *clearKeys = note[@"clearKeychain"];
     if ([clearKeys isKindOfClass:NSArray.class]) {
         for (NSString *service in services) {
@@ -6268,7 +6271,7 @@ static void ZCDeliverSignInNote(void) {
                 }
             }
         }
-        ZCSSLog(@"token import: anisette identity cleared, SideStore will provision its own");
+        ZCSSLog(@"token import: adiPb cleared, identifier kept, SideStore will re-provision");
     }
     BOOL allWritten = YES;
     if ([keychain isKindOfClass:NSDictionary.class]) {
