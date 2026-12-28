@@ -221,7 +221,7 @@ struct ImportedSession {
                 throw ImportError("读不到 \(name)，确认选的是 zc-token 文件夹。")
             }
             return raw.split(separator: "\n", omittingEmptySubsequences: false)
-                .map { $0.trimmingCharacters(in: .whitespaces) }
+                .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
         }
 
         let account = try plist("account.plist")
@@ -257,13 +257,20 @@ struct ImportedSession {
 
         // The anisette identity file is named after its server;
         // take the one matching anisette-server's URL host.
+        // BariStore writes anisette-server as URL / claim /
+        // client_info / user_agent with no trailing newline, and
+        // routes saved before 1.4.4 have only URL / claim
+        // (gsa.py _save_route / saved_route). Only the URL is
+        // required; missing client_info / user_agent stay empty
+        // so SideStore uses the server's advertised values.
         let serverLines = try text("anisette-server")
-        guard serverLines.count >= 4, !serverLines[0].isEmpty else {
-            throw ImportError("anisette-server 内容不完整，重新导出。")
+        guard let first = serverLines.first, !first.isEmpty,
+              let parsed = URL(string: first), parsed.host != nil else {
+            throw ImportError("anisette-server 第 1 行不是服务器地址（读到 \(serverLines.count) 行），重新导出。")
         }
-        anisetteURL = serverLines[0]
-        clientInfo = serverLines[2]
-        userAgent = serverLines[3]
+        anisetteURL = first
+        clientInfo = serverLines.count > 2 ? serverLines[2] : ""
+        userAgent = serverLines.count > 3 ? serverLines[3] : ""
         let host = URL(string: anisetteURL)?.host ?? ""
         let names = (try? fm.contentsOfDirectory(atPath: folder.path)) ?? []
         let identityName = names.first { $0.hasPrefix("anisette-") && $0.hasSuffix(".plist") && (host.isEmpty || $0.contains(host)) }
@@ -281,13 +288,16 @@ struct ImportedSession {
         identifier = rawIdentifier.base64EncodedString()
         adiPb = rawAdiPb.base64EncodedString()
 
+        // BariStore writes team as id / name / free|paid with no
+        // trailing newline (app.py); only the id is required.
         let teamLines = try text("team")
-        guard teamLines.count >= 2, !teamLines[0].isEmpty else {
-            throw ImportError("team 文件内容不完整，重新导出。")
+        guard let firstTeam = teamLines.first, !firstTeam.isEmpty else {
+            throw ImportError("team 第 1 行缺团队 ID（读到 \(teamLines.count) 行），重新导出。")
         }
-        teamID = teamLines[0]
-        teamName = teamLines[1]
+        teamID = firstTeam
         teamIsFree = teamLines.count < 3 || teamLines[2] != "paid"
+        let rawTeamName = teamLines.count > 1 ? teamLines[1] : ""
+        teamName = rawTeamName.isEmpty ? (teamIsFree ? "Personal Team" : teamID) : rawTeamName
     }
 }
 
